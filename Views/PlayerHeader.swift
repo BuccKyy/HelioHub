@@ -69,7 +69,7 @@ private struct ExpBar: View {
 
     private static let sources: [(source: PlayerStats.Source, label: String, color: Color)] = [
         (.recovery, "Recovery", Theme.recovery), (.sleep, "Sleep", Theme.sleep),
-        (.strain, "Strain", Theme.strain), (.workout, "Buổi tập", Theme.amber),
+        (.strain, "Strain", Theme.strain), (.workout, String(localized: "Buổi tập"), Theme.amber),
     ]
     private var target: [Int] { Self.sources.map { s in report.map { PlayerStats.exp(from: s.source, in: $0) } ?? 0 } }
     private var total: Int { parts.reduce(0, +) }

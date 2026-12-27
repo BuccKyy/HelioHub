@@ -13,7 +13,7 @@ struct ShareCard: View {
             HStack {
                 Text("Helio Hub").fontWeight(.bold)
                 Spacer()
-                Text(report.day.formatted(.dateTime.day().month(.wide).year().locale(Locale(identifier: "vi_VN")))).foregroundStyle(Theme.muted)
+                Text(report.day.formatted(.dateTime.day().month(.wide).year().locale(Language.locale))).foregroundStyle(Theme.muted)
             }
             .font(.system(size: 13))
             ZStack {
@@ -39,11 +39,11 @@ struct ShareCard: View {
             }
             heart
             HStack {
-                fact("Ngủ", report.sleep.map { Format.duration($0.asleepMinutes) })
+                fact(String(localized: "Ngủ"), report.sleep.map { Format.duration($0.asleepMinutes) })
                 Spacer()
                 fact("HRV", Format.number(report.daily.hrvAvgMs).map { "\($0) ms" })
                 Spacer()
-                fact("Nhịp nghỉ", Format.number(report.daily.restingHR).map { "\($0) bpm" })
+                fact(String(localized: "Nhịp nghỉ"), Format.number(report.daily.restingHR).map { "\($0) bpm" })
             }
         }
         .padding(24)
@@ -62,8 +62,8 @@ struct ShareCard: View {
     }
 
     private var headline: String {
-        guard let score = hero.score(in: report) else { return "Một ngày cùng \(hero.name)." }
-        return "\(hero.stat) \(Int(score.rounded())) trên 100."
+        guard let score = hero.score(in: report) else { return String(localized: "Một ngày cùng \(hero.name).") }
+        return String(localized: "\(hero.stat) \(Int(score.rounded())) trên 100.")
     }
 
     /// Trời của mỗi linh thú: sáng sớm cho hồi phục, trưa cho năng lượng, chiều cho vận động, đêm cho giấc ngủ.
@@ -98,7 +98,7 @@ struct ShareCard: View {
     private func fact(_ label: String, _ value: String?) -> some View {
         VStack(alignment: .leading, spacing: 1) {
             Text(label).font(.system(size: 12)).foregroundStyle(Theme.muted)
-            Text(value ?? "Chưa có").font(.system(size: 14, weight: .semibold))
+            Text(value ?? String(localized: "Chưa có")).font(.system(size: 14, weight: .semibold))
         }
     }
 
@@ -122,7 +122,7 @@ struct ReceiptCard: View {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("HELIO HUB // PHIẾU ĐO").font(.system(size: 13, weight: .bold, design: .monospaced))
-                    Text(report.day.formatted(.dateTime.weekday(.wide).day().month(.defaultDigits).year().locale(Locale(identifier: "vi_VN"))))
+                    Text(report.day.formatted(.dateTime.weekday(.wide).day().month(.defaultDigits).year().locale(Language.locale)))
                         .font(.system(size: 11, design: .monospaced)).foregroundStyle(Theme.muted)
                 }
                 Spacer()
@@ -146,11 +146,11 @@ struct ReceiptCard: View {
             }
             dashedLine
             VStack(spacing: 6) {
-                receiptRow("NGỦ THỰC", report.sleep.map { Format.duration($0.asleepMinutes) } ?? "—")
-                receiptRow("HRV ĐÊM", Format.number(report.hrv.value).map { "\($0) ms (\(report.hrv.isRMSSD ? "RMSSD" : "SDNN"))" } ?? "—")
-                receiptRow("NHỊP NGHỈ", Format.number(report.daily.restingHR).map { "\($0) bpm" } ?? "—")
-                receiptRow("ĐỈNH TIM", Format.number(report.peakHR).map { "\($0) bpm" } ?? "—")
-                receiptRow("ĐỘ ĐỀU SRI", Format.number(report.regularity) ?? "—")
+                receiptRow(String(localized: "NGỦ THỰC"), report.sleep.map { Format.duration($0.asleepMinutes) } ?? "—")
+                receiptRow(String(localized: "HRV ĐÊM"), Format.number(report.hrv.value).map { "\($0) ms (\(report.hrv.isRMSSD ? "RMSSD" : "SDNN"))" } ?? "—")
+                receiptRow(String(localized: "NHỊP NGHỈ"), Format.number(report.daily.restingHR).map { "\($0) bpm" } ?? "—")
+                receiptRow(String(localized: "ĐỈNH TIM"), Format.number(report.peakHR).map { "\($0) bpm" } ?? "—")
+                receiptRow(String(localized: "ĐỘ ĐỀU SRI"), Format.number(report.regularity) ?? "—")
             }
             dashedLine
             VStack(alignment: .leading, spacing: 6) {
@@ -257,14 +257,14 @@ struct WeeklyDigestCard: View {
             Text(headline).font(.system(size: 24, weight: .bold, design: .serif)).tracking(-0.3).lineLimit(2).minimumScaleFactor(0.8)
             sleepBars
             HStack(spacing: 0) {
-                metric("HRV TB", Format.number(avgHRV).map { "\($0) ms" }, Theme.recovery)
-                metric("NHỊP NGHỈ", Format.number(avgRHR).map { "\($0) bpm" }, Theme.heart)
-                metric("STRAIN TB", Format.number(avgStrain), Theme.strain)
+                metric(String(localized: "HRV TB"), Format.number(avgHRV).map { "\($0) ms" }, Theme.recovery)
+                metric(String(localized: "NHỊP NGHỈ"), Format.number(avgRHR).map { "\($0) bpm" }, Theme.heart)
+                metric(String(localized: "STRAIN TB"), Format.number(avgStrain), Theme.strain)
             }
             VStack(spacing: 6) {
-                row("BUỔI TẬP TRONG TUẦN", workouts.isEmpty ? "Chưa có" : "\(workouts.count) buổi · \(Format.duration(workouts.reduce(0) { $0 + $1.minutes }))")
-                row("NGỦ TRUNG BÌNH", avgSleep.map(Format.duration) ?? "Chưa có")
-                row("SỔ TEM KHOA HỌC", "\(stampCount) / \(ScienceStamp.allCases.count) dấu mộc")
+                row(String(localized: "BUỔI TẬP TRONG TUẦN"), workouts.isEmpty ? String(localized: "Chưa có") : String(localized: "\(workouts.count) buổi · \(Format.duration(workouts.reduce(0) { $0 + $1.minutes }))"))
+                row(String(localized: "NGỦ TRUNG BÌNH"), avgSleep.map(Format.duration) ?? String(localized: "Chưa có"))
+                row(String(localized: "SỔ TEM KHOA HỌC"), String(localized: "\(stampCount) / \(ScienceStamp.allCases.count) dấu mộc"))
             }
             Spacer(minLength: 0)
             HStack {
@@ -292,16 +292,16 @@ struct WeeklyDigestCard: View {
     }
 
     private var spanLabel: String {
-        guard let first = week.first?.day, let last = week.last?.day else { return "7 ngày gần nhất" }
-        let fmt = Date.FormatStyle().day().month(.defaultDigits).locale(Locale(identifier: "vi_VN"))
+        guard let first = week.first?.day, let last = week.last?.day else { return String(localized: "7 ngày gần nhất") }
+        let fmt = Date.FormatStyle().day().month(.defaultDigits).locale(Language.locale)
         return "\(first.formatted(fmt)) – \(last.formatted(fmt))"
     }
 
     private var headline: String {
         if let sleep = avgSleep {
-            return "Ngủ trung bình \(Format.duration(sleep)) trong 7 đêm."
+            return String(localized: "Ngủ trung bình \(Format.duration(sleep)) trong 7 đêm.")
         }
-        return "Nhịp sống 7 ngày cùng \(hero.name)."
+        return String(localized: "Nhịp sống 7 ngày cùng \(hero.name).")
     }
 
     private var sleepBars: some View {
@@ -325,7 +325,7 @@ struct WeeklyDigestCard: View {
                             Rectangle()
                                 .fill(item.1 > 0 ? Theme.sleep : Theme.line)
                                 .frame(height: max(3, CGFloat(item.1 / maxMin) * 110))
-                            Text(item.0.formatted(.dateTime.weekday(.narrow).locale(Locale(identifier: "vi_VN"))))
+                            Text(item.0.formatted(.dateTime.weekday(.narrow).locale(Language.locale)))
                                 .font(.system(size: 10, design: .monospaced)).foregroundStyle(Theme.muted)
                         }
                         .frame(maxWidth: .infinity)
@@ -382,8 +382,8 @@ struct ShareSheet: View {
                 Spacer()
                 Button { dismiss() } label: { Image(systemName: "xmark").boxed() }.buttonStyle(.plain).accessibilityLabel("Đóng")
             }
-            Choice(selection: $style, options: [(.card, "Thẻ ngày"), (.receipt, "Biên lai"), (.week, "7 ngày")])
-            Choice(selection: $isDark, options: [(false, "Giấy sáng"), (true, "Espresso tối")])
+            Choice(selection: $style, options: [(.card, String(localized: "Thẻ ngày")), (.receipt, String(localized: "Biên lai")), (.week, String(localized: "7 ngày"))])
+            Choice(selection: $isDark, options: [(false, String(localized: "Giấy sáng")), (true, String(localized: "Espresso tối"))])
             if let image {
                 image.resizable().scaledToFit().frame(maxHeight: .infinity).accessibilityLabel("Ảnh xem trước")
             }

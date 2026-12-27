@@ -9,10 +9,10 @@ enum Reminders {
         var key: String { "remind.\(rawValue)" }
         var label: String {
             switch self {
-            case .bed: "Giờ lên giường"
-            case .journal: "Ghi nhật ký"
-            case .expiry: "App sắp hết hạn"
-            case .backup: "Sao lưu mỗi tuần"
+            case .bed: String(localized: "Giờ lên giường")
+            case .journal: String(localized: "Ghi nhật ký")
+            case .expiry: String(localized: "App sắp hết hạn")
+            case .backup: String(localized: "Sao lưu mỗi tuần")
             }
         }
         var isOn: Bool { UserDefaults.standard.bool(forKey: key) }
@@ -36,22 +36,22 @@ enum Reminders {
             let day = calendar.date(byAdding: .day, value: ahead, to: today)!
             if kinds.contains(.bed), let bed {
                 let midnight = calendar.date(byAdding: .day, value: 1, to: day)!
-                out.append(Item(id: "bed\(ahead)", date: midnight.addingTimeInterval((bed - 30) * 60), title: "Còn 30 phút nữa là giờ lên giường", body: "Kế hoạch tối nay: lên giường lúc \(Format.clock(hour: (bed / 60 + 24).truncatingRemainder(dividingBy: 24)))."))
+                out.append(Item(id: "bed\(ahead)", date: midnight.addingTimeInterval((bed - 30) * 60), title: String(localized: "Còn 30 phút nữa là giờ lên giường"), body: String(localized: "Kế hoạch tối nay: lên giường lúc \(Format.clock(hour: (bed / 60 + 24).truncatingRemainder(dividingBy: 24))).")))
             }
             if kinds.contains(.journal), ahead > 0 || !hasLoggedToday {
-                out.append(Item(id: "journal\(ahead)", date: calendar.date(byAdding: .hour, value: journalHour, to: day)!, title: "Hôm nay của bạn thế nào?", body: "Mở tab Nhật ký và chạm vài ô để so với số đo sáng mai."))
+                out.append(Item(id: "journal\(ahead)", date: calendar.date(byAdding: .hour, value: journalHour, to: day)!, title: String(localized: "Hôm nay của bạn thế nào?"), body: String(localized: "Mở tab Nhật ký và chạm vài ô để so với số đo sáng mai.")))
             }
         }
         if kinds.contains(.expiry), let expiry {
-            let when = expiry.formatted(.dateTime.hour(.twoDigits(amPM: .omitted)).minute(.twoDigits).day().month(.defaultDigits).locale(Locale(identifier: "vi_VN")))
+            let when = expiry.formatted(.dateTime.hour(.twoDigits(amPM: .omitted)).minute(.twoDigits).day().month(.defaultDigits).locale(Language.locale))
             for hours in [24.0, 3] {
-                out.append(Item(id: "expiry\(Int(hours))", date: expiry.addingTimeInterval(-hours * 3600), title: "Helio Hub sắp hết hạn", body: "Cắm iPhone vào Mac và cài lại trước \(when)."))
+                out.append(Item(id: "expiry\(Int(hours))", date: expiry.addingTimeInterval(-hours * 3600), title: String(localized: "Helio Hub sắp hết hạn"), body: String(localized: "Cắm iPhone vào Mac và cài lại trước \(when).")))
             }
         }
         // Tối Chủ nhật, trừ khi trong 6 ngày trước đó đã sao lưu.
         if kinds.contains(.backup), let sunday = calendar.nextDate(after: now, matching: DateComponents(hour: backupHour, weekday: 1), matchingPolicy: .nextTime),
            (lastBackup ?? .distantPast) < sunday.addingTimeInterval(-6 * 86400) {
-            out.append(Item(id: "backup", date: sunday, title: "Sao lưu Helio Hub", body: "Mở Cài đặt → Sao lưu cục bộ → Xuất JSON để giữ dữ liệu của tuần này."))
+            out.append(Item(id: "backup", date: sunday, title: String(localized: "Sao lưu Helio Hub"), body: String(localized: "Mở Cài đặt → Sao lưu cục bộ → Xuất JSON để giữ dữ liệu của tuần này.")))
         }
         return out.filter { $0.date > now }
     }

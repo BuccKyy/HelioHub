@@ -85,8 +85,8 @@ struct LocalBackup: Codable, Equatable {
 
         var errorDescription: String? {
             switch self {
-            case .unsupportedVersion: "Phiên bản tệp sao lưu không được hỗ trợ."
-            case .invalidValue(let field): "Giá trị không hợp lệ trong sao lưu (\(field))."
+            case .unsupportedVersion: String(localized: "Phiên bản tệp sao lưu không được hỗ trợ.")
+            case .invalidValue(let field): String(localized: "Giá trị không hợp lệ trong sao lưu (\(field)).")
             }
         }
     }

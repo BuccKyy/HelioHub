@@ -19,7 +19,7 @@ struct LiveSessionView: View {
     @State private var hrrStartBPM: Double?
     @State private var hrrResult: (start: Double, end: Double)?
 
-    private static let zoneNames = ["Tối đa", "Nặng", "Vừa", "Nhẹ", "Rất nhẹ"]
+    private static let zoneNames = [String(localized: "Tối đa"), String(localized: "Nặng"), String(localized: "Vừa"), String(localized: "Nhẹ"), String(localized: "Rất nhẹ")]
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 20, paused: reduceMotion && live.bpm == nil)) { timeline in
@@ -93,7 +93,7 @@ struct LiveSessionView: View {
     private func heroReadout(bpm: Double?, color: Color) -> some View {
         let pct = bpm.map { Int(($0 / Double(maxHR) * 100).rounded()) }
         let hz = bpm.map { String(format: "%.2f Hz", $0 / 60.0) }
-        let zone = bpm.flatMap { b in Scoring.zones.firstIndex(where: { b / Double(maxHR) >= $0.pct }).map { "Vùng \(5 - $0)" } } ?? "Dưới V1"
+        let zone = bpm.flatMap { b in Scoring.zones.firstIndex(where: { b / Double(maxHR) >= $0.pct }).map { String(localized: "Vùng \(5 - $0)") } } ?? String(localized: "Dưới V1")
         return VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
                 Text(bpm.map { "\(Int($0.rounded()))" } ?? "––")
@@ -118,8 +118,8 @@ struct LiveSessionView: View {
                 }
             }
             HStack(spacing: 16) {
-                statPill("Đỉnh phiên", peakBPM.map { "\(Int($0.rounded())) bpm" } ?? "–")
-                statPill("Thời lượng", Format.duration(Date().timeIntervalSince(sessionStart) / 60))
+                statPill(String(localized: "Đỉnh phiên"), peakBPM.map { "\(Int($0.rounded())) bpm" } ?? "–")
+                statPill(String(localized: "Thời lượng"), Format.duration(Date().timeIntervalSince(sessionStart) / 60))
                 Spacer()
                 Button {
                     sessionStart = Date()
@@ -197,7 +197,7 @@ struct LiveSessionView: View {
                 }
                 .frame(height: 6)
                 let liveDrop = bpm.map { Int((startBPM - $0).rounded()) }
-                Text("Mốc dừng: \(Int(startBPM.rounded())) bpm" + (liveDrop.map { " · đang hạ \($0) bpm" } ?? ""))
+                Text(String(localized: "Mốc dừng: \(Int(startBPM.rounded())) bpm") + (liveDrop.map { String(localized: " · đang hạ \($0) bpm") } ?? ""))
                     .font(.system(.footnote, design: .monospaced)).foregroundStyle(Theme.ink)
             } else if let res = hrrResult {
                 let drop = Int((res.start - res.end).rounded())

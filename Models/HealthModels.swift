@@ -41,7 +41,7 @@ enum MetricSource: String, Codable, Sendable {
     var shortLabel: String {
         switch self {
         case .appleHealth: "AH"
-        case .strap: "Vòng"
+        case .strap: String(localized: "Vòng")
         case .live: "Live"
         }
     }

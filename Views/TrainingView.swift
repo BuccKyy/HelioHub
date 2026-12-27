@@ -86,7 +86,7 @@ struct TrainingView: View {
     }
 
     private func list(_ sessions: [TrainingSession]) -> some View {
-        Block(title: "Mọi buổi tập", note: "\(sessions.count) buổi trong 90 ngày. Mỗi vòng là nhịp tim cả buổi, bắt đầu từ đỉnh và đi theo chiều kim đồng hồ.") {
+        Block(title: String(localized: "Mọi buổi tập"), note: String(localized: "\(sessions.count) buổi trong 90 ngày. Mỗi vòng là nhịp tim cả buổi, bắt đầu từ đỉnh và đi theo chiều kim đồng hồ.")) {
             LazyVStack(spacing: 0) {
                 ForEach(sessions) { s in
                     NavigationLink(value: s.id) { SessionRow(session: s, maxHR: model.maxHR) }.buttonStyle(.plain)
@@ -96,7 +96,7 @@ struct TrainingView: View {
     }
 
     private var live: some View {
-        Block(title: "Đang tập?", note: "Bật bài tập trong Zepp như thường lệ, rồi mở màn hình này để xem nhịp tim ngay lúc tập.") {
+        Block(title: String(localized: "Đang tập?"), note: String(localized: "Bật bài tập trong Zepp như thường lệ, rồi mở màn hình này để xem nhịp tim ngay lúc tập.")) {
             Button { isLive = true } label: { Label("Nhịp tim trực tiếp", systemImage: "waveform.path.ecg").boxed() }.buttonStyle(.plain)
         }
     }
@@ -104,12 +104,12 @@ struct TrainingView: View {
     private var empty: some View {
         VStack(alignment: .leading, spacing: 16) {
             HandSketch(kind: .courtBall, size: 88)
-            Statement(head: "Chưa có buổi tập nào.", rest: "Tập xong một buổi trong Zepp là nó hiện ở đây.")
+            Statement(head: String(localized: "Chưa có buổi tập nào."), rest: String(localized: "Tập xong một buổi trong Zepp là nó hiện ở đây."))
             VStack(alignment: .leading, spacing: 10) {
                 ForEach(Array([
-                    "Trong Zepp, mở mục tập, chọn môn rồi bấm bắt đầu.",
-                    "Tập xong thì kết thúc bài trong Zepp và chờ đồng bộ.",
-                    "Mở lại Helio Hub. Nếu vẫn trống, vào Sức khỏe, chọn Chia sẻ, Ứng dụng, Zepp và bật Bài tập cùng Nhịp tim.",
+                    String(localized: "Trong Zepp, mở mục tập, chọn môn rồi bấm bắt đầu."),
+                    String(localized: "Tập xong thì kết thúc bài trong Zepp và chờ đồng bộ."),
+                    String(localized: "Mở lại Helio Hub. Nếu vẫn trống, vào Sức khỏe, chọn Chia sẻ, Ứng dụng, Zepp và bật Bài tập cùng Nhịp tim."),
                 ].enumerated()), id: \.offset) { i, text in
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
                         Text("\(i + 1)").monospacedDigit().fontWeight(.bold)
@@ -194,7 +194,7 @@ private struct WeekLoad: View {
         let day: Date, band: Int, minutes: Double
         var id: String { "\(day.timeIntervalSince1970)-\(band)" }
     }
-    private static let bands = ["Dưới 60%", "60 đến 80%", "Trên 80%"]
+    private static let bands = [String(localized: "Dưới 60%"), String(localized: "60 đến 80%"), String(localized: "Trên 80%")]
     private static var colors: [Color] { [Theme.energy, Theme.amber, Theme.heart] }
 
     private func inWeek(_ back: Int) -> [(session: TrainingSession, stats: SessionStats?)] {
@@ -213,11 +213,11 @@ private struct WeekLoad: View {
             let day = Calendar.current.startOfDay(for: item.session.entry.start)
             return [s.belowZones + s.zoneMinutes[0], s.zoneMinutes[1] + s.zoneMinutes[2], s.hardMinutes].enumerated().map { Piece(day: day, band: $0.offset, minutes: $0.element) }
         }
-        Block(title: "7 ngày qua", note: compare(minutes, old, hasOlder: !before.isEmpty)) {
+        Block(title: String(localized: "7 ngày qua"), note: compare(minutes, old, hasOlder: !before.isEmpty)) {
             HStack(alignment: .top, spacing: 12) {
-                Figure(label: "Số buổi", value: "\(week.count)")
-                Figure(label: "Thời gian", value: Format.hoursMinutes(minutes))
-                Figure(label: "Tim trên 80%", value: "\(Int(hard.rounded()))", unit: "phút")
+                Figure(label: String(localized: "Số buổi"), value: "\(week.count)")
+                Figure(label: String(localized: "Thời gian"), value: Format.hoursMinutes(minutes))
+                Figure(label: String(localized: "Tim trên 80%"), value: "\(Int(hard.rounded()))", unit: String(localized: "phút"))
             }
             if !pieces.isEmpty {
                 Chart(Dictionary(grouping: pieces, by: \.id).values.map { Piece(day: $0[0].day, band: $0[0].band, minutes: $0.reduce(0) { $0 + $1.minutes }) }
@@ -236,7 +236,7 @@ private struct WeekLoad: View {
                 .chartYAxis {
                     AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { value in
                         AxisGridLine().foregroundStyle(Theme.ink.opacity(0.08))
-                        AxisValueLabel { AxisText(text: "\(value.as(Int.self) ?? 0)p") }
+                        AxisValueLabel { AxisText(text: String(localized: "\(value.as(Int.self) ?? 0)p")) }
                     }
                 }
                 .frame(height: 140)
@@ -247,8 +247,8 @@ private struct WeekLoad: View {
     }
 
     private func compare(_ now: Double, _ old: Double, hasOlder: Bool) -> String {
-        guard hasOlder else { return "Tuần trước chưa có buổi nào để so." }
+        guard hasOlder else { return String(localized: "Tuần trước chưa có buổi nào để so.") }
         let gap = now - old
-        return abs(gap) < 5 ? "Thời gian tập ngang tuần trước." : "Tập \(gap > 0 ? "nhiều" : "ít") hơn tuần trước \(Format.duration(abs(gap)))."
+        return abs(gap) < 5 ? String(localized: "Thời gian tập ngang tuần trước.") : gap > 0 ? String(localized: "Tập nhiều hơn tuần trước \(Format.duration(gap)).") : String(localized: "Tập ít hơn tuần trước \(Format.duration(-gap)).")
     }
 }

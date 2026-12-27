@@ -45,9 +45,9 @@ enum Appearance: String, CaseIterable {
     }
     var label: String {
         switch self {
-        case .light: "Sáng"
-        case .dark: "Tối"
-        case .system: "Theo máy"
+        case .light: String(localized: "Sáng")
+        case .dark: String(localized: "Tối")
+        case .system: String(localized: "Theo máy")
         }
     }
 }
@@ -116,14 +116,14 @@ extension DayReport {
     /// Kết luận của ngày, chỉ nói những gì có số liệu.
     func statement(isToday: Bool) -> (head: String, rest: String) {
         var parts: [String] = []
-        if let sleep { parts.append("\(isToday ? "Đêm qua" : "Đêm đó") ngủ \(Format.duration(sleep.asleepMinutes)).") }
+        if let sleep { parts.append(isToday ? String(localized: "Đêm qua ngủ \(Format.duration(sleep.asleepMinutes)).") : String(localized: "Đêm đó ngủ \(Format.duration(sleep.asleepMinutes)).")) }
         if let value = hrv.value, let base = hrv.base, base > 0 {
             let percent = Int(((value / base - 1) * 100).rounded())
-            parts.append(percent == 0 ? "HRV ngang mức nền." : "HRV \(percent > 0 ? "cao" : "thấp") hơn mức nền \(abs(percent))%.")
+            parts.append(percent == 0 ? String(localized: "HRV ngang mức nền.") : percent > 0 ? String(localized: "HRV cao hơn mức nền \(percent)%.") : String(localized: "HRV thấp hơn mức nền \(-percent)%."))
         }
-        if let strain = scores.strain { parts.append("Strain \(isToday ? "đang ở" : "đạt") \(Int(strain.rounded())).") }
-        let head = scores.recovery.map { "Hồi phục \(Int($0.rounded())) trên 100." } ?? "Chưa có điểm hồi phục."
-        return (head, parts.isEmpty ? "Đeo vòng khi ngủ rồi đồng bộ để có kết quả sáng hôm sau." : parts.joined(separator: " "))
+        if let strain = scores.strain { parts.append(isToday ? String(localized: "Strain đang ở \(Int(strain.rounded())).") : String(localized: "Strain đạt \(Int(strain.rounded())).")) }
+        let head = scores.recovery.map { String(localized: "Hồi phục \(Int($0.rounded())) trên 100.") } ?? String(localized: "Chưa có điểm hồi phục.")
+        return (head, parts.isEmpty ? String(localized: "Đeo vòng khi ngủ rồi đồng bộ để có kết quả sáng hôm sau.") : parts.joined(separator: " "))
     }
 }
 
@@ -134,7 +134,7 @@ extension SleepStage {
         case .rem: "REM"
         case .core: "Core"
         case .awake: "Awake"
-        case .inBed: "Trên giường"
+        case .inBed: String(localized: "Trên giường")
         }
     }
     /// Bảng màu đã kiểm tra tương phản và mù màu trên cả hai nền.
@@ -152,13 +152,14 @@ extension SleepStage {
 extension WorkoutKind {
     var label: String {
         switch self {
-        case .basketball: "Bóng rổ"
-        case .running: "Chạy bộ"
-        case .walking: "Đi bộ"
-        case .cycling: "Đạp xe"
-        case .swimming: "Bơi"
+        case .basketball: String(localized: "Bóng rổ")
+        case .running: String(localized: "Chạy bộ")
+        case .walking: String(localized: "Đi bộ")
+        case .cycling: String(localized: "Đạp xe")
+        case .swimming: String(localized: "Bơi")
         case .strength: "Calisthenics"
-        case .sport(let name), .other(let name): name
+        // Tên môn là danh tính đã lưu bằng tiếng Việt; chỉ dịch khi hiện ra.
+        case .sport(let name), .other(let name): String(localized: String.LocalizationValue(name))
         }
     }
     var icon: String {
@@ -178,18 +179,18 @@ extension WorkoutKind {
 /// Số hiển thị; nil luôn thành "Chưa có", không bao giờ là 0 giả.
 enum Format {
     static func number(_ value: Double?, digits: Int = 0) -> String? {
-        value.map { $0.formatted(.number.precision(.fractionLength(0...digits)).locale(Locale(identifier: "vi_VN"))) }
+        value.map { $0.formatted(.number.precision(.fractionLength(0...digits)).locale(Language.locale)) }
     }
     static func duration(_ minutes: Double) -> String {
         let total = Int(minutes.rounded())
-        return total < 60 ? "\(total) phút" : "\(total / 60) giờ \(total % 60) phút"
+        return total < 60 ? String(localized: "\(total) phút") : String(localized: "\(total / 60) giờ \(total % 60) phút")
     }
     static func hoursMinutes(_ minutes: Double) -> String {
         let total = Int(minutes.rounded())
         return String(format: "%d:%02d", total / 60, total % 60)
     }
     static func clock(_ date: Date) -> String {
-        date.formatted(.dateTime.hour(.twoDigits(amPM: .omitted)).minute(.twoDigits).locale(Locale(identifier: "vi_VN")))
+        date.formatted(.dateTime.hour(.twoDigits(amPM: .omitted)).minute(.twoDigits).locale(Language.locale))
     }
     static func clock(hour: Double) -> String {
         let total = Int((hour * 60).rounded())
@@ -292,7 +293,7 @@ struct BigNumber: View {
         }
             .font(.system(size: size, weight: .semibold, design: .monospaced))
             .foregroundStyle(value == nil ? Theme.muted : Theme.ink)
-            .accessibilityLabel(value.map { String(Int($0.rounded())) } ?? "Chưa có")
+            .accessibilityLabel(value.map { String(Int($0.rounded())) } ?? String(localized: "Chưa có"))
     }
 }
 

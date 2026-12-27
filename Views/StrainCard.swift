@@ -35,10 +35,10 @@ struct StrainCard: View {
             Spacer(minLength: 0)
             VStack(spacing: 6) {
                 MetricRow(
-                    label: report.workouts.isEmpty ? "Buổi tập" : "\(report.workouts.count) buổi tập",
+                    label: report.workouts.isEmpty ? String(localized: "Buổi tập") : String(localized: "\(report.workouts.count) buổi tập"),
                     value: report.workouts.isEmpty ? "0" : "+\(gained)")
-                MetricRow(label: "Vận động", value: Format.number(report.daily.activeCalories), unit: "kcal")
-                MetricRow(label: "Bước", value: Format.number(report.daily.steps))
+                MetricRow(label: String(localized: "Vận động"), value: Format.number(report.daily.activeCalories), unit: "kcal")
+                MetricRow(label: String(localized: "Bước"), value: Format.number(report.daily.steps))
             }
         }
         .onVisible($visible)

@@ -6,9 +6,9 @@ enum SleepMode: String, CaseIterable, Identifiable, Sendable {
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .peak: "Đỉnh cao"
-        case .perform: "Ổn định"
-        case .getBy: "Vừa đủ"
+        case .peak: String(localized: "Đỉnh cao")
+        case .perform: String(localized: "Ổn định")
+        case .getBy: String(localized: "Vừa đủ")
         }
     }
     var factor: Double {
@@ -44,15 +44,15 @@ struct DayPlan: Equatable, Sendable {
             why.append("Recovery \(Int(recovery.rounded()))")
             var isEased = false
             if let debt, debt.minutes >= Self.highDebt {
-                why.append("nợ ngủ \(Int((debt.minutes / 60).rounded())) giờ")
+                why.append(String(localized: "nợ ngủ \(Int((debt.minutes / 60).rounded())) giờ"))
                 isEased = true
             }
             if let load, load.week >= load.month * Self.highLoad {
-                why.append("tuần này tập nặng hơn thường lệ \(Int(((load.week / load.month - 1) * 100).rounded()))%")
+                why.append(String(localized: "tuần này tập nặng hơn thường lệ \(Int(((load.week / load.month - 1) * 100).rounded()))%"))
                 isEased = true
             }
             if bodySignals?.state == .alert {
-                why.append("tín hiệu đêm đang lệch khỏi mức quen")
+                why.append(String(localized: "tín hiệu đêm đang lệch khỏi mức quen"))
                 isEased = true
             }
             if isEased { target = max(0, target.lowerBound - 10)...(target.upperBound - 10) }

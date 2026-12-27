@@ -1,10 +1,12 @@
+<img src="docs/images/logo.png" width="112" alt="Helio Hub logo: a pixel dragon curled into a ring around a sun with a heart">
+
 # Helio Hub
 
 [Tiếng Việt](README.vi.md)
 
 An iPhone app for the Amazfit Helio Strap. It reads the health data that Zepp writes to Apple Health, scores your day on the phone, and hands each score to a pixel beast that evolves as you do.
 
-No account, no server, no analytics. **The interface is in Vietnamese only for now.**
+No account, no server, no analytics. The interface comes in **English and Vietnamese** and follows your iPhone; to use the other one, open the app's Settings and tap Language.
 
 <p>
 <img src="docs/images/home.jpg" width="24%" alt="Home screen with the daily summary">
@@ -59,7 +61,11 @@ Data stays on your iPhone. Apple Health access is read-only. The strap key is ke
 
 ## Contributing
 
-`tools/test.sh` runs the tests in the simulator. The project file is generated: change `project.yml` and run `xcodegen generate` (`brew install xcodegen`). How everything works is described in [docs/DEVELOPMENT.vi.md](docs/DEVELOPMENT.vi.md) (Vietnamese). An English translation of the interface would be a very welcome contribution.
+`tools/test.sh` runs the tests in the simulator. The project file is generated: change `project.yml` and run `xcodegen generate` (`brew install xcodegen`). How everything works is described in [docs/DEVELOPMENT.vi.md](docs/DEVELOPMENT.vi.md) (Vietnamese).
+
+**Text and translations.** Strings in the code are Vietnamese and act as keys. English lives in `Resources/Localizable.xcstrings`, which you can edit in Xcode. `tools/test.sh` fails if a string has no translation. New languages are welcome.
+
+**Icon.** The dragon is a pixel grid in `tools/icon.py`. Its body carries the colors of the four scores, the ring is the strap, and the sun is Helio.
 
 ## License
 

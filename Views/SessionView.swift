@@ -16,9 +16,9 @@ struct SessionView: View {
 
     static func when(_ entry: WorkoutEntry) -> String {
         let calendar = Calendar.current
-        let day = calendar.isDateInToday(entry.start) ? "Hôm nay"
-            : calendar.isDateInYesterday(entry.start) ? "Hôm qua"
-            : entry.start.formatted(.dateTime.weekday(.wide).day().month(.defaultDigits).locale(Locale(identifier: "vi_VN")))
+        let day = calendar.isDateInToday(entry.start) ? String(localized: "Hôm nay")
+            : calendar.isDateInYesterday(entry.start) ? String(localized: "Hôm qua")
+            : entry.start.formatted(.dateTime.weekday(.wide).day().month(.defaultDigits).locale(Language.locale))
         return "\(day), \(Format.clock(entry.start))"
     }
 
@@ -33,7 +33,7 @@ struct SessionView: View {
                     stage(session, hasHeart: stats != nil)
                     VStack(alignment: .leading, spacing: 8) {
                         Text(Self.when(session.entry)).font(.subheadline).foregroundStyle(Theme.muted)
-                        Text(stats?.story ?? "Zepp không ghi nhịp tim cho buổi này, nên chỉ có thời gian và calo.")
+                        Text(stats?.story ?? String(localized: "Zepp không ghi nhịp tim cho buổi này, nên chỉ có thời gian và calo."))
                             .font(.system(.title3, design: .serif, weight: .semibold)).fixedSize(horizontal: false, vertical: true)
                     }
                     figures(session.entry, stats)
@@ -44,7 +44,7 @@ struct SessionView: View {
                         drop(stats)
                         peers(session, stats)
                     }
-                    Block(title: "Cảm giác của bạn", note: "Đồng hồ không đo được cơ mỏi tới đâu. Chấm ngay sau khi tập là chính xác nhất.") {
+                    Block(title: String(localized: "Cảm giác của bạn"), note: String(localized: "Đồng hồ không đo được cơ mỏi tới đâu. Chấm ngay sau khi tập là chính xác nhất.")) {
                         MuscularRPERow(workoutID: session.id)
                     }
                     if showsBeasts, let report, CourtView(workout: session.entry, report: report, maxHR: model.maxHR) != nil {
@@ -60,14 +60,14 @@ struct SessionView: View {
         .scrollIndicators(.hidden)
         .background { Theme.background }
         .foregroundStyle(Theme.ink)
-        .navigationTitle(session?.entry.kind.label ?? "Buổi tập")
+        .navigationTitle(session?.entry.kind.label ?? String(localized: "Buổi tập"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.hidden, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu("Đổi môn") {
                     ForEach(SportChoice.all, id: \.label) { choice in
-                        Button(choice.label, systemImage: choice.kind.icon) { Task { await model.setSport(choice.label, for: id) } }
+                        Button(choice.kind.label, systemImage: choice.kind.icon) { Task { await model.setSport(choice.label, for: id) } }
                     }
                 }
                 .tint(Theme.ink)
@@ -107,29 +107,29 @@ struct SessionView: View {
 
     private func figures(_ entry: WorkoutEntry, _ stats: SessionStats?) -> some View {
         var items: [(label: String, value: String?, unit: String)] = [
-            ("Thời gian", Format.hoursMinutes(entry.minutes), ""),
-            ("Trung bình", Format.number(stats?.average ?? entry.avgHR), "bpm"),
-            ("Cao nhất", Format.number(stats?.peak.bpm ?? entry.maxHR), "bpm"),
-            ("Calo", Format.number(entry.activeCalories), "kcal"),
-            ("Tải tim", Format.number(stats?.load), ""),
-            ("Dự trữ tim đã dùng", stats?.reserve.map { "\(Int($0.rounded()))%" }, ""),
+            (String(localized: "Thời gian"), Format.hoursMinutes(entry.minutes), ""),
+            (String(localized: "Trung bình"), Format.number(stats?.average ?? entry.avgHR), "bpm"),
+            (String(localized: "Cao nhất"), Format.number(stats?.peak.bpm ?? entry.maxHR), "bpm"),
+            (String(localized: "Calo"), Format.number(entry.activeCalories), "kcal"),
+            (String(localized: "Tải tim"), Format.number(stats?.load), ""),
+            (String(localized: "Dự trữ tim đã dùng"), stats?.reserve.map { "\(Int($0.rounded()))%" }, ""),
         ]
         if let km = entry.distanceKm, km > 0.05 {
-            items.append(("Quãng đường", Format.number(km, digits: 2), "km"))
+            items.append((String(localized: "Quãng đường"), Format.number(km, digits: 2), "km"))
             let pace = entry.minutes / km
-            items.append(("Tốc độ", String(format: "%d:%02d", Int(pace), Int(pace.truncatingRemainder(dividingBy: 1) * 60)), "/km"))
+            items.append((String(localized: "Tốc độ"), String(format: "%d:%02d", Int(pace), Int(pace.truncatingRemainder(dividingBy: 1) * 60)), "/km"))
         }
         return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), alignment: .topLeading), count: 3), alignment: .leading, spacing: 18) {
             ForEach(items, id: \.label) { Figure(label: $0.label, value: $0.value, unit: $0.unit) }
         }
     }
 
-    private static let zoneNames = ["Rất nhẹ", "Nhẹ", "Vừa", "Nặng", "Tối đa"]
+    private static let zoneNames = [String(localized: "Rất nhẹ"), String(localized: "Nhẹ"), String(localized: "Vừa"), String(localized: "Nặng"), String(localized: "Tối đa")]
 
     /// Tải tim là phút nhân trọng số vùng, phần mà buổi này cộng vào Strain của ngày.
     private func zones(_ stats: SessionStats) -> some View {
         let most = max(1, stats.zoneMinutes.max() ?? 1)
-        return Block(title: "Thời gian ở từng vùng", note: "Tính theo nhịp tối đa \(model.maxHR) bpm. Tải tim cộng số phút ở mỗi vùng, vùng càng cao tính càng nặng.") {
+        return Block(title: String(localized: "Thời gian ở từng vùng"), note: String(localized: "Tính theo nhịp tối đa \(model.maxHR) bpm. Tải tim cộng số phút ở mỗi vùng, vùng càng cao tính càng nặng.")) {
             VStack(spacing: 10) {
                 ForEach((0..<5).reversed(), id: \.self) { i in
                     let limit = Scoring.zones[4 - i].pct, minutes = stats.zoneMinutes[i]
@@ -154,14 +154,14 @@ struct SessionView: View {
     }
 
     private func surges(_ stats: SessionStats, _ entry: WorkoutEntry) -> some View {
-        Block(title: "Những lần bứt lên", note: "Một lần bứt bắt đầu khi tim qua 80% nhịp tối đa và kết thúc khi xuống dưới 75%.") {
+        Block(title: String(localized: "Những lần bứt lên"), note: String(localized: "Một lần bứt bắt đầu khi tim qua 80% nhịp tối đa và kết thúc khi xuống dưới 75%.")) {
             if stats.surges.isEmpty {
                 Text("Buổi này tim chưa lên tới 80%.").font(.subheadline).foregroundStyle(Theme.muted)
             } else {
                 HStack(alignment: .top, spacing: 12) {
-                    Figure(label: "Số lần", value: "\(stats.surges.count)")
-                    Figure(label: "Dài nhất", value: stats.longestSurge.map { String(format: "%d:%02d", Int($0.minutes), Int(($0.minutes * 60).rounded()) % 60) }, unit: "phút")
-                    Figure(label: "Tổng cộng", value: Format.duration(stats.surges.reduce(0) { $0 + $1.minutes }))
+                    Figure(label: String(localized: "Số lần"), value: "\(stats.surges.count)")
+                    Figure(label: String(localized: "Dài nhất"), value: stats.longestSurge.map { String(format: "%d:%02d", Int($0.minutes), Int(($0.minutes * 60).rounded()) % 60) }, unit: String(localized: "phút"))
+                    Figure(label: String(localized: "Tổng cộng"), value: Format.duration(stats.surges.reduce(0) { $0 + $1.minutes }))
                 }
                 Chart(Array(stats.surges.enumerated()), id: \.offset) { _, s in
                     RectangleMark(
@@ -175,7 +175,7 @@ struct SessionView: View {
                 .chartXAxis {
                     AxisMarks(values: .automatic(desiredCount: 5)) { value in
                         AxisGridLine().foregroundStyle(Theme.ink.opacity(0.08))
-                        AxisValueLabel { AxisText(text: "\(value.as(Int.self) ?? 0)p") }
+                        AxisValueLabel { AxisText(text: String(localized: "\(value.as(Int.self) ?? 0)p")) }
                     }
                 }
                 .chartYAxis {
@@ -201,7 +201,7 @@ struct SessionView: View {
 
     private func quarters(_ stats: SessionStats) -> some View {
         let known = stats.quarters.compactMap { $0 }, low = (known.min() ?? 0) - 12, high = known.max() ?? 1
-        return Block(title: "Bốn chặng", note: pacing(stats.quarters)) {
+        return Block(title: String(localized: "Bốn chặng"), note: pacing(stats.quarters)) {
             HStack(alignment: .bottom, spacing: 8) {
                 ForEach(0..<4, id: \.self) { q in
                     VStack(spacing: 6) {
@@ -223,16 +223,16 @@ struct SessionView: View {
     }
 
     private func pacing(_ quarters: [Double?]) -> String {
-        guard let first = quarters[0], let last = quarters[3] else { return "Nhịp tim trung bình của từng phần tư buổi tập." }
+        guard let first = quarters[0], let last = quarters[3] else { return String(localized: "Nhịp tim trung bình của từng phần tư buổi tập.") }
         let gap = Int((last - first).rounded())
-        return abs(gap) < 4 ? "Bạn giữ nhịp đều từ đầu tới cuối." : "Chặng cuối \(gap > 0 ? "cao" : "thấp") hơn chặng đầu \(abs(gap)) bpm."
+        return abs(gap) < 4 ? String(localized: "Bạn giữ nhịp đều từ đầu tới cuối.") : gap > 0 ? String(localized: "Chặng cuối cao hơn chặng đầu \(gap) bpm.") : String(localized: "Chặng cuối thấp hơn chặng đầu \(-gap) bpm.")
     }
 
     private func drop(_ stats: SessionStats) -> some View {
-        Block(title: "Tim hạ sau khi dừng", note: "Hạ càng nhanh thì thường là thể lực càng tốt. Bấm kết thúc trong Zepp ngay lúc ngừng tập thì số mới đúng.") {
+        Block(title: String(localized: "Tim hạ sau khi dừng"), note: String(localized: "Hạ càng nhanh thì thường là thể lực càng tốt. Bấm kết thúc trong Zepp ngay lúc ngừng tập thì số mới đúng.")) {
             HStack(alignment: .top, spacing: 12) {
-                Figure(label: "Sau 1 phút", value: Format.number(stats.drop.one), unit: "bpm")
-                Figure(label: "Sau 2 phút", value: Format.number(stats.drop.two), unit: "bpm")
+                Figure(label: String(localized: "Sau 1 phút"), value: Format.number(stats.drop.one), unit: "bpm")
+                Figure(label: String(localized: "Sau 2 phút"), value: Format.number(stats.drop.two), unit: "bpm")
             }
         }
     }
@@ -242,12 +242,12 @@ struct SessionView: View {
             .compactMap { s in SessionStats(s, maxHR: Double(model.maxHR)).map { (s.entry, $0) } }
         if others.count >= 2 {
             let mean = { (value: ((WorkoutEntry, SessionStats)) -> Double) in others.reduce(0) { $0 + value($1) } / Double(others.count) }
-            Block(title: "So với các buổi \(session.entry.kind.label) khác", note: "Trung bình \(others.count) buổi trong 90 ngày.") {
+            Block(title: String(localized: "So với các buổi \(session.entry.kind.label) khác"), note: String(localized: "Trung bình \(others.count) buổi trong 90 ngày.")) {
                 VStack(spacing: 12) {
-                    versus("Thời gian", session.entry.minutes, mean { $0.0.minutes }, "phút")
-                    versus("Nhịp trung bình", stats.average, mean { $0.1.average }, "bpm")
-                    versus("Tim trên 80%", stats.hardMinutes, mean { $0.1.hardMinutes }, "phút")
-                    versus("Tải tim", stats.load, mean { $0.1.load }, "")
+                    versus(String(localized: "Thời gian"), session.entry.minutes, mean { $0.0.minutes }, String(localized: "phút"))
+                    versus(String(localized: "Nhịp trung bình"), stats.average, mean { $0.1.average }, "bpm")
+                    versus(String(localized: "Tim trên 80%"), stats.hardMinutes, mean { $0.1.hardMinutes }, String(localized: "phút"))
+                    versus(String(localized: "Tải tim"), stats.load, mean { $0.1.load }, "")
                 }
             }
         }
@@ -259,7 +259,7 @@ struct SessionView: View {
             Text(label).foregroundStyle(Theme.muted)
             Spacer(minLength: 8)
             Text("\(Int(now.rounded())) \(unit)").fontWeight(.semibold)
-            Text(gap == 0 ? "như thường lệ" : "\(gap > 0 ? "hơn" : "kém") \(abs(gap))").font(.footnote).foregroundStyle(Theme.muted).frame(width: 92, alignment: .trailing)
+            Text(gap == 0 ? "như thường lệ" : gap > 0 ? "hơn \(gap)" : "kém \(-gap)").font(.footnote).foregroundStyle(Theme.muted).frame(width: 92, alignment: .trailing)
         }
         .font(.subheadline).monospacedDigit()
         .accessibilityElement(children: .combine)
@@ -305,8 +305,8 @@ private struct CameraChoice: View {
 
     var body: some View {
         HStack(spacing: -1) {
-            option("Toàn cảnh", false)
-            option("Cận cảnh", true)
+            option(String(localized: "Toàn cảnh"), false)
+            option(String(localized: "Cận cảnh"), true)
         }
         .buttonStyle(.plain)
     }

@@ -24,13 +24,13 @@ struct HomeView: View {
                 if Reminders.isExpiringSoon(expiry: Reminders.expiry), let expiry = Reminders.expiry {
                     Notice(
                         icon: "clock.badge.exclamationmark",
-                        text: "Bản cài miễn phí sắp hết hạn lúc \(Format.clock(expiry)) ngày \(expiry.formatted(.dateTime.day().month(.defaultDigits).locale(Locale(identifier: "vi_VN")))). Cắm cáp vào Mac và cài đè trước mốc này để giữ dữ liệu."
+                        text: String(localized: "Bản cài miễn phí sắp hết hạn lúc \(Format.clock(expiry)) ngày \(expiry.formatted(.dateTime.day().month(.defaultDigits).locale(Language.locale))). Cắm cáp vào Mac và cài đè trước mốc này để giữ dữ liệu.")
                     )
                 }
                 if let message = model.errorMessage {
                     Notice(icon: "lock.fill", text: message)
                 } else if model.source == .live && model.hasNoData {
-                    Notice(icon: "heart.text.square.fill", text: "Apple Health chưa có dữ liệu. Trong Zepp, bật đồng bộ Apple Health. Sau đó mở Sức khỏe → ảnh hồ sơ → Ứng dụng → Helio Hub và cho phép đọc.")
+                    Notice(icon: "heart.text.square.fill", text: String(localized: "Apple Health chưa có dữ liệu. Trong Zepp, bật đồng bộ Apple Health. Sau đó mở Sức khỏe → ảnh hồ sơ → Ứng dụng → Helio Hub và cho phép đọc."))
                 }
                 if let report = model.report {
                     cards(report)
@@ -50,9 +50,9 @@ struct HomeView: View {
 
     private func actions(_ report: DayReport) -> some View {
         HStack(spacing: 8) {
-            Button { isSharing = true } label: { action("Chia sẻ", "square.and.arrow.up") }
-            NavigationLink { RecordsView() } label: { action("Kỷ lục", "trophy") }
-            Button { isBreathing = true } label: { action("Thở", "square") }
+            Button { isSharing = true } label: { action(String(localized: "Chia sẻ"), "square.and.arrow.up") }
+            NavigationLink { RecordsView() } label: { action(String(localized: "Kỷ lục"), "trophy") }
+            Button { isBreathing = true } label: { action(String(localized: "Thở"), "square") }
             // Buổi mới nhất có đủ nhịp tim để chiếu.
             if showsBeasts, let last = report.workouts.last(where: { CourtView(workout: $0, report: report, maxHR: model.maxHR) != nil }) {
                 Button { court = last } label: { action("3D", "play.fill") }
@@ -263,7 +263,7 @@ private struct Notice: View {
 
 private struct DayStrip: View {
     @Environment(DashboardViewModel.self) private var model
-    private static let locale = Locale(identifier: "vi_VN")
+    private static let locale = Language.locale
 
     var body: some View {
         ScrollView(.horizontal) {

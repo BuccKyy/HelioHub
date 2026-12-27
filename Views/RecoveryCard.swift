@@ -19,8 +19,8 @@ struct RecoveryCard: View {
             Spacer(minLength: 0)
             if report.scores.recovery == nil {
                 EmptyHint(text: report.scores.baselineReady
-                    ? "Chưa có. Mở Zepp để đồng bộ đêm qua, rồi kéo xuống làm mới."
-                    : "Chưa có. Cần 3 ngày HRV hoặc nhịp nghỉ từ Zepp để có mốc so sánh.")
+                    ? String(localized: "Chưa có. Mở Zepp để đồng bộ đêm qua, rồi kéo xuống làm mới.")
+                    : String(localized: "Chưa có. Cần 3 ngày HRV hoặc nhịp nghỉ từ Zepp để có mốc so sánh."))
             }
             VStack(spacing: 6) {
                 metric("HRV", report.hrv.value, "ms", base: report.hrv.base)

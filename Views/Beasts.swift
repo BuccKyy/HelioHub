@@ -7,10 +7,10 @@ enum Beast: String, CaseIterable, Identifiable, Sendable {
 
     var name: String {
         switch self {
-        case .phoenix: "Phụng"
-        case .dragon: "Rồng"
-        case .qilin: "Lân"
-        case .turtle: "Quy"
+        case .phoenix: String(localized: "Phụng")
+        case .dragon: String(localized: "Rồng")
+        case .qilin: String(localized: "Lân")
+        case .turtle: String(localized: "Quy")
         }
     }
 

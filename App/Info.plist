@@ -32,6 +32,8 @@
 	<string>Helio Hub lưu ảnh chia sẻ của một ngày vào thư viện khi bạn chọn Lưu ảnh.</string>
 	<key>UILaunchScreen</key>
 	<dict/>
+	<key>UIPrefersShowingLanguageSettings</key>
+	<true/>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>

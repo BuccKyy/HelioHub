@@ -187,7 +187,7 @@ struct RootView: View {
             return
         }
         lockError = nil
-        context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Mở khóa dữ liệu sức khỏe Helio Hub") { success, err in
+        context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: String(localized: "Mở khóa dữ liệu sức khỏe Helio Hub")) { success, err in
             Task { @MainActor in
                 if success {
                     isUnlocked = true
@@ -217,10 +217,10 @@ enum Tab: CaseIterable {
     var label: String {
         switch self {
         case .home: "Home"
-        case .training: "Tập"
-        case .trends: "Xu hướng"
-        case .journal: "Nhật ký"
-        case .settings: "Cài đặt"
+        case .training: String(localized: "Tập")
+        case .trends: String(localized: "Xu hướng")
+        case .journal: String(localized: "Nhật ký")
+        case .settings: String(localized: "Cài đặt")
         }
     }
     var icon: String {

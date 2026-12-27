@@ -5,27 +5,27 @@ enum Habit: String, Codable, CaseIterable, Identifiable, Sendable {
     var id: String { rawValue }
     var name: String {
         switch self {
-        case .coffee: "Cà phê muộn"
-        case .alcohol: "Rượu bia"
-        case .lateMeal: "Ăn khuya"
-        case .stress: "Căng thẳng"
-        case .screen: "Màn hình trước ngủ"
-        case .lateWorkout: "Tập muộn"
-        case .relax: "Thư giãn / thở 4–4"
-        case .nap: "Ngủ trưa"
+        case .coffee: String(localized: "Cà phê muộn")
+        case .alcohol: String(localized: "Rượu bia")
+        case .lateMeal: String(localized: "Ăn khuya")
+        case .stress: String(localized: "Căng thẳng")
+        case .screen: String(localized: "Màn hình trước ngủ")
+        case .lateWorkout: String(localized: "Tập muộn")
+        case .relax: String(localized: "Thư giãn / thở 4–4")
+        case .nap: String(localized: "Ngủ trưa")
         }
     }
     /// Quy ước để ngày nào cũng ghi giống nhau.
     var rule: String {
         switch self {
-        case .coffee: "Sau 14:00"
-        case .alcohol: "Từ một ly"
-        case .lateMeal: "Trong 2 giờ trước ngủ"
-        case .stress: "Hơn ngày thường"
-        case .screen: "Trong 1 giờ trước ngủ"
-        case .lateWorkout: "Sau 20:00"
-        case .relax: "Trước khi ngủ"
-        case .nap: "Từ 20 phút"
+        case .coffee: String(localized: "Sau 14:00")
+        case .alcohol: String(localized: "Từ một ly")
+        case .lateMeal: String(localized: "Trong 2 giờ trước ngủ")
+        case .stress: String(localized: "Hơn ngày thường")
+        case .screen: String(localized: "Trong 1 giờ trước ngủ")
+        case .lateWorkout: String(localized: "Sau 20:00")
+        case .relax: String(localized: "Trước khi ngủ")
+        case .nap: String(localized: "Từ 20 phút")
         }
     }
     var icon: String {
@@ -49,10 +49,10 @@ enum Outcome: String, CaseIterable, Identifiable, Sendable {
     var name: String {
         switch self {
         case .hrv: "HRV"
-        case .restingHR: "Nhịp nghỉ"
-        case .sleepHR: "Nhịp tim khi ngủ"
-        case .asleep: "Thời gian ngủ"
-        case .waso: "Thức giữa giấc"
+        case .restingHR: String(localized: "Nhịp nghỉ")
+        case .sleepHR: String(localized: "Nhịp tim khi ngủ")
+        case .asleep: String(localized: "Thời gian ngủ")
+        case .waso: String(localized: "Thức giữa giấc")
         case .deep: "Deep"
         }
     }
@@ -60,7 +60,7 @@ enum Outcome: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .hrv: "ms"
         case .restingHR, .sleepHR: "bpm"
-        case .asleep, .waso, .deep: "phút"
+        case .asleep, .waso, .deep: String(localized: "phút")
         }
     }
     func value(_ p: DayPoint) -> Double? {
@@ -169,7 +169,7 @@ struct Journal: Codable, Equatable, Sendable {
         let rows = days.sorted { $0.key < $1.key }.map { day, habits in
             ([day] + Habit.allCases.map { habits.contains($0) ? "1" : "0" }).joined(separator: ",")
         }
-        return ((["Ngày"] + Habit.allCases.map(\.name)).joined(separator: ",") + "\n" + rows.joined(separator: "\n") + "\n")
+        return (([String(localized: "Ngày")] + Habit.allCases.map(\.name)).joined(separator: ",") + "\n" + rows.joined(separator: "\n") + "\n")
     }
 
     /// Nhật ký cho dữ liệu mẫu: cà phê muộn hay rơi vào trước đêm ngủ ít.

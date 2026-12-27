@@ -9,7 +9,7 @@ struct SleepCard: View {
     static let shown: [SleepStage] = [.deep, .rem, .core, .awake]
 
     var body: some View {
-        StatCard(title: "Sleep Regen", subtitle: "Hồi phục", icon: "moon.stars.fill", color: Theme.sleep, beast: .turtle, score: report.scores.sleep) {
+        StatCard(title: "Sleep Regen", subtitle: String(localized: "Hồi phục"), icon: "moon.stars.fill", color: Theme.sleep, beast: .turtle, score: report.scores.sleep) {
             if let sleep = report.sleep {
                 HStack(alignment: .lastTextBaseline) {
                     HStack(alignment: .firstTextBaseline, spacing: 4) {
@@ -50,12 +50,12 @@ struct SleepCard: View {
             } else {
                 HStack(alignment: .center, spacing: 12) {
                     HandSketch(kind: .sleepMoon, size: 44)
-                    EmptyHint(text: "Chưa có. Đeo Helio Strap khi ngủ, sáng dậy mở Zepp để đồng bộ rồi kéo xuống làm mới.")
+                    EmptyHint(text: String(localized: "Chưa có. Đeo Helio Strap khi ngủ, sáng dậy mở Zepp để đồng bộ rồi kéo xuống làm mới."))
                 }
             }
             Divider().overlay(Theme.line)
             labTable
-            DetailLink(text: "Xem chi tiết giấc ngủ")
+            DetailLink(text: String(localized: "Xem chi tiết giấc ngủ"))
         }
         .onVisible($visible)
         // Buff đầu ngày: biểu đồ vẽ ra một lần từ lúc ngủ tới lúc dậy.
@@ -81,7 +81,7 @@ struct SleepCard: View {
             ForEach(metrics) { m in
                 GridRow {
                     Text(m.name)
-                    Text(m.text ?? "Chưa có").fontWeight(m.value == nil ? .regular : .semibold)
+                    Text(m.text ?? String(localized: "Chưa có")).fontWeight(m.value == nil ? .regular : .semibold)
                         .foregroundStyle(m.value == nil ? Theme.muted : Theme.ink)
                     Text(m.reference.text).foregroundStyle(Theme.muted)
                     ZStack { if let flag = m.flag { FlagLabel(flag: flag, iconOnly: true) } }.frame(width: 14)

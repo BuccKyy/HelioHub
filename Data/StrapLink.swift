@@ -36,8 +36,8 @@ final class StrapLink: NSObject, StrapTransport {
     }
 
     func subscribe(_ port: StrapPort) async throws {
-        guard let strap, let characteristic = ports[port] else { throw StrapError.broken("thiếu đường \(port.rawValue)") }
-        try await wait(seconds: 10, onTimeout: .noReply("bật thông báo \(port.rawValue)")) {
+        guard let strap, let characteristic = ports[port] else { throw StrapError.broken(String(localized: "thiếu đường \(port.rawValue)")) }
+        try await wait(seconds: 10, onTimeout: .noReply(String(localized: "bật thông báo \(port.rawValue)"))) {
             strap.setNotifyValue(true, for: characteristic)
         }
     }
@@ -53,7 +53,7 @@ final class StrapLink: NSObject, StrapTransport {
         let alarm = Task {
             try await Task.sleep(for: .seconds(seconds))
             // Đã thấy vòng mà không nối xong thì khác với không tìm thấy.
-            finish(onTimeout == .notFound && strap != nil ? StrapError.noReply("kết nối") : onTimeout)
+            finish(onTimeout == .notFound && strap != nil ? StrapError.noReply(String(localized: "kết nối")) : onTimeout)
         }
         defer { alarm.cancel() }
         try await withCheckedThrowingContinuation {
@@ -111,7 +111,7 @@ extension StrapLink: @preconcurrency CBCentralManagerDelegate, @preconcurrency C
 
     func peripheral(_ peripheral: CBPeripheral, didDiscoverServices error: Error?) {
         let found = peripheral.services ?? []
-        guard !found.isEmpty else { return lost(.broken("vòng không có dịch vụ nào")) }
+        guard !found.isEmpty else { return lost(.broken(String(localized: "vòng không có dịch vụ nào"))) }
         pendingServices = found.count
         for s in found { peripheral.discoverCharacteristics(StrapPort.allCases.map(Self.uuid), for: s) }
     }
@@ -126,13 +126,13 @@ extension StrapLink: @preconcurrency CBCentralManagerDelegate, @preconcurrency C
         if found == StrapPort.required.count {
             finish(nil)
         } else {
-            finish(StrapError.broken("chỉ thấy \(found)/3 đường dữ liệu"))
+            finish(StrapError.broken(String(localized: "chỉ thấy \(found)/3 đường dữ liệu")))
         }
     }
 
     func peripheral(_ peripheral: CBPeripheral, didUpdateNotificationStateFor characteristic: CBCharacteristic, error: Error?) {
         if let error {
-            finish(StrapError.broken("không bật được thông báo, mã \((error as NSError).code)"))
+            finish(StrapError.broken(String(localized: "không bật được thông báo, mã \((error as NSError).code)")))
         } else {
             finish(nil)
         }

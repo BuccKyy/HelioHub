@@ -38,7 +38,7 @@ struct TrendsView: View {
                         .padding(.top, 2)
                 }
                 .padding(.top, 8)
-                Choice(selection: $span, options: spans.map { ($0, "\($0) ngày") })
+                Choice(selection: $span, options: spans.map { ($0, String(localized: "\($0) ngày")) })
                 if model.isFillingHistory {
                     ProgressView("Đang đọc các ngày cũ").font(.footnote).tint(Theme.ink)
                 }
@@ -61,12 +61,12 @@ struct TrendsView: View {
     private var statement: some View {
         let week = Stats.mean(model.trend(.hrv, last: 7).map(\.value)), month = model.trend(.hrv, last: 28).map(\.value)
         guard let week, month.count >= 14, let base = Stats.mean(month), base > 0 else {
-            return Statement(head: "Đang gom số.", rest: "Cần 14 đêm có HRV trong 28 ngày để so tuần này với tháng.")
+            return Statement(head: String(localized: "Đang gom số."), rest: String(localized: "Cần 14 đêm có HRV trong 28 ngày để so tuần này với tháng."))
         }
         let percent = Int(((week / base - 1) * 100).rounded())
         return Statement(
-            head: percent == 0 ? "HRV tuần này đi ngang." : "HRV tuần này \(percent > 0 ? "cao" : "thấp") hơn \(abs(percent))%.",
-            rest: "So với trung bình 28 ngày của chính bạn.")
+            head: percent == 0 ? String(localized: "HRV tuần này đi ngang.") : percent > 0 ? String(localized: "HRV tuần này cao hơn \(percent)%.") : String(localized: "HRV tuần này thấp hơn \(-percent)%."),
+            rest: String(localized: "So với trung bình 28 ngày của chính bạn."))
     }
 
     /// Nói rõ còn thiếu bao nhiêu đêm, để khối trống không trông như hỏng.
@@ -74,8 +74,8 @@ struct TrendsView: View {
         let need = SleepRegularity.minPairs
         let nights = model.trend(.asleep, last: SleepRegularity.scoreDays + 1).map(\.day)
         let pairs = zip(nights, nights.dropFirst()).filter { Calendar.current.date(byAdding: .day, value: 1, to: $0) == $1 }.count
-        let have = "Tám đêm gần nhất có \(nights.count) đêm có số, \(pairs)/\(need) cặp đêm liền nhau."
-        return pairs < need ? "\(have) Đeo vòng ngủ thêm ít nhất \(need - pairs) đêm liền để có điểm đầu tiên." : have
+        let have = String(localized: "Tám đêm gần nhất có \(nights.count) đêm có số, \(pairs)/\(need) cặp đêm liền nhau.")
+        return pairs < need ? String(localized: "\(have) Đeo vòng ngủ thêm ít nhất \(need - pairs) đêm liền để có điểm đầu tiên.") : have
     }
 
     private func block(_ metric: TrendMetric) -> some View {
@@ -88,7 +88,7 @@ struct TrendsView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(metric.name).font(.title3.bold()).accessibilityAddTraits(.isHeader)
                     if let focused {
-                        Text("\(focused.day.formatted(.dateTime.day().month(.defaultDigits).locale(Locale(identifier: "vi_VN")))): \(metric.text(focused.value))")
+                        Text("\(focused.day.formatted(.dateTime.day().month(.defaultDigits).locale(Language.locale))): \(metric.text(focused.value))")
                             .font(.system(.caption, design: .monospaced)).monospacedDigit().foregroundStyle(Theme.ink)
                     }
                 }
@@ -100,9 +100,9 @@ struct TrendsView: View {
             }
             if let mean = Stats.mean(points.map(\.value)) {
                 HStack(alignment: .top) {
-                    Figure(label: "Trung bình", value: metric.text(mean))
-                    Figure(label: "Mức thường", value: band(metric))
-                    Figure(label: "Có số", value: "\(points.count)/\(metric == .strain ? span - 1 : span) ngày")
+                    Figure(label: String(localized: "Trung bình"), value: metric.text(mean))
+                    Figure(label: String(localized: "Mức thường"), value: band(metric))
+                    Figure(label: String(localized: "Có số"), value: String(localized: "\(points.count)/\(metric == .strain ? span - 1 : span) ngày"))
                 }
                 TrendChart(metric: metric, points: points, band: Stats.band(model.trend(metric, last: 28).map(\.value)), days: model.dates(last: span), cursor: cursor)
                     .chartOverlay { proxy in
@@ -122,10 +122,10 @@ struct TrendsView: View {
                     .sensoryFeedback(.selection, trigger: cursor)
                     .accessibilityHidden(true)
             } else {
-                EmptyHint(text: metric.isWeekly ? regularityWait : "Chưa có số đo trong \(span) ngày này.")
+                EmptyHint(text: metric.isWeekly ? regularityWait : String(localized: "Chưa có số đo trong \(span) ngày này."))
             }
             if metric.isWeekly {
-                EmptyHint(text: "Mỗi điểm là SRI của tám đêm tính tới hôm đó: khả năng bạn cùng ngủ hoặc cùng thức ở cùng một phút của hai ngày liền nhau. 100 là giờ giấc y hệt mỗi ngày. Sleep Score cho trọn điểm độ đều từ \(Int(Scoring.regularityRange.hi)).")
+                EmptyHint(text: String(localized: "Mỗi điểm là SRI của tám đêm tính tới hôm đó: khả năng bạn cùng ngủ hoặc cùng thức ở cùng một phút của hai ngày liền nhau. 100 là giờ giấc y hệt mỗi ngày. Sleep Score cho trọn điểm độ đều từ \(Int(Scoring.regularityRange.hi))."))
             }
         }
     }
@@ -137,14 +137,14 @@ struct TrendsView: View {
             let sign = d >= 0 ? "+" : ""
             return "\(sign)\(Format.number(d, digits: digits) ?? "0")\(unit)"
         }
-        return Block(title: "Tóm tắt tuần này", note: "So trung bình 7 ngày gần nhất với 7 ngày liền trước (Strain bỏ hôm nay).") {
+        return Block(title: String(localized: "Tóm tắt tuần này"), note: String(localized: "So trung bình 7 ngày gần nhất với 7 ngày liền trước (Strain bỏ hôm nay).")) {
             HStack(alignment: .top) {
-                Figure(label: "Giấc ngủ", value: w.sleepAvg.map(Format.hoursMinutes), unit: deltaText(w.sleepDelta.map { $0 / 60 }, "h", 1) ?? "giờ")
+                Figure(label: String(localized: "Giấc ngủ"), value: w.sleepAvg.map(Format.hoursMinutes), unit: deltaText(w.sleepDelta.map { $0 / 60 }, "h", 1) ?? String(localized: "giờ"))
                 Figure(label: "HRV", value: w.hrvAvg.flatMap { Format.number($0) }, unit: deltaText(w.hrvDelta, " ms") ?? "ms")
-                Figure(label: "Strain", value: w.strainAvg.flatMap { Format.number($0) }, unit: deltaText(w.strainDelta, "") ?? "điểm")
+                Figure(label: "Strain", value: w.strainAvg.flatMap { Format.number($0) }, unit: deltaText(w.strainDelta, "") ?? String(localized: "điểm"))
             }
             if w.nightsCount == 0 {
-                EmptyHint(text: "Chưa có đêm ngủ nào trong 7 ngày gần nhất.")
+                EmptyHint(text: String(localized: "Chưa có đêm ngủ nào trong 7 ngày gần nhất."))
             }
         }
     }
@@ -160,7 +160,7 @@ struct TrendsView: View {
         for r in model.reports {
             if let s = r.scores.recovery, s >= 67 { run += 1; bestStreak = max(bestStreak, run) } else { run = 0 }
         }
-        return Block(title: "Phân bố vùng hồi phục (14 ngày)", note: "Xanh ≥ 67 (sẵn sàng), Vàng 34–66 (vừa sức), Đỏ < 34 (nên nghỉ).") {
+        return Block(title: String(localized: "Phân bố vùng hồi phục (14 ngày)"), note: String(localized: "Xanh ≥ 67 (sẵn sàng), Vàng 34–66 (vừa sức), Đỏ < 34 (nên nghỉ).")) {
             if total > 0 {
                 GeometryReader { geo in
                     HStack(spacing: 2) {
@@ -172,13 +172,13 @@ struct TrendsView: View {
                 .frame(height: 12)
                 .accessibilityLabel("\(green) ngày xanh, \(yellow) ngày vàng, \(red) ngày đỏ")
                 HStack(alignment: .top) {
-                    Figure(label: "Xanh", value: "\(green)", unit: "ngày")
-                    Figure(label: "Vàng", value: "\(yellow)", unit: "ngày")
-                    Figure(label: "Đỏ", value: "\(red)", unit: "ngày")
-                    Figure(label: "Chuỗi Xanh", value: "\(bestStreak)", unit: "ngày")
+                    Figure(label: String(localized: "Xanh"), value: "\(green)", unit: String(localized: "ngày"))
+                    Figure(label: String(localized: "Vàng"), value: "\(yellow)", unit: String(localized: "ngày"))
+                    Figure(label: String(localized: "Đỏ"), value: "\(red)", unit: String(localized: "ngày"))
+                    Figure(label: String(localized: "Chuỗi Xanh"), value: "\(bestStreak)", unit: String(localized: "ngày"))
                 }
             } else {
-                EmptyHint(text: "Cần ít nhất \(Scoring.minBaselineDays) đêm nền để tính phân bố vùng hồi phục.")
+                EmptyHint(text: String(localized: "Cần ít nhất \(Scoring.minBaselineDays) đêm nền để tính phân bố vùng hồi phục."))
             }
         }
     }
@@ -187,7 +187,7 @@ struct TrendsView: View {
     private var sleepHeatmap: some View {
         let spans = model.sleepSpans(last: min(span, 90))
         let hasAny = spans.contains { $0.bed != nil && $0.wake != nil }
-        return Block(title: "Bản đồ giờ ngủ", note: "Trục ngang là 20:00 đến 12:00 sáng hôm sau; mỗi hàng là một đêm, càng đậm là ngủ càng dài.") {
+        return Block(title: String(localized: "Bản đồ giờ ngủ"), note: String(localized: "Trục ngang là 20:00 đến 12:00 sáng hôm sau; mỗi hàng là một đêm, càng đậm là ngủ càng dài.")) {
             if hasAny {
                 Canvas { context, size in
                     let start = -4.0 * 60, total = 16.0 * 60  // 20:00 (-240p) tới 12:00 (+720p)
@@ -223,7 +223,7 @@ struct TrendsView: View {
             } else {
                 HStack(spacing: 12) {
                     HandSketch(kind: .sleepMoon, size: 42)
-                    EmptyHint(text: "Chưa có đêm ngủ nào trong \(span) ngày này.")
+                    EmptyHint(text: String(localized: "Chưa có đêm ngủ nào trong \(span) ngày này."))
                 }
             }
         }
@@ -236,23 +236,23 @@ struct TrendsView: View {
     }
 
     private var debt: some View {
-        Block(title: "Nợ ngủ 14 ngày", note: "Cộng phần ngủ dưới 7 giờ 30 mỗi đêm. Đêm ngủ dài hơn thì trừ bớt. Đêm không có số thì bỏ qua.") {
+        Block(title: String(localized: "Nợ ngủ 14 ngày"), note: String(localized: "Cộng phần ngủ dưới 7 giờ 30 mỗi đêm. Đêm ngủ dài hơn thì trừ bớt. Đêm không có số thì bỏ qua.")) {
             HStack(alignment: .top) {
-                Figure(label: "Đang thiếu", value: model.sleepDebt.map { $0.minutes < 1 ? "Không thiếu" : Format.duration($0.minutes) })
-                Figure(label: "Có số", value: "\(model.trend(.asleep, last: 14).count)/14 đêm")
+                Figure(label: String(localized: "Đang thiếu"), value: model.sleepDebt.map { $0.minutes < 1 ? String(localized: "Không thiếu") : Format.duration($0.minutes) })
+                Figure(label: String(localized: "Có số"), value: String(localized: "\(model.trend(.asleep, last: 14).count)/14 đêm"))
             }
-            if model.sleepDebt == nil { EmptyHint(text: "Cần \(History.minNights) đêm có số.") }
+            if model.sleepDebt == nil { EmptyHint(text: String(localized: "Cần \(History.minNights) đêm có số.")) }
         }
     }
 
     private var load: some View {
-        Block(title: "Tải tập", note: "Strain trung bình 7 ngày so với 28 ngày, không tính hôm nay. Con số này để biết tuần này nặng hay nhẹ hơn thường lệ, không dùng để đoán chấn thương.") {
+        Block(title: String(localized: "Tải tập"), note: String(localized: "Strain trung bình 7 ngày so với 28 ngày, không tính hôm nay. Con số này để biết tuần này nặng hay nhẹ hơn thường lệ, không dùng để đoán chấn thương.")) {
             HStack(alignment: .top) {
-                Figure(label: "7 ngày", value: model.trainingLoad.flatMap { Format.number($0.week) })
-                Figure(label: "28 ngày", value: model.trainingLoad.flatMap { Format.number($0.month) })
-                Figure(label: "Chênh lệch", value: model.trainingLoad.map { "\(($0.week / $0.month - 1).formatted(.percent.precision(.fractionLength(0)).sign(strategy: .always(includingZero: false)).locale(Locale(identifier: "vi_VN"))))" })
+                Figure(label: String(localized: "7 ngày"), value: model.trainingLoad.flatMap { Format.number($0.week) })
+                Figure(label: String(localized: "28 ngày"), value: model.trainingLoad.flatMap { Format.number($0.month) })
+                Figure(label: String(localized: "Chênh lệch"), value: model.trainingLoad.map { "\(($0.week / $0.month - 1).formatted(.percent.precision(.fractionLength(0)).sign(strategy: .always(includingZero: false)).locale(Language.locale)))" })
             }
-            if model.trainingLoad == nil { EmptyHint(text: "Cần ít nhất 14 ngày có Strain trong 28 ngày, trong đó 4 ngày thuộc tuần này.") }
+            if model.trainingLoad == nil { EmptyHint(text: String(localized: "Cần ít nhất 14 ngày có Strain trong 28 ngày, trong đó 4 ngày thuộc tuần này.")) }
         }
     }
 }
@@ -315,7 +315,7 @@ struct TrendChart: View {
         .chartXAxis {
             AxisMarks(values: .automatic(desiredCount: 5)) { value in
                 AxisValueLabel {
-                    Text((value.as(Date.self) ?? .now).formatted(.dateTime.day().month(.defaultDigits).locale(Locale(identifier: "vi_VN")))).foregroundStyle(Theme.muted)
+                    Text((value.as(Date.self) ?? .now).formatted(.dateTime.day().month(.defaultDigits).locale(Language.locale))).foregroundStyle(Theme.muted).fixedSize()
                 }
             }
         }
@@ -353,7 +353,7 @@ struct TrendLab: View {
         let picked = points.first { $0.day == cursor }
         VStack(alignment: .leading, spacing: isWide ? 8 : 16) {
             HStack(spacing: 8) {
-                icon("xmark", "Đóng") { dismiss() }
+                icon("xmark", String(localized: "Đóng")) { dismiss() }
                 ScrollView(.horizontal) {
                     HStack(spacing: 6) {
                         ForEach(TrendMetric.allCases) { m in
@@ -363,17 +363,17 @@ struct TrendLab: View {
                     }
                 }
                 .scrollIndicators(.hidden)
-                icon("rotate.right", isWide ? "Xoay dọc" : "Xoay ngang") { Orientation.turn(to: isWide ? .portrait : .landscapeRight) }
+                icon("rotate.right", isWide ? String(localized: "Xoay dọc") : String(localized: "Xoay ngang")) { Orientation.turn(to: isWide ? .portrait : .landscapeRight) }
             }
             let layout = isWide ? AnyLayout(HStackLayout(alignment: .bottom, spacing: 24)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 14))
             layout {
                 VStack(alignment: .leading, spacing: 0) {
-                    Text((picked ?? points.last).map { metric.text($0.value) } ?? "Chưa có")
+                    Text((picked ?? points.last).map { metric.text($0.value) } ?? String(localized: "Chưa có"))
                         .font(.system(size: isWide ? 28 : 40, weight: .semibold, design: .monospaced)).lineLimit(1).minimumScaleFactor(0.7)
                     Text((picked ?? points.last).map(caption) ?? "").font(.footnote).foregroundStyle(Theme.muted)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                Choice(selection: $span, options: spans.map { ($0, "\($0) ngày") }).frame(maxWidth: isWide ? 300 : .infinity)
+                Choice(selection: $span, options: spans.map { ($0, String(localized: "\($0) ngày")) }).frame(maxWidth: isWide ? 300 : .infinity)
             }
             TrendChart(metric: metric, points: points, band: Stats.band(model.trend(metric, last: 28).map(\.value)), days: model.dates(last: span), cursor: picked?.day)
                 .chartOverlay { proxy in
@@ -387,7 +387,7 @@ struct TrendLab: View {
                 }
                 .frame(maxHeight: .infinity)
                 .accessibilityLabel("\(metric.name), \(points.count) ngày")
-            Text("\(metric.isWeekly ? "Mỗi điểm đã gộp tám đêm tính tới hôm đó" : "Chấm là từng ngày, đường là trung bình 7 ngày"), dải mờ là mức thường của bạn trong 28 ngày. Kéo để đọc.")
+            Text("\(metric.isWeekly ? String(localized: "Mỗi điểm đã gộp tám đêm tính tới hôm đó") : String(localized: "Chấm là từng ngày, đường là trung bình 7 ngày")), dải mờ là mức thường của bạn trong 28 ngày. Kéo để đọc.")
                 .font(.footnote).foregroundStyle(Theme.muted)
         }
         .monospacedDigit()
@@ -404,7 +404,7 @@ struct TrendLab: View {
     }
 
     private func caption(_ p: TrendPoint) -> String {
-        p.day.formatted(.dateTime.weekday(.wide).day().month(.defaultDigits).locale(Locale(identifier: "vi_VN")))
+        p.day.formatted(.dateTime.weekday(.wide).day().month(.defaultDigits).locale(Language.locale))
     }
 
     private func icon(_ name: String, _ label: String, action: @escaping () -> Void) -> some View {

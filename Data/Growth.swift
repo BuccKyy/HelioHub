@@ -6,7 +6,7 @@ struct Look: Hashable, Sendable {
     var form = 1
     var hasAura = false
 
-    static let names = ["Con non", "Trưởng thành", "Chiến giáp", "Thần thú"]
+    static let names = [String(localized: "Con non"), String(localized: "Trưởng thành"), String(localized: "Chiến giáp"), String(localized: "Thần thú")]
     /// Số ngày tốt cần có cho từng dạng.
     static let needs = [0, 3, 10, 21]
     static let auraStreak = 3
@@ -29,10 +29,10 @@ struct Growth: Codable, Equatable, Sendable {
 
     static func rule(_ beast: Beast) -> String {
         switch beast {
-        case .phoenix: "Ngày có Recovery từ 65."
-        case .turtle: "Đêm có Sleep Score từ 75."
-        case .dragon: "Ngày có Strain từ 45. Khi Recovery dưới 50 thì ngày nghỉ cũng được tính, vì lúc đó nghỉ mới là đúng."
-        case .qilin: "Ngày kết thúc mà Energy còn từ 25."
+        case .phoenix: String(localized: "Ngày có Recovery từ 65.")
+        case .turtle: String(localized: "Đêm có Sleep Score từ 75.")
+        case .dragon: String(localized: "Ngày có Strain từ 45. Khi Recovery dưới 50 thì ngày nghỉ cũng được tính, vì lúc đó nghỉ mới là đúng.")
+        case .qilin: String(localized: "Ngày kết thúc mà Energy còn từ 25.")
         }
     }
 

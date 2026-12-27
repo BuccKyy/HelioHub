@@ -21,14 +21,14 @@ struct BeastGreetingView: View {
     private var timeGreeting: String {
         let h = Calendar.current.component(.hour, from: startedAt)
         let name = playerName.trimmingCharacters(in: .whitespacesAndNewlines)
-        let who = name.isEmpty ? "bạn" : name
+        let who = name.isEmpty ? String(localized: "bạn") : name
         if Season.isOn { return Season.greeting(startedAt, name: who) }
         switch h {
-        case 5..<11: return "Chào buổi sáng, \(who)."
-        case 11..<14: return "Chào buổi trưa, \(who)."
-        case 14..<18: return "Chào buổi chiều, \(who)."
-        case 18..<22: return "Chào buổi tối, \(who)."
-        default: return "Khuya rồi đấy, \(who)."
+        case 5..<11: return String(localized: "Chào buổi sáng, \(who).")
+        case 11..<14: return String(localized: "Chào buổi trưa, \(who).")
+        case 14..<18: return String(localized: "Chào buổi chiều, \(who).")
+        case 18..<22: return String(localized: "Chào buổi tối, \(who).")
+        default: return String(localized: "Khuya rồi đấy, \(who).")
         }
     }
 
@@ -36,32 +36,32 @@ struct BeastGreetingView: View {
         let h = Calendar.current.component(.hour, from: startedAt)
         if h >= 22 || h < 5 {
             switch beast {
-            case .turtle: return "Đến giờ nghỉ rồi. Lên giường sớm để giấc ngủ sâu giữ nhịp cho ngày mai nhé."
-            case .phoenix: return "Đêm nay ngủ đủ giấc nhé — tôi sẽ chấm điểm HRV và hồi phục sáng mai cho bạn."
-            case .dragon: return "Hôm nay chiến đấu đủ rồi, hạ nhiệt để cơ thể nạp lại sức bền thôi."
-            case .qilin: return "Giữ nhịp thở chậm lại trước khi ngủ, sáng mai lại tràn đầy năng lượng."
+            case .turtle: return String(localized: "Đến giờ nghỉ rồi. Lên giường sớm để giấc ngủ sâu giữ nhịp cho ngày mai nhé.")
+            case .phoenix: return String(localized: "Đêm nay ngủ đủ giấc nhé — tôi sẽ chấm điểm HRV và hồi phục sáng mai cho bạn.")
+            case .dragon: return String(localized: "Hôm nay chiến đấu đủ rồi, hạ nhiệt để cơ thể nạp lại sức bền thôi.")
+            case .qilin: return String(localized: "Giữ nhịp thở chậm lại trước khi ngủ, sáng mai lại tràn đầy năng lượng.")
             }
         }
         let lines: [String] = switch beast {
         case .phoenix: [
-            "Cơ thể hôm nay thấy sao? Vào xem HRV và điểm hồi phục nào.",
-            "Hồi phục kỹ thì bước ra sân mới bùng nổ bền bỉ được.",
-            "Tôi đã sẵn sàng đọc nhịp tim nghỉ và mức nền sáng nay cùng bạn.",
+            String(localized: "Cơ thể hôm nay thấy sao? Vào xem HRV và điểm hồi phục nào."),
+            String(localized: "Hồi phục kỹ thì bước ra sân mới bùng nổ bền bỉ được."),
+            String(localized: "Tôi đã sẵn sàng đọc nhịp tim nghỉ và mức nền sáng nay cùng bạn."),
         ]
         case .dragon: [
-            "Sẵn sàng ra sân chưa? Vào kiểm tra ngân sách Strain hôm nay nhé.",
-            "Giữ cường độ thông minh — mạnh mẽ nhưng không để quá tải bất ngờ.",
-            "Mỗi buổi tập đều ghi dấu nhịp tim. Hôm nay ta nhắm mức nào đây?",
+            String(localized: "Sẵn sàng ra sân chưa? Vào kiểm tra ngân sách Strain hôm nay nhé."),
+            String(localized: "Giữ cường độ thông minh — mạnh mẽ nhưng không để quá tải bất ngờ."),
+            String(localized: "Mỗi buổi tập đều ghi dấu nhịp tim. Hôm nay ta nhắm mức nào đây?"),
         ]
         case .qilin: [
-            "Năng lượng hôm nay đang chờ bạn dẫn nhịp. Mở sổ theo dõi thôi!",
-            "Nhịp sống đều đặn là sức mạnh bền nhất — cùng xem chỉ số hiện tại.",
-            "Từng bước chân và nhịp tim hôm nay đều được ghi lại rõ ràng trên máy.",
+            String(localized: "Năng lượng hôm nay đang chờ bạn dẫn nhịp. Mở sổ theo dõi thôi!"),
+            String(localized: "Nhịp sống đều đặn là sức mạnh bền nhất — cùng xem chỉ số hiện tại."),
+            String(localized: "Từng bước chân và nhịp tim hôm nay đều được ghi lại rõ ràng trên máy."),
         ]
         case .turtle: [
-            "Đêm qua ngủ có sâu không? Vào xem bản đồ giấc ngủ và độ đều SRI nhé.",
-            "Ngủ đều giờ là bí kíp hồi phục tốt nhất của bạn đấy.",
-            "Giấc ngủ chất lượng nuôi cả ngày dài — cùng kiểm tra kết quả đêm qua nào.",
+            String(localized: "Đêm qua ngủ có sâu không? Vào xem bản đồ giấc ngủ và độ đều SRI nhé."),
+            String(localized: "Ngủ đều giờ là bí kíp hồi phục tốt nhất của bạn đấy."),
+            String(localized: "Giấc ngủ chất lượng nuôi cả ngày dài — cùng kiểm tra kết quả đêm qua nào."),
         ]
         }
         return lines[lineIndex % lines.count]

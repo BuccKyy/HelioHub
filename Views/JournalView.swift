@@ -16,7 +16,7 @@ struct JournalView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 HStack(alignment: .top, spacing: 12) {
-                    Statement(head: day == model.today ? "Hôm nay của bạn?" : "\(name(day)) của bạn?", rest: "Chạm những gì đã có. App so với số đo sáng hôm sau.")
+                    Statement(head: day == model.today ? String(localized: "Hôm nay của bạn?") : String(localized: "\(name(day)) của bạn?"), rest: String(localized: "Chạm những gì đã có. App so với số đo sáng hôm sau."))
                     HandSketch(kind: .journalPen, size: 64)
                         .padding(.top, 2)
                 }
@@ -29,7 +29,7 @@ struct JournalView: View {
                         Label("Xuất nhật ký", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity).boxed()
                     }
                     .buttonStyle(.plain)
-                    EmptyHint(text: "Nhật ký chỉ nằm trên iPhone này. Xóa app thì mất, nên hãy xuất ra tệp nếu muốn giữ.")
+                    EmptyHint(text: String(localized: "Nhật ký chỉ nằm trên iPhone này. Xóa app thì mất, nên hãy xuất ra tệp nếu muốn giữ."))
                 }
             }
             .padding(.horizontal, 20).padding(.vertical, 16)
@@ -40,7 +40,7 @@ struct JournalView: View {
     }
 
     private func name(_ day: Date) -> String {
-        day.formatted(.dateTime.weekday(.wide).locale(Locale(identifier: "vi_VN")))
+        day.formatted(.dateTime.weekday(.wide).locale(Language.locale))
     }
 
     // MARK: Ghi
@@ -51,7 +51,7 @@ struct JournalView: View {
                 let isOn = d == day, isLogged = model.habits(on: d) != nil
                 Button { picked = d } label: {
                     VStack(spacing: 3) {
-                        Text(d.formatted(.dateTime.weekday(.narrow).locale(Locale(identifier: "vi_VN")))).font(.caption2.weight(.medium))
+                        Text(d.formatted(.dateTime.weekday(.narrow).locale(Language.locale))).font(.caption2.weight(.medium))
                         Text(d.formatted(.dateTime.day())).font(.system(.callout, design: .monospaced, weight: .bold))
                         Image(systemName: "checkmark").font(.system(size: 9, weight: .black)).opacity(isLogged ? 1 : 0)
                     }
@@ -62,7 +62,7 @@ struct JournalView: View {
                     .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("\(name(d)) ngày \(d.formatted(.dateTime.day()))\(isLogged ? ", đã ghi" : "")")
+                .accessibilityLabel("\(name(d)) ngày \(d.formatted(.dateTime.day()))\(isLogged ? String(localized: ", đã ghi") : "")")
                 .accessibilityAddTraits(isOn ? .isSelected : [])
             }
         }
@@ -86,7 +86,7 @@ struct JournalView: View {
                     ForEach(restorative) { habitRow($0, logged: logged) }
                     // Ngày "không có gì" cũng là dữ liệu: đó là nhóm để so.
                     Button { model.log(logged == [] ? nil : [], on: day) } label: {
-                        row("circle.slash", "Không có gì", "Vẫn cần ghi để có ngày so sánh", isOn: logged == [])
+                        row("circle.slash", String(localized: "Không có gì"), String(localized: "Vẫn cần ghi để có ngày so sánh"), isOn: logged == [])
                     }
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(logged == [] ? .isSelected : [])
@@ -108,7 +108,7 @@ struct JournalView: View {
                         let isOn = active.contains(name)
                         HStack(spacing: 0) {
                             Button { model.toggleCustomHabit(name, on: day) } label: {
-                                row("tag", name, isOn ? "Đã chọn" : "Chạm để ghi", isOn: isOn)
+                                row("tag", name, isOn ? String(localized: "Đã chọn") : String(localized: "Chạm để ghi"), isOn: isOn)
                             }
                             .buttonStyle(.plain)
                             Button {
@@ -191,7 +191,7 @@ struct JournalView: View {
 
     private var results: some View {
         let highlights = clearHighlights
-        return Block(title: "Điều gì đi kèm", note: "Trung bình sáng hôm sau của những ngày có và không có thói quen, trong 90 ngày. Đi kèm không có nghĩa là gây ra: ngày tập nặng hay đi chơi cũng làm số thay đổi.") {
+        return Block(title: String(localized: "Điều gì đi kèm"), note: String(localized: "Trung bình sáng hôm sau của những ngày có và không có thói quen, trong 90 ngày. Đi kèm không có nghĩa là gây ra: ngày tập nặng hay đi chơi cũng làm số thay đổi.")) {
             if !highlights.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Tác động rõ nhất với bạn").font(.caption.weight(.semibold)).foregroundStyle(Theme.amber)
@@ -261,10 +261,10 @@ struct JournalView: View {
         .accessibilityElement(children: .combine)
     }
 
-    private func number(_ x: Double, _ o: Outcome) -> String { o.unit == "phút" ? Format.hoursMinutes(x) : Format.number(x) ?? "" }
+    private func number(_ x: Double, _ o: Outcome) -> String { o.unit == String(localized: "phút") ? Format.hoursMinutes(x) : Format.number(x) ?? "" }
     private func difference(_ d: Double, _ o: Outcome) -> String {
         let n = Int(d.rounded())
-        return n == 0 ? "Như nhau" : "\(n > 0 ? "+" : "−")\(abs(n)) \(o.unit)"
+        return n == 0 ? String(localized: "Như nhau") : "\(n > 0 ? "+" : "−")\(abs(n)) \(o.unit)"
     }
 }
 

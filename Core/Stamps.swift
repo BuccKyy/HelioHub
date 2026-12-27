@@ -8,12 +8,12 @@ enum ScienceStamp: String, CaseIterable, Identifiable, Sendable {
 
     var title: String {
         switch self {
-        case .sriWeek: "Nhịp đều"
-        case .deepNightLow: "Tim đêm êm"
-        case .fastHRR: "Hồi nhịp nhanh"
-        case .unbrokenSleep: "Giấc liền mạch"
-        case .zone5Peak: "Chạm Vùng 5"
-        case .solidWeekSleep: "Tuần đủ giấc"
+        case .sriWeek: String(localized: "Nhịp đều")
+        case .deepNightLow: String(localized: "Tim đêm êm")
+        case .fastHRR: String(localized: "Hồi nhịp nhanh")
+        case .unbrokenSleep: String(localized: "Giấc liền mạch")
+        case .zone5Peak: String(localized: "Chạm Vùng 5")
+        case .solidWeekSleep: String(localized: "Tuần đủ giấc")
         }
     }
 
@@ -30,12 +30,12 @@ enum ScienceStamp: String, CaseIterable, Identifiable, Sendable {
 
     var rule: String {
         switch self {
-        case .sriWeek: "Đạt độ đều giấc ngủ SRI từ 80 trở lên"
-        case .deepNightLow: "Nửa giờ ngủ thấp nhất dưới 48 bpm"
-        case .fastHRR: "Nhịp tim hạ từ 30 bpm trở lên sau 1 phút dừng tập"
-        case .unbrokenSleep: "Ngủ từ 7 giờ và thức giữa giấc không quá 10 phút"
-        case .zone5Peak: "Đạt từ 90% nhịp tim tối đa trong một buổi tập"
-        case .solidWeekSleep: "Ít nhất 5 đêm ngủ từ 7,5 giờ trong 7 đêm gần nhất"
+        case .sriWeek: String(localized: "Đạt độ đều giấc ngủ SRI từ 80 trở lên")
+        case .deepNightLow: String(localized: "Nửa giờ ngủ thấp nhất dưới 48 bpm")
+        case .fastHRR: String(localized: "Nhịp tim hạ từ 30 bpm trở lên sau 1 phút dừng tập")
+        case .unbrokenSleep: String(localized: "Ngủ từ 7 giờ và thức giữa giấc không quá 10 phút")
+        case .zone5Peak: String(localized: "Đạt từ 90% nhịp tim tối đa trong một buổi tập")
+        case .solidWeekSleep: String(localized: "Ít nhất 5 đêm ngủ từ 7,5 giờ trong 7 đêm gần nhất")
         }
     }
 

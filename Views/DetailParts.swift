@@ -55,7 +55,7 @@ struct Figure: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(label).font(.footnote).foregroundStyle(Theme.muted)
             HStack(alignment: .firstTextBaseline, spacing: 3) {
-                Text(value ?? "Chưa có").font(value == nil ? .subheadline : .title3.weight(.semibold))
+                Text(value ?? String(localized: "Chưa có")).font(value == nil ? .subheadline : .title3.weight(.semibold))
                     .foregroundStyle(value == nil ? Theme.muted : Theme.ink)
                 if value != nil, !unit.isEmpty { Text(unit).font(.footnote).foregroundStyle(Theme.muted) }
             }
@@ -74,9 +74,9 @@ struct FlagLabel: View {
 
     private var text: String {
         switch flag {
-        case .low: "Thấp"
-        case .within: "Trong khoảng"
-        case .high: "Cao"
+        case .low: String(localized: "Thấp")
+        case .within: String(localized: "Trong khoảng")
+        case .high: String(localized: "Cao")
         }
     }
     private var icon: String {
@@ -100,7 +100,7 @@ struct FlagLabel: View {
 extension LabMetric {
     var text: String? {
         guard let value else { return nil }
-        if unit == "phút", value >= 60 { return Format.duration(value) }
+        if unit == String(localized: "phút"), value >= 60 { return Format.duration(value) }
         return Format.number(value, digits: digits).map { unit == "%" ? "\($0)%" : "\($0) \(unit)" }
     }
 }
@@ -110,7 +110,7 @@ struct RangeRow: View {
     let metric: LabMetric
     let color: Color
     var extra: String?
-    var missing = "Chưa có"
+    var missing = String(localized: "Chưa có")
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -124,7 +124,7 @@ struct RangeRow: View {
             }
             if let value = metric.value { ruler(value) }
             HStack {
-                Text("\(metric.reference.isAppTarget ? "Mục tiêu" : "Tham chiếu") \(metric.reference.text)").foregroundStyle(Theme.muted)
+                Text("\(metric.reference.isAppTarget ? String(localized: "Mục tiêu") : String(localized: "Tham chiếu")) \(metric.reference.text)").foregroundStyle(Theme.muted)
                 Spacer(minLength: 4)
                 if let flag = metric.flag { FlagLabel(flag: flag) }
             }
@@ -271,7 +271,7 @@ private struct DetailPage: ViewModifier {
     func body(content: Content) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
-                Text(model.selectedDay.formatted(.dateTime.weekday(.wide).day().month(.wide).year().locale(Locale(identifier: "vi_VN"))))
+                Text(model.selectedDay.formatted(.dateTime.weekday(.wide).day().month(.wide).year().locale(Language.locale)))
                     .font(.subheadline).foregroundStyle(Theme.muted)
                     .padding(.bottom, -20)
                 content

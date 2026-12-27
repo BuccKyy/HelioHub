@@ -139,32 +139,32 @@ final class StrapSession {
     func authenticate(key: Bytes, privateKey: B163.Field = B163.randomPrivateKey()) async throws {
         try await transport.subscribe(.control)
         transport.write([1], to: .control)
-        let version = try await next("phiên bản kênh", within: 5) { if case .version(let v) = $0 { v } else { nil } }
-        log("Kênh phiên bản \(version.count > 1 ? version[1] : 0)")
-        guard version.count > 2, version[1] == 2 else { throw StrapError.broken("phiên bản kênh lạ") }
+        let version = try await next(String(localized: "phiên bản kênh"), within: 5) { if case .version(let v) = $0 { v } else { nil } }
+        log(String(localized: "Kênh phiên bản \(version.count > 1 ? version[1] : 0)"))
+        guard version.count > 2, version[1] == 2 else { throw StrapError.broken(String(localized: "phiên bản kênh lạ")) }
 
         try await transport.subscribe(.data)
         send([3], to: Endpoint.services, ack: false)
-        let list = try await reply("danh sách dịch vụ", from: Endpoint.services, prefix: [4], atLeast: 3, within: 5)
+        let list = try await reply(String(localized: "danh sách dịch vụ"), from: Endpoint.services, prefix: [4], atLeast: 3, within: 5)
         for i in 0..<min(Int(list.u16(1)), (list.count - 3) / 3) { services[list.u16(3 + i * 3)] = list[5 + i * 3] != 0 }
-        log("Vòng có \(services.count) dịch vụ")
-        guard services[Endpoint.auth] != nil, services[Endpoint.history] != nil else { throw StrapError.broken("thiếu dịch vụ cần dùng") }
+        log(String(localized: "Vòng có \(services.count) dịch vụ"))
+        guard services[Endpoint.auth] != nil, services[Endpoint.history] != nil else { throw StrapError.broken(String(localized: "thiếu dịch vụ cần dùng")) }
 
         let publicKey = await Task.detached { B163.publicKey(privateKey) }.value
         send([4, 2, 0, 2] + publicKey, to: Endpoint.auth)
-        let hello = try await reply("trao đổi khóa", from: Endpoint.auth, prefix: [0x10, 4], atLeast: 3, within: 15)
+        let hello = try await reply(String(localized: "trao đổi khóa"), from: Endpoint.auth, prefix: [0x10, 4], atLeast: 3, within: 15)
         guard hello[2] == 1 else { throw StrapError.rejected(hello[2]) }
-        guard hello.count >= 67 else { throw StrapError.broken("trao đổi khóa bị cắt ngắn") }
+        guard hello.count >= 67 else { throw StrapError.broken(String(localized: "trao đổi khóa bị cắt ngắn")) }
         let (random, peer) = (Bytes(hello[3..<19]), Bytes(hello[19..<67]))
         guard let shared = await Task.detached(operation: { B163.sharedSecret(privateKey, peer: peer) }).value else {
-            throw StrapError.broken("khóa của vòng không hợp lệ")
+            throw StrapError.broken(String(localized: "khóa của vòng không hợp lệ"))
         }
         let cipher = StrapCipher(shared: shared, authKey: key)
         send([5] + StrapCrypto.aes(random, key: key) + StrapCrypto.aes(random, key: cipher.sessionKey), to: Endpoint.auth)
-        let verdict = try await reply("xác nhận khóa", from: Endpoint.auth, prefix: [0x10, 5], atLeast: 3, within: 15)
+        let verdict = try await reply(String(localized: "xác nhận khóa"), from: Endpoint.auth, prefix: [0x10, 5], atLeast: 3, within: 15)
         guard verdict[2] == 1 else { throw StrapError.rejected(verdict[2]) }
         reassembler.cipher = cipher
-        log("Đã xác thực")
+        log(String(localized: "Đã xác thực"))
     }
 
     // MARK: Bước 2 – đọc lịch sử
@@ -181,9 +181,9 @@ final class StrapSession {
                 return out
             } catch StrapError.busy {
                 // Lượt đang mở là của app kia; khép lại lúc này là cắt ngang nó.
-                log("Loại \(type): vòng bận, lần \(attempt)")
+                log(String(localized: "Loại \(type): vòng bận, lần \(attempt)"))
             } catch is Crossed {
-                log("Loại \(type): lẫn dữ liệu của app khác, lần \(attempt)")
+                log(String(localized: "Loại \(type): lẫn dữ liệu của app khác, lần \(attempt)"))
                 if failure == nil { await acknowledge() }
             } catch {
                 // Lượt lỗi cũng phải khép lại, nếu không vòng từ chối mọi lượt sau.
@@ -205,20 +205,20 @@ final class StrapSession {
         send(
             [1, type] + .le(UInt16(c.year!)) + [c.month!, c.day!, c.hour!, c.minute!, c.second!].map { UInt8($0) } + [UInt8(bitPattern: quarter)],
             to: Endpoint.history)
-        let start = try await reply("lịch sử loại \(type)", from: Endpoint.history, prefix: [0x10, 1], atLeast: 3, within: 20)
+        let start = try await reply(String(localized: "lịch sử loại \(type)"), from: Endpoint.history, prefix: [0x10, 1], atLeast: 3, within: 20)
         if start[2] == 5 { throw StrapError.busy }
-        guard start[2] == 1 else { throw StrapError.broken("loại \(type) bị từ chối, mã \(start[2])") }
-        guard start.count >= 7 else { throw StrapError.broken("loại \(type) trả lời thiếu") }
+        guard start[2] == 1 else { throw StrapError.broken(String(localized: "loại \(type) bị từ chối, mã \(start[2])")) }
+        guard start.count >= 7 else { throw StrapError.broken(String(localized: "loại \(type) trả lời thiếu")) }
         let size = Int(start.u32(3))
         guard size > 0 else { return ([], since) }
-        guard start.count < 16 || start[15] != 1 else { throw StrapError.broken("loại \(type) bị nén") }
+        guard start.count < 16 || start[15] != 1 else { throw StrapError.broken(String(localized: "loại \(type) bị nén")) }
 
         send([2], to: Endpoint.history)
         var data = Bytes()
         var last: Bytes?
         var done: Bytes?
         while done == nil || data.count < size {
-            let event = try await next("dữ liệu loại \(type)", within: done == nil ? 20 : 1) { (e: Event) -> Event? in
+            let event = try await next(String(localized: "dữ liệu loại \(type)"), within: done == nil ? 20 : 1) { (e: Event) -> Event? in
                 switch e {
                 case .bulk: e
                 case .message(let m) where m.endpoint == Endpoint.history && m.payload.starts(with: [0x10, 2]) || m.payload.starts(with: [0x10, 1]): e
@@ -228,7 +228,7 @@ final class StrapSession {
             switch event {
             case .bulk(let packet):
                 if packet == last { continue }
-                guard packet[0] == last.map({ $0[0] &+ 1 }) ?? 0 else { throw StrapError.broken("loại \(type) mất gói") }
+                guard packet[0] == last.map({ $0[0] &+ 1 }) ?? 0 else { throw StrapError.broken(String(localized: "loại \(type) mất gói")) }
                 data += packet[1...]
                 last = packet
             case .message(let m):
@@ -238,8 +238,8 @@ final class StrapSession {
             case .version, .sensor: break
             }
         }
-        guard let done, done.count >= 7, done[2] == 1 else { throw StrapError.broken("loại \(type) kết thúc lỗi") }
-        guard data.crc32 == done.u32(3) else { throw StrapError.broken("loại \(type) sai mã kiểm tra") }
+        guard let done, done.count >= 7, done[2] == 1 else { throw StrapError.broken(String(localized: "loại \(type) kết thúc lỗi")) }
+        guard data.crc32 == done.u32(3) else { throw StrapError.broken(String(localized: "loại \(type) sai mã kiểm tra")) }
         let first = Self.date(start) ?? since
         guard StrapCheck.fits(type, data, start: first, since: since) else { throw Crossed() }
         return (data, first)
@@ -258,7 +258,7 @@ final class StrapSession {
     /// `03 09`: đã nhận nhưng vẫn giữ trên vòng, để Zepp còn đồng bộ được như thường.
     private func acknowledge() async {
         send([3, 9], to: Endpoint.history)
-        _ = try? await reply("xác nhận", from: Endpoint.history, prefix: [0x10, 3], atLeast: 2, within: 10)
+        _ = try? await reply(String(localized: "xác nhận"), from: Endpoint.history, prefix: [0x10, 3], atLeast: 2, within: 10)
     }
 
     // MARK: Điểm Readiness của vòng
@@ -268,7 +268,7 @@ final class StrapSession {
         guard services[Endpoint.readiness] != nil else { return [:] }
         events.removeAll()
         send([8] + .le(UInt32(max(0, since.timeIntervalSince1970))), to: Endpoint.readiness)
-        let answer = try await reply("điểm Readiness", from: Endpoint.readiness, prefix: [9], atLeast: 2, within: 10)
+        let answer = try await reply(String(localized: "điểm Readiness"), from: Endpoint.readiness, prefix: [9], atLeast: 2, within: 10)
         return StrapReadiness.parse(answer, calendar: calendar)
     }
 
@@ -281,11 +281,11 @@ final class StrapSession {
         events.removeAll()
         for command: Bytes in [[1, 3, 0x19], [1, 3, 0, 0, 0, 0x19], [2]] {
             transport.write(command, to: .sensorControl)
-            let answer = try await sensorReply("bật cảm biến", prefix: [0x10, command[0]], within: 5)
-            if command[0] == 2, answer.count < 3 || answer[2] != 1 { throw StrapError.broken("vòng không cho đo sóng mạch") }
+            let answer = try await sensorReply(String(localized: "bật cảm biến"), prefix: [0x10, command[0]], within: 5)
+            if command[0] == 2, answer.count < 3 || answer[2] != 1 { throw StrapError.broken(String(localized: "vòng không cho đo sóng mạch")) }
         }
         onStart()
-        _ = try await sensorReply("kết thúc đo", prefix: [0x10, 2, 7], within: 75)
+        _ = try await sensorReply(String(localized: "kết thúc đo"), prefix: [0x10, 2, 7], within: 75)
     }
 
     func stopSensors() { transport.write([3], to: .sensorControl) }

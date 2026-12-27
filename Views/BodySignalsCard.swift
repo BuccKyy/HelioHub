@@ -5,7 +5,7 @@ struct BodySignalsCard: View {
     let signals: BodySignals
 
     var body: some View {
-        EditorialSection(title: "Lệch khỏi mức quen", icon: "waveform.path.ecg", color: signals.state == .alert ? Theme.strain : Theme.amber) {
+        EditorialSection(title: String(localized: "Lệch khỏi mức quen"), icon: "waveform.path.ecg", color: signals.state == .alert ? Theme.strain : Theme.amber) {
             if signals.state == .alert {
                 TapedNote(tone: .rose, tilt: -0.5) {
                     VStack(alignment: .leading, spacing: 6) {
@@ -30,29 +30,29 @@ struct BodySignalsCard: View {
 
     private var head: String {
         switch signals.state {
-        case .noNight: "Chưa có số đo của đêm này."
-        case .learning: "Đang học mức quen của bạn."
-        case .steady: "Các chỉ số trong đêm vẫn như thường lệ."
-        case .watch: "Có một chỉ số cao hơn thường lệ."
-        case .alert: signals.signals.filter(\.isHigh).count >= 2 ? "Nhiều chỉ số cùng cao hơn thường lệ." : "Nhịp tim khi ngủ cao hơn thường lệ hai đêm liền."
+        case .noNight: String(localized: "Chưa có số đo của đêm này.")
+        case .learning: String(localized: "Đang học mức quen của bạn.")
+        case .steady: String(localized: "Các chỉ số trong đêm vẫn như thường lệ.")
+        case .watch: String(localized: "Có một chỉ số cao hơn thường lệ.")
+        case .alert: signals.signals.filter(\.isHigh).count >= 2 ? String(localized: "Nhiều chỉ số cùng cao hơn thường lệ.") : String(localized: "Nhịp tim khi ngủ cao hơn thường lệ hai đêm liền.")
         }
     }
 
     private var note: String? {
         switch signals.state {
-        case .noNight: "Đeo vòng khi ngủ rồi đồng bộ để có số đo."
-        case .learning: "Cần \(BodySignals.minNights) đêm trong khoảng từ 6 đến 33 ngày trước để biết đâu là bình thường với bạn."
+        case .noNight: String(localized: "Đeo vòng khi ngủ rồi đồng bộ để có số đo.")
+        case .learning: String(localized: "Cần \(BodySignals.minNights) đêm trong khoảng từ 6 đến 33 ngày trước để biết đâu là bình thường với bạn.")
         case .steady: nil
-        case .watch: "Một đêm lẻ thường không nói lên nhiều. App sẽ nhắc rõ hơn nếu đêm sau vẫn vậy."
-        case .alert: "Tập nặng, rượu bia, ngủ kém, đi xa hoặc cơ thể đang mệt đều có thể gây ra. Nên tập nhẹ hôm nay. Nếu thấy không khỏe, hãy hỏi bác sĩ. Đây không phải chẩn đoán."
+        case .watch: String(localized: "Một đêm lẻ thường không nói lên nhiều. App sẽ nhắc rõ hơn nếu đêm sau vẫn vậy.")
+        case .alert: String(localized: "Tập nặng, rượu bia, ngủ kém, đi xa hoặc cơ thể đang mệt đều có thể gây ra. Nên tập nhẹ hôm nay. Nếu thấy không khỏe, hãy hỏi bác sĩ. Đây không phải chẩn đoán.")
         }
     }
 
     private func row(_ s: BodySignals.Signal) -> some View {
         let (label, unit, digits) = switch s.kind {
-        case .heart: ("Nhịp tim khi ngủ", "bpm", 0)
-        case .temperature: ("Nhiệt độ da", "°C", 1)
-        case .breathing: ("Nhịp thở", "lần/phút", 1)
+        case .heart: (String(localized: "Nhịp tim khi ngủ"), "bpm", 0)
+        case .temperature: (String(localized: "Nhiệt độ da"), "°C", 1)
+        case .breathing: (String(localized: "Nhịp thở"), String(localized: "lần/phút"), 1)
         }
         var suffix = unit
         if let value = s.value {
@@ -60,7 +60,7 @@ struct BodySignalsCard: View {
                 let gap = ((value - usual) * 10).rounded() / 10 + 0  // + 0 để không hiện "-0"
                 suffix += " (\(gap > 0 ? "+" : "")\(Format.number(gap, digits: 1) ?? ""))"
             } else {
-                suffix += ", đã có \(s.nights)/\(BodySignals.minNights) đêm"
+                suffix += String(localized: ", đã có \(s.nights)/\(BodySignals.minNights) đêm")
             }
         }
         return VStack(alignment: .leading, spacing: 4) {

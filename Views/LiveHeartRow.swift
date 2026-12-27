@@ -41,20 +41,20 @@ struct LiveHeartRow: View {
     }
 
     private var title: String {
-        guard let bpm = live.bpm else { return "Nhịp tim trực tiếp" }
-        return showsNumber ? "Trực tiếp: \(Int(bpm)) bpm" : "Trực tiếp từ Helio Strap"
+        guard let bpm = live.bpm else { return String(localized: "Nhịp tim trực tiếp") }
+        return showsNumber ? String(localized: "Trực tiếp: \(Int(bpm)) bpm") : String(localized: "Trực tiếp từ Helio Strap")
     }
 
     private var detail: String? {
-        if let bpm = live.bpm { return "\(Int((bpm / Double(maxHR) * 100).rounded()))% nhịp tối đa, 2 phút gần nhất" }
-        let hint = "Chưa có nhịp tim. Đeo vòng và bật Heart Rate Broadcast (bản cũ: Heart Rate Push) trong Zepp → Thiết bị → Helio Strap → Theo dõi sức khỏe."
+        if let bpm = live.bpm { return String(localized: "\(Int((bpm / Double(maxHR) * 100).rounded()))% nhịp tối đa, 2 phút gần nhất") }
+        let hint = String(localized: "Chưa có nhịp tim. Đeo vòng và bật Heart Rate Broadcast (bản cũ: Heart Rate Push) trong Zepp → Thiết bị → Helio Strap → Theo dõi sức khỏe.")
         switch live.state {
-        case .off: return "Đọc thẳng từ vòng qua Bluetooth, mỗi giây một lần."
-        case .bluetoothOff: return "Bluetooth đang tắt. Bật lại trong Trung tâm điều khiển."
-        case .denied: return "Chưa có quyền Bluetooth. Mở Cài đặt → Helio Hub → Bluetooth."
-        case .unsupported: return "Máy này không có Bluetooth. Hãy thử trên iPhone."
-        case .searching: return live.isStalled ? hint : "Đang tìm Helio Strap…"
-        case .connecting, .connected: return live.isStalled ? hint : "Đã thấy vòng, đang chờ nhịp tim…"
+        case .off: return String(localized: "Đọc thẳng từ vòng qua Bluetooth, mỗi giây một lần.")
+        case .bluetoothOff: return String(localized: "Bluetooth đang tắt. Bật lại trong Trung tâm điều khiển.")
+        case .denied: return String(localized: "Chưa có quyền Bluetooth. Mở Cài đặt → Helio Hub → Bluetooth.")
+        case .unsupported: return String(localized: "Máy này không có Bluetooth. Hãy thử trên iPhone.")
+        case .searching: return live.isStalled ? hint : String(localized: "Đang tìm Helio Strap…")
+        case .connecting, .connected: return live.isStalled ? hint : String(localized: "Đã thấy vòng, đang chờ nhịp tim…")
         }
     }
 

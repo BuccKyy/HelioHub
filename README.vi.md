@@ -1,16 +1,18 @@
+<img src="docs/images/logo.png" width="112" alt="Logo Helio Hub: rồng điểm ảnh cuộn thành vòng quanh mặt trời có trái tim">
+
 # Helio Hub
 
 [English](README.md)
 
 App iPhone cho vòng Amazfit Helio Strap. App đọc số liệu sức khỏe mà Zepp ghi vào Apple Health, chấm điểm ngay trên máy, và giao mỗi điểm cho một linh thú điểm ảnh, bạn sống tốt thì nó tiến hóa.
 
-Không tài khoản, không máy chủ, không theo dõi người dùng.
+Không tài khoản, không máy chủ, không theo dõi người dùng. Giao diện có tiếng Việt và tiếng Anh, theo ngôn ngữ của iPhone.
 
 <p>
-<img src="docs/images/home.jpg" width="24%" alt="Trang Home với phần tóm tắt trong ngày">
-<img src="docs/images/scores.jpg" width="24%" alt="Thẻ Recovery và Strain ở chế độ tối">
-<img src="docs/images/basketball.jpg" width="24%" alt="Cảnh bóng rổ 3D chiếu lại buổi tập">
-<img src="docs/images/calisthenics.jpg" width="24%" alt="Cảnh calisthenics 3D chiếu lại buổi tập">
+<img src="docs/images/vi/home.jpg" width="24%" alt="Trang Home với phần tóm tắt trong ngày">
+<img src="docs/images/vi/scores.jpg" width="24%" alt="Thẻ Recovery và Strain ở chế độ tối">
+<img src="docs/images/vi/basketball.jpg" width="24%" alt="Cảnh bóng rổ 3D chiếu lại buổi tập">
+<img src="docs/images/vi/calisthenics.jpg" width="24%" alt="Cảnh calisthenics 3D chiếu lại buổi tập">
 </p>
 
 *Ảnh chụp dùng dữ liệu mẫu và bộ áo app mặc trong tháng 12.*

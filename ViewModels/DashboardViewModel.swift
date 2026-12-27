@@ -304,7 +304,7 @@ final class DashboardViewModel {
         } catch is CancellationError {
         } catch {
             guard requested == source else { return }
-            errorMessage = "Không đọc được Apple Health. Mở khóa iPhone rồi kéo xuống để thử lại."
+            errorMessage = String(localized: "Không đọc được Apple Health. Mở khóa iPhone rồi kéo xuống để thử lại.")
         }
         isLoading = false
     }

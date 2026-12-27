@@ -7,21 +7,21 @@ enum LabSignal: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .heart: "Nhịp tim"
-        case .night: "Toàn đêm"
-        case .sleep: "Giấc ngủ"
-        case .breathing: "Nhịp thở"
+        case .heart: String(localized: "Nhịp tim")
+        case .night: String(localized: "Toàn đêm")
+        case .sleep: String(localized: "Giấc ngủ")
+        case .breathing: String(localized: "Nhịp thở")
         case .spo2: "SpO₂"
         case .hrv: "HRV (SDNN)"
         case .rmssd: "RMSSD"
-        case .skinTemp: "Nhiệt độ da"
+        case .skinTemp: String(localized: "Nhiệt độ da")
         case .energy: "Energy"
         }
     }
     var unit: String {
         switch self {
         case .heart: "bpm"
-        case .breathing: "lần/phút"
+        case .breathing: String(localized: "lần/phút")
         case .spo2: "%"
         case .hrv, .rmssd: "ms"
         case .skinTemp: "°C"
@@ -70,15 +70,15 @@ enum LabSignal: String, CaseIterable, Identifiable {
     var isStaged: Bool { self == .sleep || self == .night }
     var method: String {
         switch self {
-        case .night: "Mọi tín hiệu trong đêm trên cùng một trục giờ, theo lối trình bày của bản ghi giấc ngủ ở phòng khám. Mỗi làn có thang riêng, số nhỏ bên trái là thấp nhất và cao nhất của phần đang xem. Hãy tìm chỗ nhiều làn cùng đổi một lúc: nhịp tim và nhịp thở thường chậm và đều khi Deep, dao động nhiều hơn khi REM, và nhịp tim hay vọt lên khi thức. Phòng khám còn đo sóng não, mắt và cơ; vòng không đo được những thứ đó."
-        case .heart: "Từng mẫu nhịp tim gốc, không làm mượt. Vòng đo khoảng mỗi phút một lần, lúc tập dày hơn. Trung bình tính theo thời gian nên lúc đo dày không bị tính nhiều hơn. Vạch Z1–Z5 là 50, 60, 70, 80 và 90% nhịp tối đa trong Cài đặt."
-        case .sleep: "Giai đoạn ngủ do Zepp ước tính từ nhịp tim và chuyển động, không đo sóng não. Core gồm N1 và N2, Deep là N3. App lấy giấc chính của đêm: các đoạn cách nhau dưới 2 giờ được gộp làm một."
-        case .breathing: "Số lần thở mỗi phút trong lúc ngủ, vòng suy ra từ sóng mạch. Tham chiếu lúc nghỉ của người lớn là 12–20. Đáng chú ý là khi trung bình đêm lệch hẳn so với mức thường của bạn."
-        case .spo2: "Độ bão hòa oxy đo bằng ánh sáng ở bắp tay, khoảng 5 phút một lần. Một điểm thấp lẻ loi thường do vòng xê dịch. Chỉ tính các mẫu trong lúc ngủ."
-        case .hrv: "SDNN: độ lệch chuẩn của khoảng cách giữa các nhịp tim. Vòng chỉ ghi vài lần mỗi đêm nên app chấm từng điểm, không nối. Khi vòng đã có đủ RMSSD thì Recovery dùng RMSSD thay cho các số ở đây."
-        case .rmssd: "RMSSD (loại 73 từ vòng): thước đo HRV ngắn hạn ổn định hơn SDNN (Munoz 2015). Recovery tự chuyển sang RMSSD khi có ít nhất 7 đêm nền cùng loại."
-        case .skinTemp: "Nhiệt độ da từng phút trong lúc ngủ (loại 46 từ vòng hoặc nhiệt độ cổ tay Apple Health). Hãy nhìn xu hướng lệch so với nền 28 đêm của chính bạn thay vì con số tuyệt đối."
-        case .energy: "Chỉ số riêng của app, không phải phép đo. Bắt đầu bằng Recovery lúc dậy, rồi giảm theo thời gian thức, nhịp tim cao hơn lúc nghỉ và số phút tập."
+        case .night: String(localized: "Mọi tín hiệu trong đêm trên cùng một trục giờ, theo lối trình bày của bản ghi giấc ngủ ở phòng khám. Mỗi làn có thang riêng, số nhỏ bên trái là thấp nhất và cao nhất của phần đang xem. Hãy tìm chỗ nhiều làn cùng đổi một lúc: nhịp tim và nhịp thở thường chậm và đều khi Deep, dao động nhiều hơn khi REM, và nhịp tim hay vọt lên khi thức. Phòng khám còn đo sóng não, mắt và cơ; vòng không đo được những thứ đó.")
+        case .heart: String(localized: "Từng mẫu nhịp tim gốc, không làm mượt. Vòng đo khoảng mỗi phút một lần, lúc tập dày hơn. Trung bình tính theo thời gian nên lúc đo dày không bị tính nhiều hơn. Vạch Z1–Z5 là 50, 60, 70, 80 và 90% nhịp tối đa trong Cài đặt.")
+        case .sleep: String(localized: "Giai đoạn ngủ do Zepp ước tính từ nhịp tim và chuyển động, không đo sóng não. Core gồm N1 và N2, Deep là N3. App lấy giấc chính của đêm: các đoạn cách nhau dưới 2 giờ được gộp làm một.")
+        case .breathing: String(localized: "Số lần thở mỗi phút trong lúc ngủ, vòng suy ra từ sóng mạch. Tham chiếu lúc nghỉ của người lớn là 12–20. Đáng chú ý là khi trung bình đêm lệch hẳn so với mức thường của bạn.")
+        case .spo2: String(localized: "Độ bão hòa oxy đo bằng ánh sáng ở bắp tay, khoảng 5 phút một lần. Một điểm thấp lẻ loi thường do vòng xê dịch. Chỉ tính các mẫu trong lúc ngủ.")
+        case .hrv: String(localized: "SDNN: độ lệch chuẩn của khoảng cách giữa các nhịp tim. Vòng chỉ ghi vài lần mỗi đêm nên app chấm từng điểm, không nối. Khi vòng đã có đủ RMSSD thì Recovery dùng RMSSD thay cho các số ở đây.")
+        case .rmssd: String(localized: "RMSSD (loại 73 từ vòng): thước đo HRV ngắn hạn ổn định hơn SDNN (Munoz 2015). Recovery tự chuyển sang RMSSD khi có ít nhất 7 đêm nền cùng loại.")
+        case .skinTemp: String(localized: "Nhiệt độ da từng phút trong lúc ngủ (loại 46 từ vòng hoặc nhiệt độ cổ tay Apple Health). Hãy nhìn xu hướng lệch so với nền 28 đêm của chính bạn thay vì con số tuyệt đối.")
+        case .energy: String(localized: "Chỉ số riêng của app, không phải phép đo. Bắt đầu bằng Recovery lúc dậy, rồi giảm theo thời gian thức, nhịp tim cao hơn lúc nghỉ và số phút tập.")
         }
     }
 }
@@ -203,7 +203,7 @@ struct LabView: View {
                     ScrollView { Text(signal.method).font(.body).lineSpacing(4).frame(maxWidth: 640, alignment: .leading) }
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                 } else if isEmpty {
-                    EmptyHint(text: signal == .energy || signal == .heart ? "Chưa có số đo cho ngày này." : "Chưa có số đo cho đêm này. Đeo vòng khi ngủ rồi mở Zepp để đồng bộ.")
+                    EmptyHint(text: signal == .energy || signal == .heart ? String(localized: "Chưa có số đo cho ngày này.") : String(localized: "Chưa có số đo cho đêm này. Đeo vòng khi ngủ rồi mở Zepp để đồng bộ."))
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                 } else {
                     if signal == .night { nightEventBar(report) }
@@ -239,7 +239,7 @@ struct LabView: View {
 
     private var bar: some View {
         HStack(spacing: 8) {
-            icon("xmark", "Đóng") { dismiss() }
+            icon("xmark", String(localized: "Đóng")) { dismiss() }
             ScrollViewReader { proxy in
                 ScrollView(.horizontal) {
                     HStack(spacing: 6) {
@@ -254,16 +254,16 @@ struct LabView: View {
                 .onAppear { proxy.scrollTo(signal.id) }
             }
             if signal == .night, model.report?.sleep != nil {
-                icon(isPlaying ? "pause.fill" : "play.fill", isPlaying ? "Dừng" : "Chiếu lại cả đêm", isOn: isPlaying) { isPlaying.toggle() }
+                icon(isPlaying ? "pause.fill" : "play.fill", isPlaying ? String(localized: "Dừng") : String(localized: "Chiếu lại cả đêm"), isOn: isPlaying) { isPlaying.toggle() }
             }
             if !signal.isStaged, previousReport != nil {
-                icon("square.2.layers.3d", showsPrevious ? "Ẩn ngày trước" : "So với ngày trước", isOn: showsPrevious) { showsPrevious.toggle() }
+                icon("square.2.layers.3d", showsPrevious ? String(localized: "Ẩn ngày trước") : String(localized: "So với ngày trước"), isOn: showsPrevious) { showsPrevious.toggle() }
             }
             if !signal.isStaged {
-                icon("list.bullet.rectangle", "Bảng mẫu gốc", isOn: showsRaw) { showsRaw = true }
+                icon("list.bullet.rectangle", String(localized: "Bảng mẫu gốc"), isOn: showsRaw) { showsRaw = true }
             }
-            icon("questionmark", showsMethod ? "Ẩn cách đo" : "Cách đo", isOn: showsMethod) { showsMethod.toggle() }
-            icon("rotate.right", isWide ? "Xoay dọc" : "Xoay ngang") { Orientation.turn(to: isWide ? .portrait : .landscapeRight) }
+            icon("questionmark", showsMethod ? String(localized: "Ẩn cách đo") : String(localized: "Cách đo"), isOn: showsMethod) { showsMethod.toggle() }
+            icon("rotate.right", isWide ? String(localized: "Xoay dọc") : String(localized: "Xoay ngang")) { Orientation.turn(to: isWide ? .portrait : .landscapeRight) }
         }
     }
 
@@ -287,7 +287,7 @@ struct LabView: View {
         let layout = isWide && signal == .night ? AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 14)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
         return layout {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(value ?? (signal.isStaged ? "Kéo để đọc" : "Chưa có"))
+                Text(value ?? (signal.isStaged ? String(localized: "Kéo để đọc") : String(localized: "Chưa có")))
                     .font(.system(size: isWide ? 28 : 44, weight: .semibold, design: .monospaced))
                 Text(signal.unit).font(.subheadline).foregroundStyle(Theme.muted)
             }
@@ -298,15 +298,15 @@ struct LabView: View {
     }
 
     private func caption(_ report: DayReport, _ point: LabPoint?, last: LabPoint?, stage: SleepStage?) -> String {
-        let day = report.day.formatted(.dateTime.day().month(.twoDigits).locale(Locale(identifier: "vi_VN")))
+        let day = report.day.formatted(.dateTime.day().month(.twoDigits).locale(Language.locale))
         guard let cursor else {
-            return last.map { "Mẫu cuối, \(Format.clock(hour: $0.x)) ngày \(day)" } ?? "Đêm rạng sáng \(day)"
+            return last.map { String(localized: "Mẫu cuối, \(Format.clock(hour: $0.x)) ngày \(day)") } ?? String(localized: "Đêm rạng sáng \(day)")
         }
         var parts = [Format.clock(hour: point?.x ?? cursor)]
         if signal == .heart, let point {
             let share = point.y / Double(model.maxHR)
             let zone = Scoring.zones.firstIndex { share >= $0.pct }.map { "Z\(5 - $0)" }
-            parts.append(["\(Int((share * 100).rounded()))% tối đa", zone].compactMap { $0 }.joined(separator: " "))
+            parts.append([String(localized: "\(Int((share * 100).rounded()))% tối đa"), zone].compactMap { $0 }.joined(separator: " "))
         }
         if signal == .night {
             parts += Self.lanes.compactMap { s in report.labValue(s, at: cursor).map { "\(number($0, digits: s.digits)) \(s.unit)" } }
@@ -317,7 +317,7 @@ struct LabView: View {
             if let other = prevPts.min(by: { abs($0.x - point.x) < abs($1.x - point.x) }), abs(other.x - point.x) <= max(signal.maxGap, 0.25) {
                 let d = point.y - other.y
                 let sign = d >= 0 ? "+" : ""
-                parts.append("Hôm trước \(number(other.y)) (\(sign)\(number(d)))")
+                parts.append(String(localized: "Hôm trước \(number(other.y)) (\(sign)\(number(d)))"))
             }
         }
         return parts.joined(separator: ", ")
@@ -331,14 +331,14 @@ struct LabView: View {
                     stat(stage.label, Format.hoursMinutes(minutes(stage, sleep, in: shown)), color: stage.color)
                 }
             } else if let s = LabStats(visible, timeWeighted: signal == .heart) {
-                stat("Trung bình", number(s.mean))
-                stat("Trung vị", number(s.median))
-                stat("Thấp – cao", "\(number(s.low)) – \(number(s.high))")
-                stat("Số mẫu", "\(s.count)")
+                stat(String(localized: "Trung bình"), number(s.mean))
+                stat(String(localized: "Trung vị"), number(s.median))
+                stat(String(localized: "Thấp – cao"), "\(number(s.low)) – \(number(s.high))")
+                stat(String(localized: "Số mẫu"), "\(s.count)")
                 if isWide {
                     stat("P10–P90", "\(number(s.p10))–\(number(s.p90))")
                     stat("CV", "\(number(s.cv, digits: 1))%")
-                    if signal != .energy, let gap = s.interval { stat("Cách nhau", "\(number(gap, digits: 0))p") }
+                    if signal != .energy, let gap = s.interval { stat(String(localized: "Cách nhau"), String(localized: "\(number(gap, digits: 0))p")) }
                 }
             }
         }
@@ -446,8 +446,8 @@ struct LabView: View {
                 })
             }
             .accessibilityHidden(true)
-            icon("minus", "Thu nhỏ") { zoom(shown, by: 0.5, at: 0.5, in: range) }
-            icon("plus", "Phóng to") { zoom(shown, by: 2, at: anchor(shown), in: range) }
+            icon("minus", String(localized: "Thu nhỏ")) { zoom(shown, by: 0.5, at: 0.5, in: range) }
+            icon("plus", String(localized: "Phóng to")) { zoom(shown, by: 2, at: anchor(shown), in: range) }
         }
         .frame(height: 44)
     }
@@ -514,14 +514,14 @@ struct LabView: View {
     private func nightEvents(_ report: DayReport) -> [(label: String, hour: Double)] {
         var out: [(String, Double)] = []
         if let low = report.nightLow {
-            out.append(("Đáy 30p \(Int(low.bpm.rounded()))", low.start.timeIntervalSince(report.day) / 3600))
+            out.append((String(localized: "Đáy 30p \(Int(low.bpm.rounded()))"), low.start.timeIntervalSince(report.day) / 3600))
         }
         if let peak = report.nightPoints(.heart).max(by: { $0.y < $1.y }) {
-            out.append(("Đỉnh \(Int(peak.y.rounded()))", peak.x))
+            out.append((String(localized: "Đỉnh \(Int(peak.y.rounded()))"), peak.x))
         }
         if let sleep = report.sleep,
            let awake = sleep.timeline.filter({ $0.stage == .awake }).max(by: { $0.end.timeIntervalSince($0.start) < $1.end.timeIntervalSince($1.start) }) {
-            out.append(("Thức lâu", sleep.hour(awake.start)))
+            out.append((String(localized: "Thức lâu"), sleep.hour(awake.start)))
         }
         if let lowSp = report.nightPoints(.spo2).min(by: { $0.y < $1.y }) {
             out.append(("SpO₂ \(Int(lowSp.y.rounded()))%", lowSp.x))
@@ -672,7 +672,7 @@ struct LabView: View {
                 }
                 if let resting = report.daily.restingHR, resting > floor, resting < top {
                     horizontal(y(resting), Theme.ink.opacity(0.6), dash: [6, 4])
-                    label("Nghỉ \(Int(resting.rounded()))", CGPoint(x: area.maxX - 2, y: y(resting) - 1), .bottomTrailing, Theme.ink)
+                    label(String(localized: "Nghỉ \(Int(resting.rounded()))"), CGPoint(x: area.maxX - 2, y: y(resting) - 1), .bottomTrailing, Theme.ink)
                 }
             }
             if showsPrevious, let prev = previousReport {
@@ -770,7 +770,7 @@ private struct RawSamplesSheet: View {
                 Button { dismiss() } label: { Image(systemName: "xmark").boxed() }.buttonStyle(.plain)
             }
             if visible.isEmpty {
-                EmptyHint(text: "Không có mẫu nào trong khung đang xem.")
+                EmptyHint(text: String(localized: "Không có mẫu nào trong khung đang xem."))
                 Spacer()
             } else {
                 List(Array(visible.reversed().enumerated()), id: \.offset) { _, p in

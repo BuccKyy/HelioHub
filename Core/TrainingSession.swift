@@ -110,12 +110,12 @@ struct SessionStats: Sendable {
         guard hardMinutes > 0, let longest = longestSurge else {
             let busiest = zoneMinutes.indices.max { zoneMinutes[$0] < zoneMinutes[$1] }!
             return zoneMinutes[busiest] > belowZones
-                ? "Buổi nhẹ. Tim chủ yếu ở vùng \(busiest + 1) và chưa vượt 80% nhịp tối đa."
-                : "Buổi rất nhẹ. Tim chủ yếu dưới vùng 1."
+                ? String(localized: "Buổi nhẹ. Tim chủ yếu ở vùng \(busiest + 1) và chưa vượt 80% nhịp tối đa.")
+                : String(localized: "Buổi rất nhẹ. Tim chủ yếu dưới vùng 1.")
         }
         let length = Int(longest.minutes.rounded())
-        let tail = length >= 1 ? ", lần dài nhất \(length) phút" : ""
-        return "Tim ở vùng 4 và 5 trong \(hardMinutes) phút. Bứt lên \(surges.count) lần\(tail)."
+        let tail = length >= 1 ? String(localized: ", lần dài nhất \(length) phút") : ""
+        return String(localized: "Tim ở vùng 4 và 5 trong \(hardMinutes) phút. Bứt lên \(surges.count) lần\(tail).")
     }
 }
 

@@ -125,10 +125,10 @@ enum Scoring {
             parts.append(("HRV", recoveryWeights.hrv, clamp(atBaseline + (hrv / hrvBase - 1) * hrvSlope)))
         }
         if let rhr, let rhrBase, rhrBase != 0 {
-            parts.append(("Nhịp nghỉ", recoveryWeights.rhr, clamp(atBaseline + (1 - rhr / rhrBase) * 400)))
+            parts.append((String(localized: "Nhịp nghỉ"), recoveryWeights.rhr, clamp(atBaseline + (1 - rhr / rhrBase) * 400)))
         }
         guard !parts.isEmpty else { return [] }
-        if let sleep { parts.append(("Giấc ngủ", recoveryWeights.sleep, sleep)) }
+        if let sleep { parts.append((String(localized: "Giấc ngủ"), recoveryWeights.sleep, sleep)) }
         return parts
     }
 

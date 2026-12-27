@@ -51,14 +51,14 @@ final class StrapSync {
         data.cursors.removeValue(forKey: type)
         if (try? data.save(to: file)) != nil {
             show(data)
-            log.append("Đã đặt lại mốc đọc loại \(type)")
+            log.append(String(localized: "Đã đặt lại mốc đọc loại \(type)"))
         }
     }
 
     /// Trả về lời báo lỗi, hoặc nil khi đã lưu.
     func saveKey(_ text: String) -> String? {
-        guard let key = StrapKey.parse(text) else { return "Khóa phải có đúng 32 ký tự 0–9 và a–f." }
-        guard StrapKey.save(key) else { return "iPhone không lưu được khóa vào Keychain. Mở khóa máy rồi thử lại." }
+        guard let key = StrapKey.parse(text) else { return String(localized: "Khóa phải có đúng 32 ký tự 0–9 và a–f.") }
+        guard StrapKey.save(key) else { return String(localized: "iPhone không lưu được khóa vào Keychain. Mở khóa máy rồi thử lại.") }
         hasKey = true
         isRejected = false
         state = .idle
@@ -108,7 +108,7 @@ final class StrapSync {
 
     private func run(_ key: Bytes) async -> Bool {
         log = []
-        state = .syncing("Đang tìm vòng")
+        state = .syncing(String(localized: "Đang tìm vòng"))
         let link = StrapLink()
         let session = StrapSession(transport: link) { [weak self] in self?.log.append($0) }
         link.onReceive = { [weak session] in session?.receive($0, on: $1) }
@@ -117,14 +117,14 @@ final class StrapSync {
         return await withTaskCancellationHandler {
             do {
                 try await link.open()
-                log.append("Đã nối")
-                state = .syncing("Đang xác thực")
+                log.append(String(localized: "Đã nối"))
+                state = .syncing(String(localized: "Đang xác thực"))
                 try await session.authenticate(key: key)
                 isRejected = false
                 try await session.openHistory()
-                state = .syncing("Đang đọc giấc ngủ và HRV")
+                state = .syncing(String(localized: "Đang đọc giấc ngủ và HRV"))
                 let data = try await StrapReader(
-                    session: session, log: { [weak self] in self?.log.append($0) }, step: { [weak self] in self?.state = .syncing("Đang đọc \($0)") }
+                    session: session, log: { [weak self] in self?.log.append($0) }, step: { [weak self] in self?.state = .syncing(String(localized: "Đang đọc \($0)")) }
                 ).read()
                 show(data)
                 state = .idle
@@ -134,7 +134,7 @@ final class StrapSync {
             } catch {
                 let error = error as? StrapError
                 if case .rejected(let status) = error, status != 5 { isRejected = true }
-                log.append("Dừng: \(error.map { "\($0)" } ?? "không lưu được dữ liệu")")
+                log.append(String(localized: "Dừng: \(error.map { "\($0)" } ?? String(localized: "không lưu được dữ liệu"))"))
                 state = .failed(Self.message(error))
             }
             // Phần đọc xong trước khi lỗi đã được lưu.
@@ -151,7 +151,7 @@ final class StrapSync {
 
     /// Đo sóng mạch 60 giây. Trả về khi vòng tự dừng; hủy tác vụ thì dừng ngay.
     func measurePulse(onStart: @escaping () -> Void, onPacket: @escaping (Bytes) -> Void) async throws {
-        guard let key = StrapKey.load() else { throw StrapError.broken("chưa có khóa của vòng") }
+        guard let key = StrapKey.load() else { throw StrapError.broken(String(localized: "chưa có khóa của vòng")) }
         guard !isMeasuring else { throw StrapError.busy }
         isMeasuring = true
         defer { isMeasuring = false }
@@ -179,18 +179,18 @@ final class StrapSync {
 
     static func message(_ error: StrapError?) -> String {
         switch error {
-        case .bluetoothOff: "Bluetooth đang tắt. Bật Bluetooth rồi thử lại."
-        case .denied: "Helio Hub chưa được dùng Bluetooth. Mở Cài đặt → Helio Hub → Bluetooth."
-        case .unsupported: "Thiết bị này không có Bluetooth."
-        case .notFound: "Không thấy vòng. Đeo vòng lại gần iPhone, hoặc tắt Bluetooth của Zepp trong Cài đặt rồi thử lại."
-        case .disconnected, .noReply: "Vòng ngừng trả lời, có thể vì Zepp đang dùng nó. Tắt Bluetooth của Zepp trong Cài đặt rồi thử lại."
-        case .rejected(5): "Vòng đang ghi buổi tập. Kết thúc buổi tập rồi thử lại."
-        case .rejected(7): "Vòng không còn giữ khóa, thường vì đã hủy ghép trong Zepp. Ghép lại rồi lấy khóa mới."
-        case .rejected(0x25), .rejected(0x26): "Khóa không đúng với vòng này. Xóa khóa rồi dán lại."
-        case .rejected(let status): "Vòng từ chối xác thực (mã \(status))."
-        case .busy: "Zepp đang đọc vòng cùng lúc nên dữ liệu bị lẫn. Đóng Zepp hoặc tắt Bluetooth của Zepp trong Cài đặt rồi thử lại."
-        case .broken(let what): "Không đọc được dữ liệu từ vòng: \(what)."
-        case nil: "Không lưu được dữ liệu trên iPhone. Kiểm tra dung lượng trống rồi thử lại."
+        case .bluetoothOff: String(localized: "Bluetooth đang tắt. Bật Bluetooth rồi thử lại.")
+        case .denied: String(localized: "Helio Hub chưa được dùng Bluetooth. Mở Cài đặt → Helio Hub → Bluetooth.")
+        case .unsupported: String(localized: "Thiết bị này không có Bluetooth.")
+        case .notFound: String(localized: "Không thấy vòng. Đeo vòng lại gần iPhone, hoặc tắt Bluetooth của Zepp trong Cài đặt rồi thử lại.")
+        case .disconnected, .noReply: String(localized: "Vòng ngừng trả lời, có thể vì Zepp đang dùng nó. Tắt Bluetooth của Zepp trong Cài đặt rồi thử lại.")
+        case .rejected(5): String(localized: "Vòng đang ghi buổi tập. Kết thúc buổi tập rồi thử lại.")
+        case .rejected(7): String(localized: "Vòng không còn giữ khóa, thường vì đã hủy ghép trong Zepp. Ghép lại rồi lấy khóa mới.")
+        case .rejected(0x25), .rejected(0x26): String(localized: "Khóa không đúng với vòng này. Xóa khóa rồi dán lại.")
+        case .rejected(let status): String(localized: "Vòng từ chối xác thực (mã \(status)).")
+        case .busy: String(localized: "Zepp đang đọc vòng cùng lúc nên dữ liệu bị lẫn. Đóng Zepp hoặc tắt Bluetooth của Zepp trong Cài đặt rồi thử lại.")
+        case .broken(let what): String(localized: "Không đọc được dữ liệu từ vòng: \(what).")
+        case nil: String(localized: "Không lưu được dữ liệu trên iPhone. Kiểm tra dung lượng trống rồi thử lại.")
         }
     }
 }
@@ -235,21 +235,21 @@ struct StrapReader {
         data.temperature.drop(before: oldest.addingTimeInterval(-86400))
         data.heart.drop(before: oldest.addingTimeInterval(-86400))
         data.readiness = data.readiness.filter { $0.key >= oldest }
-        let bytes: [(StrapByte, String)] = [(.rmssd, "RMSSD"), (.restingHR, "nhịp nghỉ"), (.peakHR, "nhịp cao nhất"), (.breath, "nhịp thở")]
+        let bytes: [(StrapByte, String)] = [(.rmssd, "RMSSD"), (.restingHR, String(localized: "nhịp nghỉ")), (.peakHR, String(localized: "nhịp cao nhất")), (.breath, String(localized: "nhịp thở"))]
         do {
             for (kind, name) in bytes {
                 step(name)
                 try await optional(kind.rawValue, into: &data) { bytes, _, data in data.add(kind, bytes) }
             }
-            step("điểm của vòng")
+            step(String(localized: "điểm của vòng"))
             do {
                 let scores = try await session.readiness(since: now.addingTimeInterval(-5 * 86400), calendar: calendar)
                 data.readiness.merge(scores) { $1 }
-                log("Readiness: \(scores.count) ngày")
-            } catch StrapError.noReply { log("Bỏ qua: vòng không đưa Readiness") }
-            step("nhiệt độ da")
+                log(String(localized: "Readiness: \(scores.count) ngày"))
+            } catch StrapError.noReply { log(String(localized: "Bỏ qua: vòng không đưa Readiness")) }
+            step(String(localized: "nhiệt độ da"))
             try await optional(StrapTemperature.type, into: &data) { StrapTemperature.add($0, from: $1, to: &$2.temperature) }
-            step("nhịp tim từng giây")
+            step(String(localized: "nhịp tim từng giây"))
             // Loại 87 chỉ còn khoảng 52 giờ; phần cũ hơn lấy từ loại 85. Ghi mốc trước, để bị ngắt giữa chừng thì lần sau đọc tiếp.
             let recent = now.addingTimeInterval(-StrapHeart.kept), oldestPlain = now.addingTimeInterval(-StrapHeart.plainKept)
             let left = data.cursors[StrapHeart.type] ?? oldestPlain
@@ -257,22 +257,22 @@ struct StrapReader {
             data.cursors[StrapHeart.type] = max(left, recent)
             try await optional(StrapHeart.type, into: &data) { bytes, _, data in StrapHeart.add(bytes, to: &data.heart) }
             if let gap = data.cursors[StrapHeart.plainType] {
-                step("nhịp tim các ngày trước")
+                step(String(localized: "nhịp tim các ngày trước"))
                 data.cursors[StrapHeart.plainType] = max(gap, oldestPlain)
                 try await optional(StrapHeart.plainType, into: &data, until: recent) { bytes, _, data in StrapHeart.addPlain(bytes, to: &data.heart) }
                 data.cursors[StrapHeart.plainType] = nil
             }
         } catch StrapError.noReply(let stage) {
-            log("Vòng ngừng đáp ở \(stage)")  // không thử tiếp các loại còn lại, mỗi loại lại phải chờ 20 giây
+            log(String(localized: "Vòng ngừng đáp ở \(stage)"))  // không thử tiếp các loại còn lại, mỗi loại lại phải chờ 20 giây
         } catch StrapError.busy {
-            log("App khác đang đọc vòng; phần còn lại để lần sau")
+            log(String(localized: "App khác đang đọc vòng; phần còn lại để lần sau"))
         }
     }
 
     private func optional(
         _ type: UInt8, into data: inout StrapData, until end: Date = .distantFuture, _ add: (Bytes, Date, inout StrapData) -> Date?
     ) async throws {
-        do { try await read(type, into: &data, until: end, add) } catch StrapError.broken(let what) { log("Bỏ qua: \(what)") }
+        do { try await read(type, into: &data, until: end, add) } catch StrapError.broken(let what) { log(String(localized: "Bỏ qua: \(what)")) }
     }
 
     private func read(_ type: UInt8, into data: inout StrapData, until end: Date = .distantFuture, _ add: (Bytes, Date, inout StrapData) -> Date?) async throws {
@@ -302,6 +302,6 @@ struct StrapReader {
             try data.save(to: file)
             dirty = false
         }
-        log("Loại \(type): \(bytes) byte, \((ContinuousClock.now - began).components.seconds) giây")
+        log(String(localized: "Loại \(type): \(bytes) byte, \((ContinuousClock.now - began).components.seconds) giây"))
     }
 }

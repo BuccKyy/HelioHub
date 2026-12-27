@@ -11,11 +11,11 @@ struct StrapSection: View {
     @State private var copiedLog = false
 
     var body: some View {
-        StatCard(title: "Đọc thẳng từ vòng") {
+        StatCard(title: String(localized: "Đọc thẳng từ vòng")) {
             if strap.hasKey { status } else { keyField }
             EmptyHint(text: strap.hasKey
-                ? "Giấc ngủ, HRV, nhịp thở, nhiệt độ da và nhịp tim lấy từ vòng; phần nào vòng không có thì dùng Apple Health. Lần đọc đầu có thể mất vài phút, hãy để app mở. App chỉ đọc, không đổi cài đặt của vòng. Đừng hủy ghép vòng trong Zepp vì khóa sẽ mất hiệu lực."
-                : "Khóa gồm 32 ký tự, lấy từ tài khoản Zepp của bạn. Khóa chỉ được cất trong Keychain của iPhone này; hãy giữ kín như mật khẩu.")
+                ? String(localized: "Giấc ngủ, HRV, nhịp thở, nhiệt độ da và nhịp tim lấy từ vòng; phần nào vòng không có thì dùng Apple Health. Lần đọc đầu có thể mất vài phút, hãy để app mở. App chỉ đọc, không đổi cài đặt của vòng. Đừng hủy ghép vòng trong Zepp vì khóa sẽ mất hiệu lực.")
+                : String(localized: "Khóa gồm 32 ký tự, lấy từ tài khoản Zepp của bạn. Khóa chỉ được cất trong Keychain của iPhone này; hãy giữ kín như mật khẩu."))
         }
     }
 
@@ -52,7 +52,7 @@ struct StrapSection: View {
         switch HealthHRV.known {
         case .rmssd: "RMSSD"
         case .sdnn: "SDNN"
-        case nil: HealthHRV.comparedNights < HealthHRV.minNights ? "Đã so \(HealthHRV.comparedNights)/\(HealthHRV.minNights) đêm" : "Chưa rõ"
+        case nil: HealthHRV.comparedNights < HealthHRV.minNights ? String(localized: "Đã so \(HealthHRV.comparedNights)/\(HealthHRV.minNights) đêm") : String(localized: "Chưa rõ")
         }
     }
 
@@ -67,15 +67,15 @@ struct StrapSection: View {
             Label(message, systemImage: "exclamationmark.triangle.fill").font(.subheadline).foregroundStyle(Theme.strain)
         case .idle:
             if let last = strap.lastSync {
-                MetricRow(label: "Lần đọc gần nhất", value: last.formatted(.dateTime.day().month().hour().minute()))
+                MetricRow(label: String(localized: "Lần đọc gần nhất"), value: last.formatted(.dateTime.day().month().hour().minute().locale(Language.locale)))
             } else {
                 Text("Đã lưu khóa, chưa đọc lần nào").font(.subheadline)
             }
         }
         if strap.lastSync != nil {
-            MetricRow(label: "Đã có", value: "\(strap.nights) đêm ngủ, \(strap.hrvDays) ngày HRV")
+            MetricRow(label: String(localized: "Đã có"), value: String(localized: "\(strap.nights) đêm ngủ, \(strap.hrvDays) ngày HRV"))
         }
-        if strap.lastSync != nil { MetricRow(label: "HRV Zepp ghi vào Apple Health", value: healthHRV) }
+        if strap.lastSync != nil { MetricRow(label: String(localized: "HRV Zepp ghi vào Apple Health"), value: healthHRV) }
         if !strap.log.isEmpty || !strap.cursors.isEmpty {
             DisclosureGroup("Chi tiết lần đọc") {
                 VStack(alignment: .leading, spacing: 8) {

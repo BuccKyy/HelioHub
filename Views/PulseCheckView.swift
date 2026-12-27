@@ -89,7 +89,7 @@ struct PulseCheckView: View {
             switch phase {
             case .connecting:
                 HStack(spacing: 10) { ProgressView(); Text("Đang nối với vòng") }.font(.headline)
-                EmptyHint(text: "Ngồi yên, đặt tay đeo vòng lên bàn và thở bình thường.")
+                EmptyHint(text: String(localized: "Ngồi yên, đặt tay đeo vòng lên bàn và thở bình thường."))
             case .measuring(let start):
                 number(reading?.bpm.map { "\(Int($0.rounded()))" } ?? "––", unit: "bpm")
                 TimelineView(.periodic(from: start, by: 1)) { context in
@@ -112,7 +112,7 @@ struct PulseCheckView: View {
                     if let bpm = reading?.bpm { Text("Nhịp tim \(Int(bpm.rounded())) bpm").font(.subheadline) }
                 } else {
                     Text("Sóng chưa đủ sạch để tính HRV.").font(.headline)
-                    EmptyHint(text: "Đặt tay lên bàn, siết dây vừa khít rồi đo lại.")
+                    EmptyHint(text: String(localized: "Đặt tay lên bàn, siết dây vừa khít rồi đo lại."))
                 }
                 Text("\(Int(((reading?.clean ?? 0) * 100).rounded()))% khoảng nhịp dùng được").font(.footnote).foregroundStyle(Theme.muted)
             case .failed(let message):
@@ -195,7 +195,7 @@ struct PulseCheckView: View {
             }
             .frame(height: 70)
             .accessibilityHidden(true)
-            EmptyHint(text: clean.isEmpty ? "Chưa có nhịp nào đủ sạch." : "Từ \(Int(low)) đến \(Int(high)) ms. Cột càng so le thì HRV càng cao. Cột xám là nhịp bị loại vì nhiễu.")
+            EmptyHint(text: clean.isEmpty ? String(localized: "Chưa có nhịp nào đủ sạch.") : String(localized: "Từ \(Int(low)) đến \(Int(high)) ms. Cột càng so le thì HRV càng cao. Cột xám là nhịp bị loại vì nhiễu."))
         }
     }
 
@@ -205,7 +205,7 @@ struct PulseCheckView: View {
             Button { round += 1 } label: { Text("Đo lại").frame(maxWidth: .infinity).boxed(true) }.buttonStyle(.plain)
         default: EmptyView()
         }
-        if isSample { EmptyHint(text: "Đang dùng dữ liệu mẫu, không phải nhịp tim của bạn.") }
-        EmptyHint(text: "Tính năng thử nghiệm, chưa so với ECG. Số đo lúc thức khác với HRV trong đêm nên đừng so hai số với nhau. Kết quả không được lưu và không vào Recovery.")
+        if isSample { EmptyHint(text: String(localized: "Đang dùng dữ liệu mẫu, không phải nhịp tim của bạn.")) }
+        EmptyHint(text: String(localized: "Tính năng thử nghiệm, chưa so với ECG. Số đo lúc thức khác với HRV trong đêm nên đừng so hai số với nhau. Kết quả không được lưu và không vào Recovery."))
     }
 }

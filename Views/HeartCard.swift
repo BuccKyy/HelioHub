@@ -31,16 +31,16 @@ struct HeartCard: View {
 
     private func reading(at date: Date, replay: HeartReplay) -> Reading? {
         if let replayStart, let p = replay.position(at: date.timeIntervalSince(replayStart)) {
-            return Reading(bpm: p.bpm, caption: "Phát lại \(Format.clock(hour: p.hour))", hour: p.hour)
+            return Reading(bpm: p.bpm, caption: String(localized: "Phát lại \(Format.clock(hour: p.hour))"), hour: p.hour)
         }
-        if let m = selected { return Reading(bpm: m.bpm, caption: "Lúc \(Format.clock(hour: m.hour))", hour: m.hour) }
-        if isToday, let bpm = live.bpm { return Reading(bpm: bpm, caption: "Trực tiếp") }
+        if let m = selected { return Reading(bpm: m.bpm, caption: String(localized: "Lúc \(Format.clock(hour: m.hour))"), hour: m.hour) }
+        if isToday, let bpm = live.bpm { return Reading(bpm: bpm, caption: String(localized: "Trực tiếp")) }
         guard let last = report.heartRate.last else { return nil }
         if isToday {
-            let ago = last.date.formatted(.relative(presentation: .numeric).locale(Locale(identifier: "vi_VN")))
-            return Reading(bpm: last.bpm, caption: "Đo \(ago)")
+            let ago = last.date.formatted(.relative(presentation: .numeric).locale(Language.locale))
+            return Reading(bpm: last.bpm, caption: String(localized: "Đo \(ago)"))
         }
-        return report.heart.map { Reading(bpm: $0.mean, caption: "Trung bình ngày") }
+        return report.heart.map { Reading(bpm: $0.mean, caption: String(localized: "Trung bình ngày")) }
     }
 
     private var selected: PulseMark? { picked.flatMap { x in marks.min { abs($0.hour - x) < abs($1.hour - x) } } }
@@ -57,28 +57,20 @@ struct HeartCard: View {
                     stat("Peak", heart.peak.bpm)
                 }
                 chart(replay, axis: heart.axis)
-                HStack(spacing: 6) {
-                    ForEach(report.workouts) { zoomButton($0) }
-                    Spacer(minLength: 0)
-                    if showsBeasts {
-                        Button { opensFullStage = true } label: {
-                            Image(systemName: "arrow.up.left.and.arrow.down.right").boxed()
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("Mở sân 3D toàn màn hình")
-                    }
-                    if !reduceMotion { replayButton }
-                    LabButton(signal: .heart)
+                // Chữ tiếng Anh dài hơn: hết chỗ thì nút phát lại chỉ còn biểu tượng, không cắt cụt chữ.
+                ViewThatFits(in: .horizontal) {
+                    controls(report) { replayButton }
+                    controls(report) { replayButton.labelStyle(.iconOnly) }
                 }
                 if isToday { LiveHeartRow(maxHR: maxHR) }
                 NavigationLink { HeartDetailView() } label: {
-                    DetailLink(text: "Xem chi tiết nhịp tim")
+                    DetailLink(text: String(localized: "Xem chi tiết nhịp tim"))
                 }
                 .buttonStyle(.plain)
             } else {
                 HStack(alignment: .center, spacing: 12) {
                     HandSketch(kind: .strapHeart, size: 44)
-                    EmptyHint(text: "Chưa có nhịp tim cho ngày này. Mở Zepp để đồng bộ rồi kéo xuống làm mới.")
+                    EmptyHint(text: String(localized: "Chưa có nhịp tim cho ngày này. Mở Zepp để đồng bộ rồi kéo xuống làm mới."))
                 }
                 if isToday { LiveHeartRow(maxHR: maxHR, showsNumber: true) }
             }
@@ -161,11 +153,11 @@ struct HeartCard: View {
 
     private var stageCaption: String {
         if let touched {
-            return "\(touched.name) giữ \(touched.stat): \(touched.score(in: report).map { "\(Int($0.rounded())) trên 100" } ?? "chưa có điểm")."
+            return String(localized: "\(touched.name) giữ \(touched.stat): \(touched.score(in: report).map { String(localized: "\(Int($0.rounded())) trên 100") } ?? String(localized: "chưa có điểm")).")
         }
-        if replayStart != nil { return "Đang chạy lại nhịp tim trong ngày." }
-        if isToday, live.bpm != nil { return "Đang chạy theo nhịp tim trực tiếp của bạn." }
-        return "Chạy theo nhịp đang hiện bên dưới. Chạm một linh thú để nó nhảy, vuốt ngang để xoay."
+        if replayStart != nil { return String(localized: "Đang chạy lại nhịp tim trong ngày.") }
+        if isToday, live.bpm != nil { return String(localized: "Đang chạy theo nhịp tim trực tiếp của bạn.") }
+        return String(localized: "Chạy theo nhịp đang hiện bên dưới. Chạm một linh thú để nó nhảy, vuốt ngang để xoay.")
     }
 
     /// Tim đập đúng nhịp của con số bên cạnh, màu theo vùng nhịp tim.
@@ -200,6 +192,22 @@ struct HeartCard: View {
         .accessibilityElement(children: .combine)
     }
 
+    private func controls(_ report: DayReport, @ViewBuilder replay: () -> some View) -> some View {
+        HStack(spacing: 6) {
+            ForEach(report.workouts) { zoomButton($0) }
+            Spacer(minLength: 0)
+            if showsBeasts {
+                Button { opensFullStage = true } label: {
+                    Image(systemName: "arrow.up.left.and.arrow.down.right").boxed()
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Mở sân 3D toàn màn hình")
+            }
+            if !reduceMotion { replay() }
+            LabButton(signal: .heart)
+        }
+    }
+
     /// Vừa là chú thích cho dải màu trên biểu đồ, vừa là nút phóng to buổi tập đó.
     private func zoomButton(_ workout: WorkoutEntry) -> some View {
         let isOn = zoom?.id == workout.id
@@ -208,7 +216,7 @@ struct HeartCard: View {
             picked = nil
             setZoom(isOn ? nil : workout)
         } label: {
-            Label(isOn ? "Cả ngày" : workout.kind.label, systemImage: isOn ? "arrow.down.right.and.arrow.up.left" : workout.kind.icon)
+            Label(isOn ? String(localized: "Cả ngày") : workout.kind.label, systemImage: isOn ? "arrow.down.right.and.arrow.up.left" : workout.kind.icon)
                 .boxed(isOn)
         }
         .buttonStyle(.plain)

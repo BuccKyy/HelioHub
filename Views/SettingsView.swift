@@ -19,47 +19,57 @@ struct SettingsView: View {
             VStack(spacing: 24) {
                 Text("Cài đặt").font(.system(.title, weight: .bold))
                     .frame(maxWidth: .infinity, alignment: .leading).accessibilityAddTraits(.isHeader)
-                StatCard(title: "Nguồn dữ liệu") {
-                    Choice(selection: $model.source, options: [(.mock, "Dữ liệu mẫu"), (.live, "Apple Health")])
+                StatCard(title: String(localized: "Nguồn dữ liệu")) {
+                    Choice(selection: $model.source, options: [(.mock, String(localized: "Dữ liệu mẫu")), (.live, "Apple Health")])
                         .disabled(!HealthKitProvider.isAvailable)
                     EmptyHint(text: HealthKitProvider.isAvailable
-                        ? "Apple Health chỉ được đọc và mọi phép tính chạy trên iPhone. Đổi quyền trong Sức khỏe → ảnh hồ sơ → Ứng dụng → Helio Hub."
-                        : "Thiết bị này không có Apple Health.")
+                        ? String(localized: "Apple Health chỉ được đọc và mọi phép tính chạy trên iPhone. Đổi quyền trong Sức khỏe → ảnh hồ sơ → Ứng dụng → Helio Hub.")
+                        : String(localized: "Thiết bị này không có Apple Health."))
                 }
                 if model.source == .live { StrapSection() }
-                EditorialSection(title: "Giao diện") {
+                EditorialSection(title: String(localized: "Giao diện")) {
                     Choice(selection: $appearance, options: Appearance.allCases.map { ($0, $0.label) })
+                    HStack {
+                        Text("Ngôn ngữ").font(.subheadline)
+                        Spacer(minLength: 8)
+                        // iOS giữ ngôn ngữ của từng app, nên đổi ở đó thì widget và thông báo cũng đổi theo.
+                        Button { URL(string: UIApplication.openSettingsURLString).map { UIApplication.shared.open($0) } } label: {
+                            Label(String(Language.isVietnamese ? "Tiếng Việt" : "English"), systemImage: "globe").boxed()
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityHint("Mở Cài đặt của iPhone để đổi ngôn ngữ")
+                    }
                     Text("Áo Giáng sinh").font(.subheadline)
-                    Choice(selection: $festive, options: [(true, "Mặc"), (false, "Cất đi")])
-                    EmptyHint(text: "Tự mặc cho app và widget suốt tháng 12, tự cất từ ngày 1 tháng 1.")
+                    Choice(selection: $festive, options: [(true, String(localized: "Mặc")), (false, String(localized: "Cất đi"))])
+                    EmptyHint(text: String(localized: "Tự mặc cho app và widget suốt tháng 12, tự cất từ ngày 1 tháng 1."))
                     Text("Linh thú").font(.subheadline)
-                    Choice(selection: $showsBeasts, options: [(true, "Hiện"), (false, "Ẩn")])
-                    EmptyHint(text: "Ẩn linh thú và sân 3D để tiết kiệm pin. Nếu iPhone đang bật Giảm chuyển động thì chúng đứng yên.")
+                    Choice(selection: $showsBeasts, options: [(true, String(localized: "Hiện")), (false, String(localized: "Ẩn"))])
+                    EmptyHint(text: String(localized: "Ẩn linh thú và sân 3D để tiết kiệm pin. Nếu iPhone đang bật Giảm chuyển động thì chúng đứng yên."))
                 }
-                EditorialSection(title: "Riêng tư") {
+                EditorialSection(title: String(localized: "Riêng tư")) {
                     HStack {
                         Text("Khóa bằng Face ID / mật mã").font(.subheadline)
                         Spacer(minLength: 8)
-                        Choice(selection: $appLock, options: [(true, "Bật"), (false, "Tắt")]).frame(width: 140)
+                        Choice(selection: $appLock, options: [(true, String(localized: "Bật")), (false, String(localized: "Tắt"))]).frame(width: 140)
                     }
                     HStack(alignment: .center, spacing: 14) {
                         HandSketch(kind: .lockBook, size: 56)
-                        EmptyHint(text: "Khi rời app, màn hình đa nhiệm luôn được che bằng giấy ngà trống. Bật khóa để đòi Face ID hoặc mật mã mỗi khi quay lại.")
+                        EmptyHint(text: String(localized: "Khi rời app, màn hình đa nhiệm luôn được che bằng giấy ngà trống. Bật khóa để đòi Face ID hoặc mật mã mỗi khi quay lại."))
                     }
                 }
                 BackupCard()
                 ReminderCard()
-                EditorialSection(title: "Chỉ số của bạn") {
-                    CountRow(label: "Nhịp tim tối đa", unit: "bpm", value: $model.maxHR, range: 150...220)
+                EditorialSection(title: String(localized: "Chỉ số của bạn")) {
+                    CountRow(label: String(localized: "Nhịp tim tối đa"), unit: "bpm", value: $model.maxHR, range: 150...220)
                     if let higher = model.higherMaxHR {
-                        EmptyHint(text: "Vòng đã ghi từ \(higher) bpm trở lên ở hai ngày khác nhau, cao hơn mức đang đặt.")
+                        EmptyHint(text: String(localized: "Vòng đã ghi từ \(higher) bpm trở lên ở hai ngày khác nhau, cao hơn mức đang đặt."))
                         Button { model.maxHR = higher } label: { Text("Đổi thành \(higher) bpm").frame(maxWidth: .infinity).boxed() }.buttonStyle(.plain)
                     }
-                    EmptyHint(text: "Dùng để chia 5 vùng nhịp tim khi tính Strain. Mặc định \(DashboardViewModel.defaultMaxHR) là ước tính theo tuổi 23 (208 − 0,7 × tuổi); nếu bạn từng đo được số cao hơn thì đặt theo số đó.")
+                    EmptyHint(text: String(localized: "Dùng để chia 5 vùng nhịp tim khi tính Strain. Mặc định \(DashboardViewModel.defaultMaxHR) là ước tính theo tuổi 23 (208 − 0,7 × tuổi); nếu bạn từng đo được số cao hơn thì đặt theo số đó."))
                     Divider().overlay(Theme.line)
-                    CountRow(label: "Cấp độ nhân vật", value: $model.level, range: 1...99)
+                    CountRow(label: String(localized: "Cấp độ nhân vật"), value: $model.level, range: 1...99)
                 }
-                EditorialSection(title: "Hồ sơ nhân vật") {
+                EditorialSection(title: String(localized: "Hồ sơ nhân vật")) {
                     TextField("Tên hiển thị", text: $playerName)
                         .font(.subheadline)
                         .padding(.horizontal, 12).frame(minHeight: 40)
@@ -82,7 +92,7 @@ struct SettingsView: View {
                         }
                     }
                     .buttonStyle(.plain)
-                    EmptyHint(text: "Ảnh đại diện chỉ lưu cục bộ trên máy này và không sao lưu lên đám mây.")
+                    EmptyHint(text: String(localized: "Ảnh đại diện chỉ lưu cục bộ trên máy này và không sao lưu lên đám mây."))
                 }
             }
             .padding(.horizontal, 16).padding(.vertical, 16)
@@ -137,19 +147,19 @@ private struct BackupCard: View {
     @State private var isError = false
 
     var body: some View {
-        EditorialSection(title: "Sao lưu cục bộ") {
+        EditorialSection(title: String(localized: "Sao lưu cục bộ")) {
             HStack(spacing: 8) {
                 Button(action: startExport) { Label("Xuất JSON", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity).boxed() }
                 Button { isImporting = true } label: { Label("Khôi phục", systemImage: "square.and.arrow.down").frame(maxWidth: .infinity).boxed() }
             }
             .buttonStyle(.plain)
-            MetricRow(label: "Lần sao lưu gần nhất", value: lastBackupText)
+            MetricRow(label: String(localized: "Lần sao lưu gần nhất"), value: lastBackupText)
             if let message {
                 Text(message).font(.footnote).foregroundStyle(isError ? Theme.strain : Theme.muted)
             }
             HStack(alignment: .center, spacing: 14) {
                 HandSketch(kind: .localPhone, size: 58)
-                EmptyHint(text: "Lưu lịch sử, nhật ký, kỷ lục, linh thú, nhịp tối đa và dữ liệu đã đọc từ vòng thành một tệp JSON để giữ lại nếu lỡ xóa app. Tệp có số đo sức khỏe và không mã hóa, nên cất ở nơi riêng tư. Không có khóa vòng hay dữ liệu gốc Apple Health.")
+                EmptyHint(text: String(localized: "Lưu lịch sử, nhật ký, kỷ lục, linh thú, nhịp tối đa và dữ liệu đã đọc từ vòng thành một tệp JSON để giữ lại nếu lỡ xóa app. Tệp có số đo sức khỏe và không mã hóa, nên cất ở nơi riêng tư. Không có khóa vòng hay dữ liệu gốc Apple Health."))
             }
         }
         .fileExporter(
@@ -161,9 +171,9 @@ private struct BackupCard: View {
             switch result {
             case .success:
                 lastBackup = Date().timeIntervalSince1970
-                (isError, message) = (false, "Đã xuất tệp sao lưu JSON.")
+                (isError, message) = (false, String(localized: "Đã xuất tệp sao lưu JSON."))
             case .failure(let error):
-                (isError, message) = (true, "Không xuất được: \(error.localizedDescription)")
+                (isError, message) = (true, String(localized: "Không xuất được: \(error.localizedDescription)"))
             }
         }
         .fileImporter(isPresented: $isImporting, allowedContentTypes: [.json]) { result in
@@ -171,7 +181,7 @@ private struct BackupCard: View {
             case .success(let url):
                 Task { await restore(from: url) }
             case .failure(let error):
-                (isError, message) = (true, "Không mở được tệp: \(error.localizedDescription)")
+                (isError, message) = (true, String(localized: "Không mở được tệp: \(error.localizedDescription)"))
             }
         }
     }
@@ -179,7 +189,7 @@ private struct BackupCard: View {
     private var lastBackupText: String? {
         guard lastBackup > 0 else { return nil }
         let date = Date(timeIntervalSince1970: lastBackup)
-        return "\(Format.clock(date)) ngày \(date.formatted(.dateTime.day().month(.defaultDigits).locale(Locale(identifier: "vi_VN"))))"
+        return String(localized: "\(Format.clock(date)) ngày \(date.formatted(.dateTime.day().month(.defaultDigits).locale(Language.locale)))")
     }
 
     private func startExport() {
@@ -189,7 +199,7 @@ private struct BackupCard: View {
             isError = false
             message = nil
         } catch {
-            (isError, message) = (true, "Không tạo được sao lưu: \(error.localizedDescription)")
+            (isError, message) = (true, String(localized: "Không tạo được sao lưu: \(error.localizedDescription)"))
         }
     }
 
@@ -200,9 +210,9 @@ private struct BackupCard: View {
             let data = try Data(contentsOf: url)
             if let saved = try LocalBackup.restore(data, into: .standard) { try await strap.restore(saved) }
             await model.reloadAfterRestore()
-            (isError, message) = (false, "Đã khôi phục dữ liệu từ sao lưu.")
+            (isError, message) = (false, String(localized: "Đã khôi phục dữ liệu từ sao lưu."))
         } catch {
-            (isError, message) = (true, "Khôi phục thất bại: \(error.localizedDescription)")
+            (isError, message) = (true, String(localized: "Khôi phục thất bại: \(error.localizedDescription)"))
         }
     }
 }
@@ -211,17 +221,17 @@ private struct ReminderCard: View {
     @State private var isBlocked = false
 
     var body: some View {
-        EditorialSection(title: "Nhắc nhở") {
+        EditorialSection(title: String(localized: "Nhắc nhở")) {
             ForEach(Reminders.Kind.allCases) { ReminderRow(kind: $0, isBlocked: $isBlocked) }
             if isBlocked {
-                EmptyHint(text: "iPhone đang chặn thông báo của Helio Hub. Mở Cài đặt của iPhone → Thông báo → Helio Hub để cho phép, rồi bật lại ở đây.")
+                EmptyHint(text: String(localized: "iPhone đang chặn thông báo của Helio Hub. Mở Cài đặt của iPhone → Thông báo → Helio Hub để cho phép, rồi bật lại ở đây."))
             }
             HStack(alignment: .center, spacing: 14) {
                 HandSketch(kind: .bellTag, size: 56)
-                EmptyHint(text: "Nhắc lên giường trước 30 phút, nhắc ghi nhật ký lúc \(Reminders.journalHour):00 nếu chưa ghi, nhắc trước khi app hết hạn 24 giờ và 3 giờ, và nhắc sao lưu lúc \(Reminders.backupHour):00 Chủ nhật nếu gần đây chưa sao lưu. Mở app ít nhất mỗi tuần một lần để lời nhắc được hẹn tiếp.")
+                EmptyHint(text: String(localized: "Nhắc lên giường trước 30 phút, nhắc ghi nhật ký lúc \(Reminders.journalHour):00 nếu chưa ghi, nhắc trước khi app hết hạn 24 giờ và 3 giờ, và nhắc sao lưu lúc \(Reminders.backupHour):00 Chủ nhật nếu gần đây chưa sao lưu. Mở app ít nhất mỗi tuần một lần để lời nhắc được hẹn tiếp."))
             }
             if let expiry = Reminders.expiry {
-                MetricRow(label: "Bản cài này dùng được đến", value: "\(Format.clock(expiry)) ngày \(expiry.formatted(.dateTime.day().month(.defaultDigits).locale(Locale(identifier: "vi_VN"))))")
+                MetricRow(label: String(localized: "Bản cài này dùng được đến"), value: String(localized: "\(Format.clock(expiry)) ngày \(expiry.formatted(.dateTime.day().month(.defaultDigits).locale(Language.locale)))"))
             }
         }
     }
@@ -242,7 +252,7 @@ private struct ReminderRow: View {
         HStack {
             Text(kind.label).font(.subheadline)
             Spacer(minLength: 8)
-            Choice(selection: Binding(get: { isOn }, set: change), options: [(true, "Bật"), (false, "Tắt")]).frame(width: 140)
+            Choice(selection: Binding(get: { isOn }, set: change), options: [(true, String(localized: "Bật")), (false, String(localized: "Tắt"))]).frame(width: 140)
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(kind.label)

@@ -66,7 +66,7 @@ struct CourtView: View {
                         Text("\(Int(bpm.rounded()))").font(.system(size: 30, weight: .semibold, design: .monospaced)).foregroundStyle(Motion.zoneColor(bpm, maxHR: maxHR))
                         Text("bpm").font(.footnote).foregroundStyle(Theme.muted)
                     }
-                    Text(zone == 0 ? "Dưới vùng 1" : "Vùng \(zone), \(["", "khói nhẹ", "lửa nhỏ", "lửa vừa", "lửa lớn", "bão lửa"][zone])").font(.footnote)
+                    Text(zone == 0 ? "Dưới vùng 1" : "Vùng \(zone), \(["", String(localized: "khói nhẹ"), String(localized: "lửa nhỏ"), String(localized: "lửa vừa"), String(localized: "lửa lớn"), String(localized: "bão lửa")][zone])").font(.footnote)
                 }
             }
             .monospacedDigit()
@@ -98,7 +98,7 @@ struct CourtView: View {
                 Spacer(minLength: 0)
             }
             .font(.system(.caption2, design: .monospaced)).monospacedDigit()
-            Text("Nhịp tim là số thật, chiếu nhanh gấp \(Int((workout.minutes * 60 / Self.seconds).rounded())) lần. \(workout.kind == .basketball ? "Cú ném chỉ để minh họa, vòng không đếm bóng." : "Đường chạy chỉ để minh họa.")")
+            Text("Nhịp tim là số thật, chiếu nhanh gấp \(Int((workout.minutes * 60 / Self.seconds).rounded())) lần. \(workout.kind == .basketball ? String(localized: "Cú ném chỉ để minh họa, vòng không đếm bóng.") : String(localized: "Đường chạy chỉ để minh họa."))")
                 .font(.footnote).foregroundStyle(Theme.muted).lineLimit(2).frame(maxWidth: .infinity, alignment: .leading)
         }
         .buttonStyle(.plain)

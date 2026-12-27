@@ -16,6 +16,6 @@ enum Season {
 
     static func greeting(_ date: Date, name: String, calendar: Calendar = .current) -> String {
         let day = calendar.component(.day, from: date)
-        return day < 24 ? "Còn \(25 - day) ngày nữa là Giáng sinh, \(name)." : day <= 25 ? "Giáng sinh an lành, \(name)." : "Mùa lễ an lành, \(name)."
+        return day < 24 ? String(localized: "Còn \(25 - day) ngày nữa là Giáng sinh, \(name).") : day <= 25 ? String(localized: "Giáng sinh an lành, \(name).") : String(localized: "Mùa lễ an lành, \(name).")
     }
 }

@@ -115,3 +115,11 @@ Mỗi ngày tốt cộng một điểm cho linh thú giữ chỉ số đó; đ�
 - Thêm môn: thêm một `Arena`, hàm động tác trong `Moves`, và phần dựng sân trong `DioramaScene`.
 - `provider.sessions` đọc 90 ngày, nhịp tim chỉ lấy quanh từng buổi.
 - Chụp thử: `tools/shots.sh TrainShots/testDetail`.
+
+## Hai ngôn ngữ và biểu tượng
+
+- Chữ trong mã là tiếng Việt và cũng là khóa; bản tiếng Anh nằm ở `Resources/Localizable.xcstrings`, câu xin quyền ở `App/InfoPlist.xcstrings` và `Widgets/InfoPlist.xcstrings`. Máy không dùng tiếng Việt thì hiện tiếng Anh. Nút đổi ngôn ngữ trong Cài đặt mở trang cài đặt app của iOS.
+- Thêm chữ mới: `Text("…")` hoặc `String(localized: "…")`, rồi thêm bản tiếng Anh. `tools/test.sh` báo lỗi nếu thiếu; `LanguageTests` kiểm tra chỗ điền số. Câu ghép phải viết trọn câu, đừng ráp từng mảnh vì trật tự từ hai thứ tiếng khác nhau.
+- Tên môn được lưu bằng tiếng Việt làm danh tính, chỉ dịch lúc hiện (`WorkoutKind.label`). Ngày giờ dùng `Language.locale`, luôn là giờ 24.
+- `tools/shots.sh LangShots` đi hết các màn hình bằng tiếng Anh và ghi nhãn còn sót tiếng Việt.
+- Biểu tượng vẽ từ lưới pixel trong `tools/icon.py`, chạy lại file này để xuất bản thường, bản tối và bản một màu.

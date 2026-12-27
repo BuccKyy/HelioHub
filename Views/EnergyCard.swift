@@ -33,7 +33,7 @@ struct EnergyCard: View {
                     }
                 }
             } else {
-                EmptyHint(text: "Chưa có. Pin xuất hiện khi có nhịp tim hoặc điểm Recovery trong ngày.")
+                EmptyHint(text: String(localized: "Chưa có. Pin xuất hiện khi có nhịp tim hoặc điểm Recovery trong ngày."))
             }
         }
         .onVisible($visible)

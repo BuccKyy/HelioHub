@@ -21,8 +21,8 @@ struct Reference: Sendable {
 
     // National Sleep Foundation, Sleep Health 2017
     static let efficiency = Reference(lo: 85, scale: 60...100, text: "≥ 85%")
-    static let latency = Reference(hi: 30, scale: 0...60, text: "≤ 30 phút")
-    static let waso = Reference(hi: 20, scale: 0...60, text: "≤ 20 phút")
+    static let latency = Reference(hi: 30, scale: 0...60, text: String(localized: "≤ 30 phút"))
+    static let waso = Reference(hi: 20, scale: 0...60, text: String(localized: "≤ 20 phút"))
     // Merck Manual, giấc ngủ người trẻ. Core của Apple gồm N1 (2–5%) và N2 (45–55%).
     static let deep = Reference(lo: 13, hi: 23, scale: 0...40, text: "13–23%")
     static let rem = Reference(lo: 20, hi: 25, scale: 0...40, text: "20–25%")
@@ -32,7 +32,7 @@ struct Reference: Sendable {
     static let breathing = Reference(lo: 12, hi: 20, scale: 6...26, text: "12–20")
     // Mục tiêu của app, cùng số với Sleep Score
     static let duration = Reference(
-        lo: Scoring.sleepTargetHours.lo * 60, hi: Scoring.sleepTargetHours.hi * 60, scale: 240...600, text: "7,5–8,5 giờ", isAppTarget: true)
+        lo: Scoring.sleepTargetHours.lo * 60, hi: Scoring.sleepTargetHours.hi * 60, scale: 240...600, text: String(localized: "7,5–8,5 giờ"), isAppTarget: true)
 }
 
 struct LabMetric: Identifiable, Sendable {
@@ -67,10 +67,10 @@ extension SleepSummary {
 
     var continuity: [LabMetric] {
         [
-            LabMetric(name: "Tổng thời gian ngủ", value: asleepMinutes, unit: "phút", reference: .duration),
-            LabMetric(name: "Hiệu suất giấc ngủ", value: efficiency, unit: "%", reference: .efficiency),
-            LabMetric(name: "Thức giữa giấc", value: wasoMinutes, unit: "phút", reference: .waso),
-            LabMetric(name: "Thời gian vào giấc", value: latencyMinutes, unit: "phút", reference: .latency),
+            LabMetric(name: String(localized: "Tổng thời gian ngủ"), value: asleepMinutes, unit: String(localized: "phút"), reference: .duration),
+            LabMetric(name: String(localized: "Hiệu suất giấc ngủ"), value: efficiency, unit: "%", reference: .efficiency),
+            LabMetric(name: String(localized: "Thức giữa giấc"), value: wasoMinutes, unit: String(localized: "phút"), reference: .waso),
+            LabMetric(name: String(localized: "Thời gian vào giấc"), value: latencyMinutes, unit: String(localized: "phút"), reference: .latency),
         ]
     }
 
@@ -92,7 +92,7 @@ extension DailySummary {
     var breathing: [LabMetric] {
         [
             LabMetric(name: "SpO₂", value: spo2Avg, unit: "%", digits: 1, reference: .spo2),
-            LabMetric(name: "Nhịp thở", value: respiratoryRate, unit: "lần/phút", digits: 1, reference: .breathing),
+            LabMetric(name: String(localized: "Nhịp thở"), value: respiratoryRate, unit: String(localized: "lần/phút"), digits: 1, reference: .breathing),
         ]
     }
 }

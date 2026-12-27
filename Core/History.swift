@@ -66,9 +66,9 @@ enum TrendMetric: String, CaseIterable, Identifiable, Sendable {
     var name: String {
         switch self {
         case .hrv: "HRV"
-        case .restingHR: "Nhịp nghỉ"
-        case .asleep: "Giấc ngủ"
-        case .regularity: "Độ đều giấc ngủ"
+        case .restingHR: String(localized: "Nhịp nghỉ")
+        case .asleep: String(localized: "Giấc ngủ")
+        case .regularity: String(localized: "Độ đều giấc ngủ")
         case .strain: "Strain"
         }
     }

@@ -20,14 +20,14 @@ struct HeartDetailView: View {
                     ForEach(report.workouts) { workout($0, report) }
                     night(report, heart)
                 } else {
-                    EmptyHint(text: "Chưa có nhịp tim cho ngày này. Mở Zepp để đồng bộ. Bạn vẫn có thể chọn ngày khác ở biểu đồ bên dưới.")
+                    EmptyHint(text: String(localized: "Chưa có nhịp tim cho ngày này. Mở Zepp để đồng bộ. Bạn vẫn có thể chọn ngày khác ở biểu đồ bên dưới."))
                 }
                 history
                 trends(report)
                 sources
             }
         }
-        .detailPage("Nhịp tim", picked: $pickedDay)
+        .detailPage(String(localized: "Nhịp tim"), picked: $pickedDay)
         .fullScreenCover(item: $court) { w in
             if let report = model.report { CourtView(workout: w, report: report, maxHR: model.maxHR) }
         }
@@ -44,14 +44,14 @@ struct HeartDetailView: View {
     private func summary(_ report: DayReport, _ heart: HeartSummary) -> some View {
         VStack(alignment: .leading, spacing: 16) {
             if let resting = report.daily.restingHR {
-                Statement(head: "Nhịp tim nghỉ \(Int(resting.rounded())) bpm.", rest: restingNote(resting, baseline: report.rhrBaseline))
+                Statement(head: String(localized: "Nhịp tim nghỉ \(Int(resting.rounded())) bpm."), rest: restingNote(resting, baseline: report.rhrBaseline))
             } else {
-                Statement(head: "Chưa có nhịp tim nghỉ.")
+                Statement(head: String(localized: "Chưa có nhịp tim nghỉ."))
             }
             HStack(alignment: .top, spacing: 12) {
-                Figure(label: "Thấp nhất, \(Format.clock(heart.low.date))", value: Format.number(heart.low.bpm), unit: "bpm")
-                Figure(label: "Trung bình", value: Format.number(heart.mean), unit: "bpm")
-                Figure(label: "Cao nhất, \(Format.clock(heart.peak.date))", value: Format.number(heart.peak.bpm), unit: "bpm")
+                Figure(label: String(localized: "Thấp nhất, \(Format.clock(heart.low.date))"), value: Format.number(heart.low.bpm), unit: "bpm")
+                Figure(label: String(localized: "Trung bình"), value: Format.number(heart.mean), unit: "bpm")
+                Figure(label: String(localized: "Cao nhất, \(Format.clock(heart.peak.date))"), value: Format.number(heart.peak.bpm), unit: "bpm")
             }
             if let coverage = report.heartCoverage {
                 Text("Vòng có nhịp tim trong \(Int((coverage * 100).rounded()))% thời gian đã qua của ngày, \(report.heartRate.count) mẫu.")
@@ -61,16 +61,16 @@ struct HeartDetailView: View {
     }
 
     private func restingNote(_ resting: Double, baseline: Double?) -> String {
-        guard let baseline else { return "Cần ít nhất 3 ngày để so với mức nền của bạn." }
+        guard let baseline else { return String(localized: "Cần ít nhất 3 ngày để so với mức nền của bạn.") }
         let gap = Int(resting.rounded()) - Int(baseline.rounded())
         let base = Int(baseline.rounded())
-        return gap == 0 ? "Bằng mức nền của bạn." : "\(gap > 0 ? "Cao" : "Thấp") hơn mức nền \(abs(gap)) nhịp (\(base) bpm)."
+        return gap == 0 ? String(localized: "Bằng mức nền của bạn.") : gap > 0 ? String(localized: "Cao hơn mức nền \(gap) nhịp (\(base) bpm).") : String(localized: "Thấp hơn mức nền \(-gap) nhịp (\(base) bpm).")
     }
 
     private func dayChart(_ report: DayReport, _ heart: HeartSummary) -> some View {
         let mark = picked.flatMap { x in report.pulse.min { abs($0.hour - x) < abs($1.hour - x) } }
-        let note = mark.map { "\(Format.clock(hour: $0.hour)), \(Int($0.bpm.rounded())) bpm, \(share($0.bpm)) nhịp tối đa" }
-        return Block(title: "Diễn biến trong ngày", note: note ?? "Dải cam là buổi tập. Chạm giữ để đọc từng thời điểm.", lab: .heart) {
+        let note = mark.map { String(localized: "\(Format.clock(hour: $0.hour)), \(Int($0.bpm.rounded())) bpm, \(share($0.bpm)) nhịp tối đa") }
+        return Block(title: String(localized: "Diễn biến trong ngày"), note: note ?? String(localized: "Dải cam là buổi tập. Chạm giữ để đọc từng thời điểm."), lab: .heart) {
             Chart {
                 ForEach(report.workouts) { w in
                     RectangleMark(xStart: .value("Bắt đầu", hour(w.start, report)), xEnd: .value("Kết thúc", hour(w.end, report)))
@@ -107,13 +107,13 @@ struct HeartDetailView: View {
 
     // MARK: Vùng nhịp tim
 
-    private static let zoneNames = ["Tối đa", "Nặng", "Vừa", "Nhẹ", "Rất nhẹ"]
+    private static let zoneNames = [String(localized: "Tối đa"), String(localized: "Nặng"), String(localized: "Vừa"), String(localized: "Nhẹ"), String(localized: "Rất nhẹ")]
 
     private func zones(_ heart: HeartSummary) -> some View {
         let most = max(1, heart.zoneMinutes.max() ?? 1)
         return Block(
-            title: "Thời gian trong từng vùng",
-            note: "Theo nhịp tối đa \(model.maxHR) bpm, chỉnh trong Cài đặt. Vùng càng cao, Strain tăng càng nhanh."
+            title: String(localized: "Thời gian trong từng vùng"),
+            note: String(localized: "Theo nhịp tối đa \(model.maxHR) bpm, chỉnh trong Cài đặt. Vùng càng cao, Strain tăng càng nhanh.")
         ) {
             VStack(spacing: 14) {
                 ForEach(Scoring.zones.indices, id: \.self) { i in
@@ -124,7 +124,7 @@ struct HeartDetailView: View {
                             Text("Vùng \(5 - i)").font(.subheadline.weight(.semibold))
                             Text(Self.zoneNames[i]).font(.footnote).foregroundStyle(Theme.muted)
                         }
-                        .frame(width: 58, alignment: .leading)
+                        .frame(width: 66, alignment: .leading)
                         GeometryReader { geo in
                             Rectangle().fill(Theme.track)
                             Rectangle().fill(Motion.zoneColor(floor, maxHR: model.maxHR)).frame(width: geo.size.width * minutes / most)
@@ -148,11 +148,11 @@ struct HeartDetailView: View {
 
     private func range(_ i: Int) -> String {
         func floor(_ i: Int) -> Int { Int((Scoring.zones[i].pct * Double(model.maxHR)).rounded(.up)) }
-        return i == 0 ? "từ \(floor(0)) bpm" : "\(floor(i))–\(floor(i - 1) - 1) bpm"
+        return i == 0 ? String(localized: "từ \(floor(0)) bpm") : "\(floor(i))–\(floor(i - 1) - 1) bpm"
     }
 
     private func hourly(_ heart: HeartSummary) -> some View {
-        Block(title: "Dao động theo giờ", note: "Mỗi cột đi từ nhịp thấp nhất đến cao nhất; chấm mực đen là trung bình có trọng số thời gian.") {
+        Block(title: String(localized: "Dao động theo giờ"), note: String(localized: "Mỗi cột đi từ nhịp thấp nhất đến cao nhất; chấm mực đen là trung bình có trọng số thời gian.")) {
             Chart(heart.hours) { h in
                 BarMark(
                     x: .value("Giờ", Double(h.hour) + 0.5),
@@ -180,9 +180,9 @@ struct HeartDetailView: View {
         let bpms = marks.map(\.bpm)
         return Block(title: w.kind.label, note: "\(Format.clock(w.start)) – \(Format.clock(w.end)), \(Format.duration(w.minutes))") {
             HStack(alignment: .top, spacing: 12) {
-                Figure(label: "Trung bình", value: Format.number(w.avgHR), unit: "bpm")
-                Figure(label: "Cao nhất", value: Format.number(w.maxHR), unit: "bpm")
-                Figure(label: "So nhịp tối đa", value: w.maxHR.map(share))
+                Figure(label: String(localized: "Trung bình"), value: Format.number(w.avgHR), unit: "bpm")
+                Figure(label: String(localized: "Cao nhất"), value: Format.number(w.maxHR), unit: "bpm")
+                Figure(label: String(localized: "So nhịp tối đa"), value: w.maxHR.map(share))
             }
             HStack(spacing: 8) {
                 if showsBeasts, CourtView(workout: w, report: report, maxHR: model.maxHR) != nil {
@@ -207,11 +207,11 @@ struct HeartDetailView: View {
             }
             if let drop = report.heartRateRecovery(w) {
                 VStack(spacing: 10) {
-                    MetricRow(label: "Lúc kết thúc", value: Format.number(drop.end), unit: "bpm")
-                    MetricRow(label: "Đã hạ sau 1 phút", value: Format.number(drop.one), unit: "bpm")
-                    MetricRow(label: "Đã hạ sau 2 phút", value: Format.number(drop.two), unit: "bpm")
+                    MetricRow(label: String(localized: "Lúc kết thúc"), value: Format.number(drop.end), unit: "bpm")
+                    MetricRow(label: String(localized: "Đã hạ sau 1 phút"), value: Format.number(drop.one), unit: "bpm")
+                    MetricRow(label: String(localized: "Đã hạ sau 2 phút"), value: Format.number(drop.two), unit: "bpm")
                 }
-                EmptyHint(text: "Tim hạ càng nhanh sau khi dừng thì thường là thể lực càng tốt. Bấm kết thúc ngay lúc ngừng tập thì số mới đúng; thả lỏng xong mới bấm thì số sẽ thấp. Chỉ nên so các buổi của bạn với nhau.")
+                EmptyHint(text: String(localized: "Tim hạ càng nhanh sau khi dừng thì thường là thể lực càng tốt. Bấm kết thúc ngay lúc ngừng tập thì số mới đúng; thả lỏng xong mới bấm thì số sẽ thấp. Chỉ nên so các buổi của bạn với nhau."))
             }
             MuscularRPERow(workoutID: w.id)
         }
@@ -222,20 +222,20 @@ struct HeartDetailView: View {
         if let sleep = report.sleep, let mean = sleep.meanBPM {
             let stages = report.stageHeart
             let drop = heart.awakeMean.map { (1 - mean / $0) * 100 }
-            Block(title: "Khi ngủ và khi thức", note: "Lúc thức tính từ khi dậy tới 21:00, không gồm buổi tập.", lab: .night) {
+            Block(title: String(localized: "Khi ngủ và khi thức"), note: String(localized: "Lúc thức tính từ khi dậy tới 21:00, không gồm buổi tập."), lab: .night) {
                 HStack(alignment: .top, spacing: 12) {
-                    Figure(label: "Khi ngủ", value: Format.number(mean), unit: "bpm")
-                    Figure(label: "Khi thức", value: Format.number(heart.awakeMean), unit: "bpm")
-                    Figure(label: "Chênh lệch", value: drop.map { "\($0 >= 0 ? "−" : "+")\(Int(abs($0).rounded()))%" })
+                    Figure(label: String(localized: "Khi ngủ"), value: Format.number(mean), unit: "bpm")
+                    Figure(label: String(localized: "Khi thức"), value: Format.number(heart.awakeMean), unit: "bpm")
+                    Figure(label: String(localized: "Chênh lệch"), value: drop.map { "\($0 >= 0 ? "−" : "+")\(Int(abs($0).rounded()))%" })
                 }
                 VStack(spacing: 10) {
                     ForEach([SleepStage.deep, .core, .rem], id: \.self) { stage in
-                        MetricRow(label: "Trong lúc \(stage.label)", value: Format.number(stages[stage], digits: 1), unit: "bpm")
+                        MetricRow(label: String(localized: "Trong lúc \(stage.label)"), value: Format.number(stages[stage], digits: 1), unit: "bpm")
                     }
-                    MetricRow(label: "Nửa giờ thấp nhất", value: Format.number(report.nightLow?.bpm, digits: 1), unit: "bpm")
+                    MetricRow(label: String(localized: "Nửa giờ thấp nhất"), value: Format.number(report.nightLow?.bpm, digits: 1), unit: "bpm")
                 }
                 if let low = report.nightLow {
-                    EmptyHint(text: "Chạm đáy lúc \(Format.clock(low.start)), sau \(Format.duration(max(0, low.start.timeIntervalSince(sleep.bedtime) / 60))) kể từ khi lên giường. So số này với nhịp nghỉ Zepp gửi (\(Format.number(report.daily.restingHR) ?? "chưa có")) để kiểm tra chéo.")
+                    EmptyHint(text: String(localized: "Chạm đáy lúc \(Format.clock(low.start)), sau \(Format.duration(max(0, low.start.timeIntervalSince(sleep.bedtime) / 60))) kể từ khi lên giường. So số này với nhịp nghỉ Zepp gửi (\(Format.number(report.daily.restingHR) ?? String(localized: "chưa có"))) để kiểm tra chéo."))
                 }
             }
         }
@@ -247,7 +247,7 @@ struct HeartDetailView: View {
         let known = model.reports.filter { $0.heart != nil }
         let top = known.compactMap(\.peakHR).max() ?? 120
         let bottom = min(40, (known.compactMap { $0.heart?.low.bpm }.min() ?? 44) - 4)
-        return Block(title: "14 ngày gần đây", note: known.isEmpty ? "Chưa có ngày nào." : "Cột là khoảng thấp nhất đến cao nhất, chấm đậm là nhịp tim nghỉ. Chạm một cột để xem ngày đó.") {
+        return Block(title: String(localized: "14 ngày gần đây"), note: known.isEmpty ? String(localized: "Chưa có ngày nào.") : String(localized: "Cột là khoảng thấp nhất đến cao nhất, chấm đậm là nhịp tim nghỉ. Chạm một cột để xem ngày đó.")) {
             Chart(known) { r in
                 if let heart = r.heart {
                     BarMark(
@@ -275,9 +275,9 @@ struct HeartDetailView: View {
     }
 
     private func trends(_ report: DayReport) -> some View {
-        Block(title: "Xu hướng hồi phục của tim", note: "Dải mờ là mức thường của riêng bạn trong 14 ngày. Nhịp nghỉ tăng cùng lúc HRV giảm thường là dấu hiệu cơ thể đang mệt.") {
+        Block(title: String(localized: "Xu hướng hồi phục của tim"), note: String(localized: "Dải mờ là mức thường của riêng bạn trong 14 ngày. Nhịp nghỉ tăng cùng lúc HRV giảm thường là dấu hiệu cơ thể đang mệt.")) {
             VStack(spacing: 20) {
-                trend("Nhịp tim nghỉ", \.restingHR, "bpm", report)
+                trend(String(localized: "Nhịp tim nghỉ"), \.restingHR, "bpm", report)
                 trend("HRV", \.hrvAvgMs, "ms", report)
             }
         }
@@ -290,9 +290,9 @@ struct HeartDetailView: View {
     }
 
     private var sources: some View {
-        Block(title: "Nguồn và giới hạn") {
-            EmptyHint(text: "Nhịp tim nghỉ của người lớn thường từ 60 đến 100 bpm; người tập luyện nhiều có thể gần 40 bpm (Mayo Clinic). So với mức nền của chính bạn sẽ hữu ích hơn.")
-            EmptyHint(text: "Vòng đeo đo bằng ánh sáng, không phải điện tâm đồ, và có thể đọc sai khi dây lỏng. Số liệu không dùng để chẩn đoán. Nếu đau ngực, ngất hoặc tim đập bất thường, hãy đi khám ngay.")
+        Block(title: String(localized: "Nguồn và giới hạn")) {
+            EmptyHint(text: String(localized: "Nhịp tim nghỉ của người lớn thường từ 60 đến 100 bpm; người tập luyện nhiều có thể gần 40 bpm (Mayo Clinic). So với mức nền của chính bạn sẽ hữu ích hơn."))
+            EmptyHint(text: String(localized: "Vòng đeo đo bằng ánh sáng, không phải điện tâm đồ, và có thể đọc sai khi dây lỏng. Số liệu không dùng để chẩn đoán. Nếu đau ngực, ngất hoặc tim đập bất thường, hãy đi khám ngay."))
         }
     }
 
@@ -322,14 +322,14 @@ private struct WorkoutCompareSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    Statement(head: "So sánh \(current.workout.kind.label).", rest: "Đối chiếu nhịp tim, 5 vùng cường độ và tốc độ hạ nhịp sau tập.")
+                    Statement(head: String(localized: "So sánh \(current.workout.kind.label)."), rest: String(localized: "Đối chiếu nhịp tim, 5 vùng cường độ và tốc độ hạ nhịp sau tập."))
                     if candidates.count > 1 {
                         ScrollView(.horizontal) {
                             HStack(spacing: -1) {
                                 ForEach(candidates.indices, id: \.self) { i in
                                     let d = candidates[i].workout.start
                                     Button { selectedIndex = i } label: {
-                                        Text(d.formatted(.dateTime.day().month(.defaultDigits).locale(Locale(identifier: "vi_VN"))))
+                                        Text(d.formatted(.dateTime.day().month(.defaultDigits).locale(Language.locale)))
                                             .boxed(selectedIndex == i)
                                     }
                                     .buttonStyle(.plain)
@@ -340,7 +340,7 @@ private struct WorkoutCompareSheet: View {
                     }
                     compareMetrics
                     compareZones
-                    EmptyHint(text: "Nhịp trung bình thấp hơn ở cùng thời lượng hoặc HRR 1 phút cao hơn thường cho thấy tim mạch đáp ứng tốt hơn. Chỉ nên so các buổi cùng cường độ chơi.")
+                    EmptyHint(text: String(localized: "Nhịp trung bình thấp hơn ở cùng thời lượng hoặc HRR 1 phút cao hơn thường cho thấy tim mạch đáp ứng tốt hơn. Chỉ nên so các buổi cùng cường độ chơi."))
                 }
                 .padding(20)
             }
@@ -357,14 +357,14 @@ private struct WorkoutCompareSheet: View {
         let a = current.workout, b = peer.workout
         let hrrA = current.report.heartRateRecovery(a)?.one
         let hrrB = peer.report.heartRateRecovery(b)?.one
-        let labelA = a.start.formatted(.dateTime.day().month(.defaultDigits).locale(Locale(identifier: "vi_VN")))
-        let labelB = b.start.formatted(.dateTime.day().month(.defaultDigits).locale(Locale(identifier: "vi_VN")))
-        return EditorialSection(title: "Chỉ số buổi tập", subtitle: "\(labelA) vs \(labelB)") {
-            compareRow("Thời lượng", a: Format.duration(a.minutes), b: Format.duration(b.minutes), delta: deltaText(a.minutes - b.minutes, unit: "p"))
-            compareRow("Nhịp TB", a: Format.number(a.avgHR).map { "\($0)" }, b: Format.number(b.avgHR).map { "\($0)" }, delta: deltaText(diff(a.avgHR, b.avgHR), unit: "bpm"))
-            compareRow("Nhịp đỉnh", a: Format.number(a.maxHR).map { "\($0)" }, b: Format.number(b.maxHR).map { "\($0)" }, delta: deltaText(diff(a.maxHR, b.maxHR), unit: "bpm"))
-            compareRow("HRR 1 phút", a: Format.number(hrrA).map { "−\($0)" }, b: Format.number(hrrB).map { "−\($0)" }, delta: deltaText(diff(hrrA, hrrB), unit: "bpm"))
-            compareRow("Năng lượng", a: Format.number(a.activeCalories).map { "\($0)" }, b: Format.number(b.activeCalories).map { "\($0)" }, delta: deltaText(diff(a.activeCalories, b.activeCalories), unit: "kcal"))
+        let labelA = a.start.formatted(.dateTime.day().month(.defaultDigits).locale(Language.locale))
+        let labelB = b.start.formatted(.dateTime.day().month(.defaultDigits).locale(Language.locale))
+        return EditorialSection(title: String(localized: "Chỉ số buổi tập"), subtitle: "\(labelA) vs \(labelB)") {
+            compareRow(String(localized: "Thời lượng"), a: Format.duration(a.minutes), b: Format.duration(b.minutes), delta: deltaText(a.minutes - b.minutes, unit: "p"))
+            compareRow(String(localized: "Nhịp TB"), a: Format.number(a.avgHR).map { "\($0)" }, b: Format.number(b.avgHR).map { "\($0)" }, delta: deltaText(diff(a.avgHR, b.avgHR), unit: "bpm"))
+            compareRow(String(localized: "Nhịp đỉnh"), a: Format.number(a.maxHR).map { "\($0)" }, b: Format.number(b.maxHR).map { "\($0)" }, delta: deltaText(diff(a.maxHR, b.maxHR), unit: "bpm"))
+            compareRow(String(localized: "HRR 1 phút"), a: Format.number(hrrA).map { "−\($0)" }, b: Format.number(hrrB).map { "−\($0)" }, delta: deltaText(diff(hrrA, hrrB), unit: "bpm"))
+            compareRow(String(localized: "Năng lượng"), a: Format.number(a.activeCalories).map { "\($0)" }, b: Format.number(b.activeCalories).map { "\($0)" }, delta: deltaText(diff(a.activeCalories, b.activeCalories), unit: "kcal"))
         }
     }
 
@@ -372,9 +372,9 @@ private struct WorkoutCompareSheet: View {
         let zA = zoneMinutes(for: current.workout, in: current.report)
         let zB = zoneMinutes(for: peer.workout, in: peer.report)
         let peak = max(1, (zA + zB).max() ?? 1)
-        let labelA = current.workout.start.formatted(.dateTime.day().month(.defaultDigits).locale(Locale(identifier: "vi_VN")))
-        let labelB = peer.workout.start.formatted(.dateTime.day().month(.defaultDigits).locale(Locale(identifier: "vi_VN")))
-        return EditorialSection(title: "Phân bố 5 vùng nhịp tim", subtitle: "Đậm: \(labelA) · Mờ: \(labelB)") {
+        let labelA = current.workout.start.formatted(.dateTime.day().month(.defaultDigits).locale(Language.locale))
+        let labelB = peer.workout.start.formatted(.dateTime.day().month(.defaultDigits).locale(Language.locale))
+        return EditorialSection(title: String(localized: "Phân bố 5 vùng nhịp tim"), subtitle: String(localized: "Đậm: \(labelA) · Mờ: \(labelB)")) {
             VStack(spacing: 12) {
                 ForEach(Scoring.zones.indices, id: \.self) { i in
                     let color = Motion.zoneColor(Scoring.zones[i].pct * Double(maxHR), maxHR: maxHR)
@@ -402,9 +402,9 @@ private struct WorkoutCompareSheet: View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
             Text(label).font(.footnote).foregroundStyle(Theme.muted)
             Spacer(minLength: 4)
-            Text(a ?? "Chưa có").font(.system(.footnote, design: .monospaced, weight: .bold))
+            Text(a ?? String(localized: "Chưa có")).font(.system(.footnote, design: .monospaced, weight: .bold))
             Text("vs").font(.caption2).foregroundStyle(Theme.muted)
-            Text(b ?? "Chưa có").font(.system(.footnote, design: .monospaced)).foregroundStyle(Theme.muted)
+            Text(b ?? String(localized: "Chưa có")).font(.system(.footnote, design: .monospaced)).foregroundStyle(Theme.muted)
             if let delta {
                 Text(delta)
                     .font(.system(.caption2, design: .monospaced, weight: .semibold))
@@ -456,12 +456,12 @@ struct MuscularRPERow: View {
     }
 
     private var band: String {
-        guard let rpe else { return "Chưa chấm" }
+        guard let rpe else { return String(localized: "Chưa chấm") }
         switch rpe {
-        case 1...3: return "Nhẹ (\(rpe)/10)"
-        case 4...6: return "Vừa (\(rpe)/10)"
-        case 7...8: return "Nặng (\(rpe)/10)"
-        default: return "Cực đại (\(rpe)/10)"
+        case 1...3: return String(localized: "Nhẹ (\(rpe)/10)")
+        case 4...6: return String(localized: "Vừa (\(rpe)/10)")
+        case 7...8: return String(localized: "Nặng (\(rpe)/10)")
+        default: return String(localized: "Cực đại (\(rpe)/10)")
         }
     }
 

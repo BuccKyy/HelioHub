@@ -6,7 +6,7 @@ struct PlanCard: View {
     @AppStorage("sleepMode") private var sleepMode = SleepMode.peak
 
     var body: some View {
-        EditorialSection(title: "Kế hoạch hôm nay", icon: "scope", color: Theme.amber) {
+        EditorialSection(title: String(localized: "Kế hoạch hôm nay"), icon: "scope", color: Theme.amber) {
             if let target = plan.strain {
                 HStack(alignment: .center, spacing: 10) {
                     HandSketch(kind: .courtBall, size: 48)
@@ -17,7 +17,7 @@ struct PlanCard: View {
                 bar(target)
                 Text(progress(target)).font(.footnote).foregroundStyle(Theme.muted)
             } else {
-                EmptyHint(text: "Chưa có Recovery hôm nay nên app chưa gợi ý mức Strain.")
+                EmptyHint(text: String(localized: "Chưa có Recovery hôm nay nên app chưa gợi ý mức Strain."))
             }
             Divider().overlay(Theme.line)
             if let scheduled = plan.schedule(for: sleepMode, strain: strain), let wake = plan.usualWake {
@@ -35,7 +35,7 @@ struct PlanCard: View {
                         .foregroundStyle(Theme.sleep)
                 }
             } else {
-                EmptyHint(text: "Cần \(History.minNights) đêm trong 14 ngày để gợi ý giờ lên giường.")
+                EmptyHint(text: String(localized: "Cần \(History.minNights) đêm trong 14 ngày để gợi ý giờ lên giường."))
             }
         }
         .monospacedDigit()
@@ -48,18 +48,18 @@ struct PlanCard: View {
         let target = tomorrow.addingTimeInterval(bedMinutes * 60)
         let minutes = target.timeIntervalSince(now) / 60
         guard minutes > 0, minutes <= 360 else { return nil }
-        return "Còn \(Format.duration(minutes)) tới giờ lên giường"
+        return String(localized: "Còn \(Format.duration(minutes)) tới giờ lên giường")
     }
 
     private func clock(_ minutes: Double) -> String { Format.clock(hour: (minutes / 60 + 24).truncatingRemainder(dividingBy: 24)) }
 
     private func progress(_ target: ClosedRange<Double>) -> String {
-        let why = "Dựa trên \(plan.reasons.joined(separator: ", "))."
+        let why = String(localized: "Dựa trên \(plan.reasons.joined(separator: ", ")).")
         guard let strain else { return why }
         let now = Int(strain.rounded())
-        if strain > target.upperBound { return "Đang ở \(now), đã vượt mức. Phần còn lại của ngày nên nghỉ. \(why)" }
-        if strain >= target.lowerBound { return "Đang ở \(now), đã đủ cho hôm nay. \(why)" }
-        return "Đang ở \(now). \(why)"
+        if strain > target.upperBound { return String(localized: "Đang ở \(now), đã vượt mức. Phần còn lại của ngày nên nghỉ. \(why)") }
+        if strain >= target.lowerBound { return String(localized: "Đang ở \(now), đã đủ cho hôm nay. \(why)") }
+        return String(localized: "Đang ở \(now). \(why)")
     }
 
     private func bar(_ target: ClosedRange<Double>) -> some View {

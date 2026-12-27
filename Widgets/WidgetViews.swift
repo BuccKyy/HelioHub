@@ -14,7 +14,7 @@ extension Beast {
         }
     }
     func spoken(_ snapshot: WidgetSnapshot?) -> String {
-        "\(stat): \(score(in: snapshot).map { "\(Int($0.rounded())) trên 100" } ?? "chưa có")"
+        String(localized: "\(stat): \(score(in: snapshot).map { String(localized: "\(Int($0.rounded())) trên 100") } ?? String(localized: "chưa có"))")
     }
 }
 
@@ -120,12 +120,12 @@ struct TeamView: View {
                     scores(size: 26)
                     HStack(spacing: 18) {
                         VStack(spacing: 6) {
-                            row("Giấc ngủ", entry.snapshot?.sleepMinutes.map(Format.duration))
+                            row(String(localized: "Giấc ngủ"), entry.snapshot?.sleepMinutes.map(Format.duration))
                             row("HRV", Format.number(entry.snapshot?.hrv).map { "\($0) ms" })
                         }
                         VStack(spacing: 6) {
-                            row("Nhịp nghỉ", Format.number(entry.snapshot?.restingHR).map { "\($0) bpm" })
-                            row("Bước", Format.number(entry.snapshot?.steps))
+                            row(String(localized: "Nhịp nghỉ"), Format.number(entry.snapshot?.restingHR).map { "\($0) bpm" })
+                            row(String(localized: "Bước"), Format.number(entry.snapshot?.steps))
                         }
                     }
                     .font(.footnote)
@@ -142,7 +142,7 @@ struct TeamView: View {
         HStack {
             Text(label).foregroundStyle(quiet)
             Spacer(minLength: 4)
-            Text(value ?? "Chưa có").fontWeight(.semibold).monospacedDigit().minimumScaleFactor(0.7)
+            Text(value ?? String(localized: "Chưa có")).fontWeight(.semibold).monospacedDigit().minimumScaleFactor(0.7)
         }
         .lineLimit(1)
     }

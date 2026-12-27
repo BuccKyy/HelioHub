@@ -14,16 +14,16 @@ struct SleepDetailView: View {
                     summary(sleep, score: score, breathing: report.daily.breathing)
                     night(sleep)
                     circadian(report, sleep: sleep)
-                    Block(title: "Chỉ số giấc ngủ", note: "Vạch đậm là đêm nay, dải màu là khoảng tham chiếu.") {
+                    Block(title: String(localized: "Chỉ số giấc ngủ"), note: String(localized: "Vạch đậm là đêm nay, dải màu là khoảng tham chiếu.")) {
                         VStack(spacing: 20) {
                             ForEach(sleep.continuity) { m in
-                                RangeRow(metric: m, color: Theme.sleep, missing: "Nguồn không ghi giờ lên giường")
+                                RangeRow(metric: m, color: Theme.sleep, missing: String(localized: "Nguồn không ghi giờ lên giường"))
                             }
                         }
                     }
                     architecture(sleep)
                 } else {
-                    EmptyHint(text: "Chưa có giấc ngủ cho đêm này. Đeo Helio Strap khi ngủ, sáng dậy mở Zepp để đồng bộ. Bạn vẫn có thể chọn đêm khác ở biểu đồ bên dưới.")
+                    EmptyHint(text: String(localized: "Chưa có giấc ngủ cho đêm này. Đeo Helio Strap khi ngủ, sáng dậy mở Zepp để đồng bộ. Bạn vẫn có thể chọn đêm khác ở biểu đồ bên dưới."))
                 }
                 breathing(report)
                 vitals(report)
@@ -33,7 +33,7 @@ struct SleepDetailView: View {
                 sources
             }
         }
-        .detailPage("Giấc ngủ", picked: $pickedNight)
+        .detailPage(String(localized: "Giấc ngủ"), picked: $pickedNight)
         .onChange(of: model.selectedDay) { picked = nil }
     }
 
@@ -41,11 +41,11 @@ struct SleepDetailView: View {
 
     private func summary(_ sleep: SleepSummary, score: Double, breathing: [LabMetric]) -> some View {
         VStack(alignment: .leading, spacing: 16) {
-            Statement(head: "Giấc ngủ \(Int(score.rounded())) trên 100.", rest: findings(sleep.continuity + sleep.architecture + breathing))
+            Statement(head: String(localized: "Giấc ngủ \(Int(score.rounded())) trên 100."), rest: findings(sleep.continuity + sleep.architecture + breathing))
             HStack(alignment: .top, spacing: 12) {
-                Figure(label: "Thời gian ngủ", value: Format.hoursMinutes(sleep.asleepMinutes), unit: "giờ")
-                Figure(label: "Bắt đầu", value: Format.clock(sleep.bedtime))
-                Figure(label: "Thức dậy", value: Format.clock(sleep.wake))
+                Figure(label: String(localized: "Thời gian ngủ"), value: Format.hoursMinutes(sleep.asleepMinutes), unit: String(localized: "giờ"))
+                Figure(label: String(localized: "Bắt đầu"), value: Format.clock(sleep.bedtime))
+                Figure(label: String(localized: "Thức dậy"), value: Format.clock(sleep.wake))
             }
             if let report = model.report {
                 Text("Nguồn: Giấc ngủ [\(report.sourceBadge("sleep"))], HRV [\(report.sourceBadge(report.hrv.isRMSSD ? "rmssd" : "hrv"))], Nhịp thở [\(report.sourceBadge("breath"))]")
@@ -57,19 +57,19 @@ struct SleepDetailView: View {
     private func findings(_ metrics: [LabMetric]) -> String {
         let known = metrics.filter { $0.value != nil }
         let outside = known.filter { $0.flag != .within }
-        let head = "\(known.count - outside.count) trên \(known.count) chỉ số nằm trong khoảng tham chiếu."
+        let head = String(localized: "\(known.count - outside.count) trên \(known.count) chỉ số nằm trong khoảng tham chiếu.")
         guard !outside.isEmpty else { return head }
-        let list = outside.map { "\($0.name) \($0.flag == .low ? "thấp" : "cao")" }.joined(separator: ", ")
-        return "\(head) Ngoài khoảng: \(list)."
+        let list = outside.map { $0.flag == .low ? String(localized: "\($0.name) thấp") : String(localized: "\($0.name) cao") }.joined(separator: ", ")
+        return String(localized: "\(head) Ngoài khoảng: \(list).")
     }
 
     private func night(_ sleep: SleepSummary) -> some View {
-        Block(title: "Diễn biến trong đêm", note: readout(sleep), lab: .night) {
+        Block(title: String(localized: "Diễn biến trong đêm"), note: readout(sleep), lab: .night) {
             Hypnogram(sleep: sleep, picked: picked)
                 .chartXSelection(value: $picked)
                 .frame(height: 170)
             if sleep.pulse.isEmpty {
-                EmptyHint(text: "Chưa có nhịp tim trong đêm này.")
+                EmptyHint(text: String(localized: "Chưa có nhịp tim trong đêm này."))
             } else {
                 nightPulse(sleep)
             }
@@ -88,19 +88,19 @@ struct SleepDetailView: View {
         let planBedH = model.plan?.bed.map { (($0 / 60.0) + 24).truncatingRemainder(dividingBy: 24) }
         let workoutSpans = report.workouts.map { (hourOfDay($0.start), hourOfDay($0.end)) }
 
-        return Block(title: "Đồng hồ nhịp sinh học 24 giờ", note: "00:00 ở đỉnh. Cung tím là giấc ngủ, vạch vàng là buổi tập, chấm đỏ là đáy nhịp tim ban đêm.") {
+        return Block(title: String(localized: "Đồng hồ nhịp sinh học 24 giờ"), note: String(localized: "00:00 ở đỉnh. Cung tím là giấc ngủ, vạch vàng là buổi tập, chấm đỏ là đáy nhịp tim ban đêm.")) {
             let dial = CircadianDialCanvas(bedHour: bedH, wakeHour: wakeH, nadirHour: nadirH, planBedHour: planBedH, workouts: workoutSpans)
                 .frame(width: 176, height: 176)
             let legend = VStack(alignment: .leading, spacing: 8) {
-                legendRow(Theme.sleep, "Ngủ", "\(Format.clock(sleep.bedtime))–\(Format.clock(sleep.wake))")
+                legendRow(Theme.sleep, String(localized: "Ngủ"), "\(Format.clock(sleep.bedtime))–\(Format.clock(sleep.wake))")
                 if let low = report.nightLow {
-                    legendRow(Theme.heart, "Đáy tim", "\(Format.clock(low.start)) (\(Int(low.bpm.rounded())) bpm)")
+                    legendRow(Theme.heart, String(localized: "Đáy tim"), "\(Format.clock(low.start)) (\(Int(low.bpm.rounded())) bpm)")
                 }
                 if let planBedH {
-                    legendRow(Theme.ink, "Gợi ý ngủ", Format.clock(hour: planBedH))
+                    legendRow(Theme.ink, String(localized: "Gợi ý ngủ"), Format.clock(hour: planBedH))
                 }
                 if !report.workouts.isEmpty {
-                    legendRow(Theme.amber, "Tập luyện", "\(report.workouts.count) buổi")
+                    legendRow(Theme.amber, String(localized: "Tập luyện"), String(localized: "\(report.workouts.count) buổi"))
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -122,7 +122,7 @@ struct SleepDetailView: View {
     }
 
     private func readout(_ sleep: SleepSummary) -> String {
-        guard let picked else { return "Giai đoạn ngủ và nhịp tim trên cùng trục giờ. Chạm giữ để đọc từng thời điểm." }
+        guard let picked else { return String(localized: "Giai đoạn ngủ và nhịp tim trên cùng trục giờ. Chạm giữ để đọc từng thời điểm.") }
         let bpm = sleep.pulse.min { abs($0.hour - picked) < abs($1.hour - picked) }
         return [Format.clock(hour: picked), sleep.stage(at: picked)?.label, bpm.map { "\(Int($0.bpm.rounded())) bpm" }]
             .compactMap { $0 }.joined(separator: ", ")
@@ -163,7 +163,7 @@ struct SleepDetailView: View {
     }
 
     private func architecture(_ sleep: SleepSummary) -> some View {
-        Block(title: "Cấu trúc giấc ngủ", note: "Tỷ lệ trên thời gian ngủ thực. Thức \(sleep.awakenings) lần trong đêm.") {
+        Block(title: String(localized: "Cấu trúc giấc ngủ"), note: String(localized: "Tỷ lệ trên thời gian ngủ thực. Thức \(sleep.awakenings) lần trong đêm.")) {
             GeometryReader { geo in
                 HStack(spacing: 2) {
                     ForEach(sleep.architecture) { m in
@@ -185,22 +185,22 @@ struct SleepDetailView: View {
     }
 
     private func vitals(_ report: DayReport) -> some View {
-        Block(title: "Sinh hiệu trong đêm", note: "Dải mờ là mức thường của riêng bạn trong 14 ngày, chấm đậm là đêm đang xem.", lab: .hrv) {
+        Block(title: String(localized: "Sinh hiệu trong đêm"), note: String(localized: "Dải mờ là mức thường của riêng bạn trong 14 ngày, chấm đậm là đêm đang xem."), lab: .hrv) {
             VStack(spacing: 20) {
                 if HealthHRV.known != .rmssd { vital("HRV (SDNN)", \.hrvAvgMs, "ms", report) }
                 vital("HRV (RMSSD)", \.rmssdMs, "ms", report)
-                vital("Nhịp tim nghỉ", \.restingHR, "bpm", report)
-                vital("Lệch nhiệt độ da", \.skinTempDelta, "°C", report, digits: 1)
+                vital(String(localized: "Nhịp tim nghỉ"), \.restingHR, "bpm", report)
+                vital(String(localized: "Lệch nhiệt độ da"), \.skinTempDelta, "°C", report, digits: 1)
             }
         }
     }
 
     private func breathing(_ report: DayReport) -> some View {
-        Block(title: "Hô hấp", lab: .breathing) {
+        Block(title: String(localized: "Hô hấp"), lab: .breathing) {
             VStack(spacing: 20) {
-                ForEach(report.daily.breathing) { RangeRow(metric: $0, color: Theme.sleep, missing: "Zepp chưa gửi") }
-                vital("SpO₂ 14 ngày", \.spo2Avg, "%", report, digits: 1)
-                vital("Nhịp thở 14 ngày", \.respiratoryRate, "lần/phút", report, digits: 1)
+                ForEach(report.daily.breathing) { RangeRow(metric: $0, color: Theme.sleep, missing: String(localized: "Zepp chưa gửi")) }
+                vital(String(localized: "SpO₂ 14 ngày"), \.spo2Avg, "%", report, digits: 1)
+                vital(String(localized: "Nhịp thở 14 ngày"), \.respiratoryRate, String(localized: "lần/phút"), report, digits: 1)
             }
         }
     }
@@ -218,24 +218,24 @@ struct SleepDetailView: View {
     @ViewBuilder
     private func breakdown(_ sleep: SleepSummary, regularity: Double?) -> some View {
         if let parts = Scoring.sleepParts(sleep.minutes, regularity: regularity) {
-            Block(title: "Cách tính điểm", note: "Dùng mục tiêu riêng của app, không phải khoảng tham chiếu ở trên.") {
+            Block(title: String(localized: "Cách tính điểm"), note: String(localized: "Dùng mục tiêu riêng của app, không phải khoảng tham chiếu ở trên.")) {
                 ScoreBar(
-                    label: "Thời lượng", value: parts.duration, weight: Scoring.sleepWeights.duration,
-                    detail: "Ngủ \(Format.duration(sleep.asleepMinutes)). Mục tiêu 7,5 đến 8,5 giờ.")
+                    label: String(localized: "Thời lượng"), value: parts.duration, weight: Scoring.sleepWeights.duration,
+                    detail: String(localized: "Ngủ \(Format.duration(sleep.asleepMinutes)). Mục tiêu 7,5 đến 8,5 giờ."))
                 ScoreBar(
-                    label: "Chất lượng", value: parts.quality, weight: Scoring.sleepWeights.quality,
-                    detail: "Thức \(Format.duration(sleep.minutes[.awake, default: 0])), trọn điểm khi không quá 30 phút. "
-                        + (Format.number(regularity).map { "Độ đều 7 đêm \($0), trọn điểm từ 87. Hai phần tính ngang nhau." }
-                            ?? "Chưa đủ đêm liền nhau để tính độ đều nên tạm chỉ xét phần thức."))
-                EmptyHint(text: "Tỷ lệ Deep và REM không tính vào điểm: khi so với máy đo ở phòng ngủ, sáu thiết bị đeo chỉ khớp ở mức trung bình (Schyvens 2025). Thiết bị đeo cũng hay bỏ sót lúc thức, nên hãy nhìn xu hướng hơn là một đêm.")
+                    label: String(localized: "Chất lượng"), value: parts.quality, weight: Scoring.sleepWeights.quality,
+                    detail: String(localized: "Thức \(Format.duration(sleep.minutes[.awake, default: 0])), trọn điểm khi không quá 30 phút. ")
+                        + (Format.number(regularity).map { String(localized: "Độ đều 7 đêm \($0), trọn điểm từ 87. Hai phần tính ngang nhau.") }
+                            ?? String(localized: "Chưa đủ đêm liền nhau để tính độ đều nên tạm chỉ xét phần thức.")))
+                EmptyHint(text: String(localized: "Tỷ lệ Deep và REM không tính vào điểm: khi so với máy đo ở phòng ngủ, sáu thiết bị đeo chỉ khớp ở mức trung bình (Schyvens 2025). Thiết bị đeo cũng hay bỏ sót lúc thức, nên hãy nhìn xu hướng hơn là một đêm."))
             }
         }
     }
 
     private var sources: some View {
-        Block(title: "Nguồn và giới hạn") {
-            EmptyHint(text: "Tham chiếu cho người lớn khỏe mạnh: hiệu suất, thức giữa giấc và thời gian vào giấc theo National Sleep Foundation 2017; tỷ lệ giai đoạn theo Merck Manual; SpO₂ và nhịp thở theo Medtronic. Thời lượng là mục tiêu của app.")
-            EmptyHint(text: "Vòng đeo ước tính giai đoạn ngủ từ nhịp tim và chuyển động, không đo sóng não như phòng khám. Số liệu để theo dõi xu hướng, không dùng để chẩn đoán. Nếu ngủ kém kéo dài hoặc SpO₂ thường xuyên dưới 95%, hãy hỏi bác sĩ.")
+        Block(title: String(localized: "Nguồn và giới hạn")) {
+            EmptyHint(text: String(localized: "Tham chiếu cho người lớn khỏe mạnh: hiệu suất, thức giữa giấc và thời gian vào giấc theo National Sleep Foundation 2017; tỷ lệ giai đoạn theo Merck Manual; SpO₂ và nhịp thở theo Medtronic. Thời lượng là mục tiêu của app."))
+            EmptyHint(text: String(localized: "Vòng đeo ước tính giai đoạn ngủ từ nhịp tim và chuyển động, không đo sóng não như phòng khám. Số liệu để theo dõi xu hướng, không dùng để chẩn đoán. Nếu ngủ kém kéo dài hoặc SpO₂ thường xuyên dưới 95%, hãy hỏi bác sĩ."))
         }
     }
 
@@ -250,8 +250,8 @@ struct SleepDetailView: View {
         let mean = slept.isEmpty ? 0 : slept.reduce(0) { $0 + $1.sleep.asleepMinutes } / Double(slept.count)
         let short = slept.filter { $0.sleep.asleepMinutes < Scoring.sleepTargetHours.lo * 60 }.count
         return Block(
-            title: "14 đêm gần đây",
-            note: slept.isEmpty ? "Chưa có đêm nào." : "Trung bình \(Format.duration(mean)). \(short) trên \(slept.count) đêm ngủ dưới 7,5 giờ. Chạm một cột để xem đêm đó."
+            title: String(localized: "14 đêm gần đây"),
+            note: slept.isEmpty ? String(localized: "Chưa có đêm nào.") : String(localized: "Trung bình \(Format.duration(mean)). \(short) trên \(slept.count) đêm ngủ dưới 7,5 giờ. Chạm một cột để xem đêm đó.")
         ) {
             Chart {
                 RectangleMark(yStart: .value("Từ", Scoring.sleepTargetHours.lo), yEnd: .value("Đến", Scoring.sleepTargetHours.hi))
@@ -278,7 +278,7 @@ struct SleepDetailView: View {
                 ForEach([SleepStage.deep, .rem, .core], id: \.self) { stage in
                     LegendDot(color: stage.color, text: stage.label)
                 }
-                LegendDot(color: Theme.sleep.opacity(0.4), text: "Mục tiêu")
+                LegendDot(color: Theme.sleep.opacity(0.4), text: String(localized: "Mục tiêu"))
             }
         }
     }
@@ -290,8 +290,8 @@ struct SleepDetailView: View {
         let low = ((beds.min() ?? -2) - 0.5).rounded(.down), high = ((wakes.max() ?? 6) + 0.5).rounded(.up)
         let ticks = Array(stride(from: low, through: high, by: 2)).map { -$0 }
         return Block(
-            title: "Giờ ngủ và giờ dậy",
-            note: slept.count < 2 ? "Cần ít nhất 2 đêm để so sánh." : "Giờ đi ngủ chênh nhau tới \(Format.duration(spread)) trong \(slept.count) đêm."
+            title: String(localized: "Giờ ngủ và giờ dậy"),
+            note: slept.count < 2 ? String(localized: "Cần ít nhất 2 đêm để so sánh.") : String(localized: "Giờ đi ngủ chênh nhau tới \(Format.duration(spread)) trong \(slept.count) đêm.")
         ) {
             Chart(slept, id: \.day) { night in
                 // Đảo dấu để buổi tối nằm trên, buổi sáng nằm dưới.
@@ -312,10 +312,10 @@ struct SleepDetailView: View {
             }
             .frame(height: 170)
             let index = SleepRegularity.index(model.reports)
-            MetricRow(label: "Độ đều đặn 14 đêm (SRI)", value: Format.number(index), unit: "trên 100")
+            MetricRow(label: String(localized: "Độ đều đặn 14 đêm (SRI)"), value: Format.number(index), unit: String(localized: "trên 100"))
             EmptyHint(text: index == nil
-                ? "SRI cần ít nhất \(SleepRegularity.minPairs) cặp đêm liền nhau."
-                : "SRI là khả năng bạn cùng ngủ hoặc cùng thức ở cùng một phút của hai ngày liền nhau (Phillips 2017). 100 là giờ giấc y hệt mỗi ngày. Trung vị của khoảng 60.000 người trong UK Biobank là 81 (Windred 2024), nhưng nhóm đó trung bình 63 tuổi nên chỉ để tham khảo. App chỉ xét giấc đêm, không tính ngủ trưa.")
+                ? String(localized: "SRI cần ít nhất \(SleepRegularity.minPairs) cặp đêm liền nhau.")
+                : String(localized: "SRI là khả năng bạn cùng ngủ hoặc cùng thức ở cùng một phút của hai ngày liền nhau (Phillips 2017). 100 là giờ giấc y hệt mỗi ngày. Trung vị của khoảng 60.000 người trong UK Biobank là 81 (Windred 2024), nhưng nhóm đó trung bình 63 tuổi nên chỉ để tham khảo. App chỉ xét giấc đêm, không tính ngủ trưa."))
         }
     }
 }

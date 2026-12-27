@@ -6,14 +6,14 @@ enum RecordKind: String, CaseIterable, Identifiable, Sendable {
 
     var name: String {
         switch self {
-        case .restingHR: "Nhịp nghỉ thấp nhất"
-        case .hrv: "HRV cao nhất"
-        case .recovery: "Recovery cao nhất"
-        case .deep: "Đêm Deep dài nhất"
-        case .sleepScore: "Sleep Score cao nhất"
-        case .strain: "Strain cao nhất"
-        case .heartDrop: "Hạ nhịp 1 phút nhanh nhất"
-        case .steps: "Nhiều bước nhất"
+        case .restingHR: String(localized: "Nhịp nghỉ thấp nhất")
+        case .hrv: String(localized: "HRV cao nhất")
+        case .recovery: String(localized: "Recovery cao nhất")
+        case .deep: String(localized: "Đêm Deep dài nhất")
+        case .sleepScore: String(localized: "Sleep Score cao nhất")
+        case .strain: String(localized: "Strain cao nhất")
+        case .heartDrop: String(localized: "Hạ nhịp 1 phút nhanh nhất")
+        case .steps: String(localized: "Nhiều bước nhất")
         }
     }
     var isLowBetter: Bool { self == .restingHR }

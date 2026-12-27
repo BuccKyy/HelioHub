@@ -103,7 +103,7 @@ struct ChristmasScene: View {
                 life
                 Snowfall(color: .white.withAlphaComponent(0.92), count: 60, side: 2.5)
                 let name = playerName.trimmingCharacters(in: .whitespacesAndNewlines)
-                Text(Season.greeting(Date(), name: name.isEmpty ? "bạn" : name))
+                Text(Season.greeting(Date(), name: name.isEmpty ? String(localized: "bạn") : name))
                     .font(.system(.title2, design: .serif, weight: .bold))
                     .foregroundStyle(.white)
                     .shadow(color: Color(hex: 0x10243F).opacity(0.55), radius: 5, y: 2)

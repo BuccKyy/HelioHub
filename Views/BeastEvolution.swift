@@ -62,7 +62,7 @@ struct EvolutionCard: View {
         let signals = model.bodySignals.state
         let isGuarding = signals == .alert || signals == .watch
         let challenge = model.weeklyChallenge
-        EditorialSection(title: "Tứ linh", icon: "sparkles", color: Theme.amber) {
+        EditorialSection(title: String(localized: "Tứ linh"), icon: "sparkles", color: Theme.amber) {
             HStack(alignment: .bottom, spacing: 10) {
                 ForEach(Beast.allCases) { beast in
                     let look = looks[beast] ?? Look(), next = model.growth.next(beast)
@@ -79,7 +79,7 @@ struct EvolutionCard: View {
                 }
             }
             if isGuarding {
-                EmptyHint(text: "Tín hiệu đêm đang lệch khỏi mức quen — Tứ linh đang giữ thế nghỉ.")
+                EmptyHint(text: String(localized: "Tín hiệu đêm đang lệch khỏi mức quen — Tứ linh đang giữ thế nghỉ."))
             }
             Divider().overlay(Theme.line)
             HStack(spacing: 12) {
@@ -90,7 +90,7 @@ struct EvolutionCard: View {
                 Text("\(min(challenge.hardWorkouts, 2))/2 buổi V4–5")
             }
             .font(.system(.caption, design: .monospaced)).monospacedDigit()
-            DetailLink(text: "Xem tiến hóa")
+            DetailLink(text: String(localized: "Xem tiến hóa"))
         }
     }
 
@@ -98,18 +98,18 @@ struct EvolutionCard: View {
         guard let report = model.report else { return Look.names[(looks[beast] ?? Look()).form] }
         switch beast {
         case .phoenix:
-            guard let r = report.scores.recovery else { return "Chờ nền" }
-            return r >= 67 ? "Sải cánh" : r >= 34 ? "Ổn định" : "Thu cánh"
+            guard let r = report.scores.recovery else { return String(localized: "Chờ nền") }
+            return r >= 67 ? String(localized: "Sải cánh") : r >= 34 ? String(localized: "Ổn định") : String(localized: "Thu cánh")
         case .dragon:
-            guard let s = report.scores.strain else { return "Đang nghỉ" }
-            return s >= 60 ? "Rực lửa" : s >= 30 ? "Ấm máy" : "Khói nhẹ"
+            guard let s = report.scores.strain else { return String(localized: "Đang nghỉ") }
+            return s >= 60 ? String(localized: "Rực lửa") : s >= 30 ? String(localized: "Ấm máy") : String(localized: "Khói nhẹ")
         case .qilin:
-            guard let e = report.scores.energyCurrent else { return "Chờ số" }
-            return e >= 65 ? "Sung sức" : e >= 35 ? "Bền bỉ" : "Tiết kiệm"
+            guard let e = report.scores.energyCurrent else { return String(localized: "Chờ số") }
+            return e >= 65 ? String(localized: "Sung sức") : e >= 35 ? String(localized: "Bền bỉ") : String(localized: "Tiết kiệm")
         case .turtle:
-            if (model.sleepDebt?.minutes ?? 0) >= 300 { return "Thiếu ngủ" }
-            guard let s = report.sleep?.asleepMinutes else { return "Chưa ngủ" }
-            return s >= 480 ? "Lặn sâu" : s >= 450 ? "Đủ giấc" : "Ngủ ngắn"
+            if (model.sleepDebt?.minutes ?? 0) >= 300 { return String(localized: "Thiếu ngủ") }
+            guard let s = report.sleep?.asleepMinutes else { return String(localized: "Chưa ngủ") }
+            return s >= 480 ? String(localized: "Lặn sâu") : s >= 450 ? String(localized: "Đủ giấc") : String(localized: "Ngủ ngắn")
         }
     }
 }
@@ -158,11 +158,11 @@ struct EvolutionView: View {
     }
 
     private func goal(_ growth: Growth) -> String {
-        growth.next(beast).map { "Còn \($0.need - $0.have) ngày tốt nữa để thành \(Look.names[$0.form].lowercased())." } ?? "Đã đi hết đường tiến hóa."
+        growth.next(beast).map { String(localized: "Còn \($0.need - $0.have) ngày tốt nữa để thành \(Look.names[$0.form].lowercased()).") } ?? String(localized: "Đã đi hết đường tiến hóa.")
     }
 
     private func path(_ growth: Growth) -> some View {
-        Block(title: "Đường tiến hóa", note: "Chạm một dạng đã đạt để xem lại lúc tiến hóa. Dạng đã đạt thì không mất.") {
+        Block(title: String(localized: "Đường tiến hóa"), note: String(localized: "Chạm một dạng đã đạt để xem lại lúc tiến hóa. Dạng đã đạt thì không mất.")) {
             HStack(alignment: .bottom, spacing: 6) {
                 ForEach(Look.names.indices, id: \.self) { form in
                     let isOwned = form <= growth.form(beast)
@@ -178,7 +178,7 @@ struct EvolutionView: View {
                     }
                     .buttonStyle(.plain)
                     .allowsHitTesting(isOwned && form > 0)
-                    .accessibilityLabel("\(Look.names[form]), \(Look.needs[form]) ngày, \(isOwned ? "đã đạt" : "chưa đạt")")
+                    .accessibilityLabel("\(Look.names[form]), \(Look.needs[form]) ngày, \(isOwned ? String(localized: "đã đạt") : String(localized: "chưa đạt"))")
                 }
             }
         }
@@ -186,7 +186,7 @@ struct EvolutionView: View {
 
     private func food(_ growth: Growth) -> some View {
         let streak = growth.streak(beast, today: model.today)
-        return Block(title: "Thế nào là ngày tốt", note: Growth.rule(beast)) {
+        return Block(title: String(localized: "Thế nào là ngày tốt"), note: Growth.rule(beast)) {
             HStack(spacing: 4) {
                 ForEach(model.days, id: \.self) { day in
                     let isGood = growth.has(beast, on: day)
@@ -198,11 +198,11 @@ struct EvolutionView: View {
             }
             .accessibilityElement()
             .accessibilityLabel("\(model.days.filter { growth.has(beast, on: $0) }.count) ngày tốt trong 14 ngày qua")
-            MetricRow(label: "Tổng ngày tốt", value: "\(growth.total(beast))")
-            MetricRow(label: "Chuỗi hiện tại", value: "\(streak) ngày")
+            MetricRow(label: String(localized: "Tổng ngày tốt"), value: "\(growth.total(beast))")
+            MetricRow(label: String(localized: "Chuỗi hiện tại"), value: String(localized: "\(streak) ngày"))
             EmptyHint(text: streak >= Look.auraStreak
-                ? "Hào quang đang sáng. Nó tắt khi chuỗi đứt và sáng lại sau \(Look.auraStreak) ngày tốt liền nhau."
-                : "Đủ \(Look.auraStreak) ngày tốt liền nhau thì có hào quang.")
+                ? String(localized: "Hào quang đang sáng. Nó tắt khi chuỗi đứt và sáng lại sau \(Look.auraStreak) ngày tốt liền nhau.")
+                : String(localized: "Đủ \(Look.auraStreak) ngày tốt liền nhau thì có hào quang."))
         }
     }
 }

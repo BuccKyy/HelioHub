@@ -1,0 +1,74 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSBluetoothAlwaysUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helio Hub connects to Helio Strap over Bluetooth to show your live heart rate and read sleep and HRV while the app is open."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helio Hub nối với Helio Strap qua Bluetooth để hiện nhịp tim trực tiếp và đọc giấc ngủ, HRV khi bạn đang mở app."
+          }
+        }
+      }
+    },
+    "NSFaceIDUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helio Hub uses Face ID when you turn on the app lock to protect the health data on this device."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helio Hub dùng Face ID khi bạn bật khóa ứng dụng để bảo vệ dữ liệu sức khỏe trên máy này."
+          }
+        }
+      }
+    },
+    "NSHealthShareUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helio Hub reads the heart rate, HRV, sleep, SpO₂, respiratory rate, wrist temperature, steps, calories and workouts that Zepp writes to Apple Health to calculate Recovery, Strain, Sleep and Energy on your iPhone. The app only reads and never sends your data anywhere."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helio Hub đọc nhịp tim, HRV, giấc ngủ, SpO₂, nhịp thở, nhiệt độ cổ tay, bước chân, calo và buổi tập mà Zepp ghi vào Apple Health để tính Recovery, Strain, Sleep và Energy ngay trên iPhone. Ứng dụng chỉ đọc và không gửi dữ liệu ra ngoài."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helio Hub saves the image of your day to your photo library when you choose Save Image."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helio Hub lưu ảnh chia sẻ của một ngày vào thư viện khi bạn chọn Lưu ảnh."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

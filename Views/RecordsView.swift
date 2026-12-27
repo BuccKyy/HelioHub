@@ -29,10 +29,10 @@ struct RecordsView: View {
         let stamps = ScienceStamp.earned(reports: model.reports, history: model.history, today: model.today, maxHR: model.maxHR, calendar: .current)
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
-                Statement(head: known.isEmpty ? "Chưa có kỷ lục." : "\(known.count) kỷ lục của bạn.", rest: "Phá được cái nào thì tứ linh nhảy mừng trên sân.")
+                Statement(head: known.isEmpty ? String(localized: "Chưa có kỷ lục.") : String(localized: "\(known.count) kỷ lục của bạn."), rest: String(localized: "Phá được cái nào thì tứ linh nhảy mừng trên sân."))
                 VStack(spacing: 0) { ForEach(RecordKind.allCases) { row($0) } }
                 stampBook(stamps)
-                EmptyHint(text: "Kỷ lục chỉ tính từ những ngày app đã đọc được. Cần ít nhất \(Records.minDays) ngày có số thì app mới báo phá kỷ lục. HRV phải có từ 3 mẫu trong đêm. Strain cao nhất là ngày nặng nhất, không phải mục tiêu để vượt.")
+                EmptyHint(text: String(localized: "Kỷ lục chỉ tính từ những ngày app đã đọc được. Cần ít nhất \(Records.minDays) ngày có số thì app mới báo phá kỷ lục. HRV phải có từ 3 mẫu trong đêm. Strain cao nhất là ngày nặng nhất, không phải mục tiêu để vượt."))
             }
             .padding(.horizontal, 20).padding(.top, 8).padding(.bottom, 32)
         }
@@ -45,7 +45,7 @@ struct RecordsView: View {
 
     private func stampBook(_ earned: Set<ScienceStamp>) -> some View {
         let stamps = Array(ScienceStamp.allCases.enumerated())
-        return Block(title: "Sổ tem khoa học", note: "Đạt \(earned.count)/\(ScienceStamp.allCases.count) dấu mộc từ số đo thật trên máy.") {
+        return Block(title: String(localized: "Sổ tem khoa học"), note: String(localized: "Đạt \(earned.count)/\(ScienceStamp.allCases.count) dấu mộc từ số đo thật trên máy.")) {
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
                 ForEach(stamps, id: \.element.id) { index, stamp in
                     let ok = earned.contains(stamp)
@@ -96,7 +96,7 @@ struct RecordsView: View {
             }
             VStack(alignment: .leading, spacing: 2) {
                 Text(kind.name).font(.subheadline.weight(.semibold))
-                Text(record.map { "\(date($0.day))\(isToday ? "" : now.map { ", hôm nay \(kind.text($0))" } ?? "")" } ?? "Chưa có số đo")
+                Text(record.map { "\(date($0.day))\(isToday ? "" : now.map { String(localized: ", hôm nay \(kind.text($0))") } ?? "")" } ?? "Chưa có số đo")
                     .font(.footnote).foregroundStyle(Theme.muted)
             }
             Spacer(minLength: 4)
@@ -109,7 +109,7 @@ struct RecordsView: View {
     }
 
     private func date(_ day: Date) -> String {
-        day == model.today ? "Hôm nay" : day.formatted(.dateTime.day().month(.wide).locale(Locale(identifier: "vi_VN")))
+        day == model.today ? String(localized: "Hôm nay") : day.formatted(.dateTime.day().month(.wide).locale(Language.locale))
     }
 }
 

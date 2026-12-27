@@ -12,7 +12,7 @@ struct BoxBreathingView: View {
     @State private var lastPhase = -1
 
     private static let phaseSeconds = 4.0
-    private static let phases = ["Hít vào", "Giữ hơi", "Thở ra", "Giữ hơi"]
+    private static let phases = [String(localized: "Hít vào"), String(localized: "Giữ hơi"), String(localized: "Thở ra"), String(localized: "Giữ hơi")]
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !isRunning)) { timeline in
@@ -50,7 +50,7 @@ struct BoxBreathingView: View {
                         BoxProgressCanvas(phase: phaseIndex, progress: reduceMotion ? 1 : phaseFrac)
                     }
                     VStack(spacing: 10) {
-                        GlyphScrambleText(isRunning ? Self.phases[phaseIndex] : "Sẵn sàng")
+                        GlyphScrambleText(isRunning ? Self.phases[phaseIndex] : String(localized: "Sẵn sàng"))
                             .font(.system(.title2, design: .serif, weight: .bold))
                         Text(isRunning ? "\(remain)" : "4–4–4–4")
                             .font(.system(size: 52, weight: .semibold, design: .monospaced)).monospacedDigit()
