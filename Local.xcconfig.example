@@ -1,0 +1,4 @@
+// Any unique name you like, letters, digits, dots and hyphens only.
+APP_BUNDLE_ID = com.yourname.HelioHub
+// 10 characters. Xcode > Settings > Accounts > your Apple ID > Personal Team.
+DEVELOPMENT_TEAM = XXXXXXXXXX

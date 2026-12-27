@@ -1,0 +1,5 @@
+// Không sửa file này. Chép Local.xcconfig.example thành Local.xcconfig rồi điền ở đó; git bỏ qua Local.xcconfig.
+// Do not edit. Copy Local.xcconfig.example to Local.xcconfig and fill it in; git ignores that file.
+APP_BUNDLE_ID = com.example.HelioHub
+DEVELOPMENT_TEAM =
+#include? "Local.xcconfig"
