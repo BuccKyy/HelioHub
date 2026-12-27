@@ -1,6 +1,6 @@
 # unstrap
 
-Phần đọc thẳng từ vòng (`Core/B163.swift`, `Core/StrapChannel.swift`, `Core/StrapRecords.swift`, `Data/StrapSession.swift`) viết theo tài liệu và mã tham khảo của <https://github.com/sayed0am/unstrap>.
+The direct strap reading code (`Core/B163.swift`, `Core/StrapChannel.swift`, `Core/StrapRecords.swift`, `Data/StrapSession.swift`) is based on the documentation and reference code of <https://github.com/sayed0am/unstrap>.
 
 MIT License
 
@@ -26,4 +26,4 @@ SOFTWARE.
 
 # helio-strap-protocol
 
-Đọc Readiness của vòng, loại 85 và cảm biến thô (`Core/StrapRecords.swift`, `Core/PulseWave.swift`, `Data/StrapSession.swift`) viết theo đặc tả "helio-strap-protocol" của aamikus, <https://github.com/aamikus/helio-strap-protocol>, giấy phép CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Đã viết lại thành mã Swift, không chép nguyên văn.
+Reading the strap's Readiness, record type 85 and the raw sensor (`Core/StrapRecords.swift`, `Core/PulseWave.swift`, `Data/StrapSession.swift`) follows the "helio-strap-protocol" specification by aamikus, <https://github.com/aamikus/helio-strap-protocol>, licensed under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). It was rewritten as Swift code, not copied verbatim.

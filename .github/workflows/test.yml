@@ -1,0 +1,15 @@
+name: test
+on:
+  push: {branches: [main]}
+  pull_request:
+permissions: {contents: read}
+concurrency: {group: "${{ github.ref }}", cancel-in-progress: true}
+jobs:
+  test:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: tools/test.sh
+      - if: failure()
+        run: grep -E "error:|failed" /tmp/helio-test.log | sort -u | head -40; tail -30 /tmp/helio-test.log

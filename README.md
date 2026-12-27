@@ -1,74 +1,153 @@
-<img src="docs/images/logo.png" width="112" alt="Helio Hub logo: a pixel dragon curled into a ring around a sun with a heart">
+<p align="center"><img src="docs/images/banner.svg" alt="Helio Hub. Live well, and four pixel beasts evolve. An open-source iPhone app for the Amazfit Helio Strap."></p>
 
-# Helio Hub
-
-[Tiếng Việt](README.vi.md)
-
-An iPhone app for the Amazfit Helio Strap. It reads the health data that Zepp writes to Apple Health, scores your day on the phone, and hands each score to a pixel beast that evolves as you do.
-
-No account, no server, no analytics. The interface comes in **English and Vietnamese** and follows your iPhone; to use the other one, open the app's Settings and tap Language.
-
-<p>
-<img src="docs/images/home.jpg" width="24%" alt="Home screen with the daily summary">
-<img src="docs/images/scores.jpg" width="24%" alt="Recovery and Strain cards in dark mode">
-<img src="docs/images/basketball.jpg" width="24%" alt="3D basketball scene replaying a workout">
-<img src="docs/images/calisthenics.jpg" width="24%" alt="3D calisthenics scene replaying a workout">
+<p align="center">
+<a href="https://github.com/BuccKyy/HelioHub/actions/workflows/test.yml"><img src="https://github.com/BuccKyy/HelioHub/actions/workflows/test.yml/badge.svg" alt="Test status"></a>
+<img src="https://img.shields.io/badge/iOS-17%2B-14110E" alt="iOS 17 or later">
+<img src="https://img.shields.io/badge/Swift-SwiftUI%20%2B%20SceneKit-E5522B" alt="Built with SwiftUI and SceneKit">
+<img src="https://img.shields.io/badge/dependencies-0-74A83F" alt="No dependencies">
+<img src="https://img.shields.io/badge/license-MIT-3C8FD6" alt="MIT license">
 </p>
 
-*Screenshots use sample data and the outfit the app wears in December.*
+<p align="center">English · <a href="README.vi.md">Tiếng Việt</a></p>
 
-## What it does
+**Health apps give you charts. This one gives you a dragon.**
 
-- **Four scores:** Recovery, Strain, Sleep and Energy. Tap a card to see every step of the calculation. When data is missing the app says so and never shows a made-up zero.
-- **Workout replays:** each session becomes a 3D scene for its sport. The ring of columns is your real heart rate. The athletes' moves are only an illustration.
-- **Live heart rate** over standard Bluetooth while the app is open.
-- **Direct strap reading (optional):** sleep, HRV, breathing rate and skin temperature, using your own strap key.
-- **Trends, journal, daily plan,** Home Screen and Lock Screen widgets, and a local JSON backup.
+Helio Hub turns the data from an [Amazfit Helio Strap](https://www.amazfit.com) into four daily scores, and hands each score to a beast from Vietnamese legend. Sleep well and the turtle grows its armor. Train hard and the dragon breathes fire, in the heart rate zone you really reached.
 
-## Install
+Everything runs on your iPhone. No account, no server, no analytics, no subscription.
 
-You need a Mac with Xcode, an iPhone on iOS 17 or later, and a free Apple Account.
+## Your workout, replayed
 
-1. Clone this repository.
-2. `cp Local.xcconfig.example Local.xcconfig`, then fill in a unique bundle ID and your Team ID.
-3. Open `HelioHub.xcodeproj`, choose your iPhone and press Run. On the phone, turn on Developer Mode, and trust your certificate in Settings > General > VPN & Device Management.
+<p align="center"><img src="docs/images/sports.gif" alt="Eight animated 3D scenes: basketball, running, cycling, swimming, badminton, boxing, calisthenics and soccer"></p>
+
+Finish a session and it becomes a 3D diorama of your sport. **The wall around the arena is your heart rate,** one column at a time, and you can scrub through it. The athletes are only an illustration: the strap can't see your jump shot.
+
+## Meet the guardians
+
+The *Tứ linh* are the four sacred beasts carved on Vietnamese temples. Here, each one guards a score.
+
+| | Beast | Guards | A good day means |
+|:-:|---|---|---|
+| <img src="docs/images/phoenix.svg" height="56" alt=""> | **Phoenix** (Phụng) | Recovery | Recovery of 65 or more |
+| <img src="docs/images/dragon.svg" height="56" alt=""> | **Dragon** (Rồng) | Strain | Strain of 45 or more, or a rest day when Recovery is low |
+| <img src="docs/images/qilin.svg" height="56" alt=""> | **Qilin** (Lân) | Energy | Ending the day with Energy at 25 or more |
+| <img src="docs/images/turtle.svg" height="56" alt=""> | **Turtle** (Quy) | Sleep | Sleep Score of 75 or more |
+
+They start as hatchlings and evolve after **3, 10 and 21 good days**. Miss a day and nothing is lost. Growth never goes backwards, and resting when you need it counts as progress.
+
+## A look inside
+
+<p align="center">
+<img src="docs/images/home.jpg" width="24%" alt="Home screen: Recovery 82 out of 100 with a one-sentence summary">
+<img src="docs/images/sleep.jpg" width="24%" alt="Energy and sleep cards with a sleep stage chart">
+<img src="docs/images/heart.jpg" width="24%" alt="Live heart rate with the beasts circling a 3D heart">
+<img src="docs/images/workout.jpg" width="24%" alt="Basketball session in dark mode with heart rate, zones and calories">
+</p>
+
+- **A sentence before the charts.** Every day opens with what happened, in plain words.
+- **Live heart rate** over standard Bluetooth. The beasts run in time with your pulse.
+- **Direct strap reading (optional):** sleep, HRV, breathing rate and skin temperature with [your own strap key](https://gadgetbridge.org/basics/pairing/huami-xiaomi-server/).
+- **The Lab.** Turn the phone sideways to inspect every raw sample of a signal.
+- **Trends, journal, bedtime plan, records, shareable day cards** and a local JSON backup.
+- **English and Vietnamese,** light and dark.
+
+<sub>Screenshots use the built-in sample data.</sub>
+
+### Widgets that wander
+
+<p align="center"><img src="docs/images/widget.gif" width="620" alt="Animated widget: beasts in Santa hats fly and jump over a sunset beach"></p>
+
+The beasts roam your Home Screen, and the sky follows the time of day. In December, everyone gets a hat.
+
+## The math is not a secret
+
+Tap any score to see each step. If data is missing, the app says **No data**. It never shows a made-up zero.
+
+| Score | How it's built | Based on |
+|---|---|---|
+| **Recovery** | 50% HRV, 30% resting heart rate, 20% sleep, against *your* recent baseline. 70 is your normal | Plews 2013, Munoz 2015 |
+| **Strain** | Minutes in 5 heart rate zones × 1 to 5, then `100 × (1 − e^(−load / 250))` | Edwards 1993, Tanaka 2001 |
+| **Sleep** | 65% duration, 35% quality: time awake and the Sleep Regularity Index | Phillips 2017, Windred 2024 |
+| **Energy** | Starts at your Recovery, then drains with time awake, heart rate and training | The app's own model |
+
+The papers support the inputs. **The weights are choices made for this app and are not clinically validated,** and the app tells you so on the same page. Don't compare these scores with those of another app.
+
+## Try it in five minutes
+
+You need a Mac with Xcode. No strap and no iPhone are needed for a first look:
+
+```bash
+git clone https://github.com/BuccKyy/HelioHub.git
+open HelioHub/HelioHub.xcodeproj
+```
+
+Pick a simulator, press Run, then choose **Sample data** in Settings.
+
+<details>
+<summary><b>Install on your iPhone with a free Apple Account</b></summary>
+
+1. `cp Local.xcconfig.example Local.xcconfig`, then fill in a unique bundle ID and your Team ID.
+2. Open `HelioHub.xcodeproj`, choose your iPhone and press Run.
+3. On the phone, turn on Developer Mode, and trust your certificate in Settings > General > VPN & Device Management.
 4. In Zepp, turn on sharing with Apple Health.
 
-To look around first, run it in the simulator and choose the sample data in Settings.
-
-### The 7-day limit
-
-Apps signed with a free account stop opening after 7 days. To renew automatically over Wi-Fi:
+**The 7-day limit.** Apps signed with a free account stop opening after 7 days. Let your Mac renew it over Wi-Fi:
 
 ```bash
 tools/install.sh
 tools/renew.sh --install
 ```
 
-Your Mac then checks every hour, and rebuilds and reinstalls the app when less than 3 days are left. The phone must be on the same Wi-Fi. If the app does expire, install over it. Deleting it deletes its data.
+It checks every hour, and reinstalls when less than 3 days are left. If the app does expire, install over it. Deleting it deletes its data.
 
-SideStore is not recommended: developers report that it drops the Apple Health permission.
+</details>
+
+## How it works
+
+```mermaid
+flowchart LR
+    S([Helio Strap]) -->|Zepp app| H[(Apple Health)]
+    S -->|Bluetooth| B[Live heart rate and direct reading]
+    subgraph iPhone[Only on your iPhone]
+        H --> C[Core: scores and signals]
+        B --> C
+        C --> A[SwiftUI app]
+        C --> W[Widgets]
+        C --> D[SceneKit scenes]
+    end
+```
+
+All Apple frameworks, no packages. Even the logo and the banner above are pixel grids drawn by short scripts: [`tools/icon.py`](tools/icon.py) and [`tools/banner.py`](tools/banner.py).
 
 ## Privacy
 
-Data stays on your iPhone. Apple Health access is read-only. The strap key is kept in the Keychain, and is never logged or exported. Treat it like a password, and never post it in an issue. Backups are plain, unencrypted JSON, so keep them private too.
+- Your data stays on your iPhone, and Apple Health access is read-only.
+- The strap key lives in the Keychain and is never logged or exported. **Treat it like a password and never post it in an issue.**
+- Backups are plain, unencrypted JSON. Keep them somewhere private.
 
-## Limits
+## Good to know
 
-- Tested with one Helio Strap and one iPhone 12 Pro Max.
-- The widgets animate with a private WidgetKit effect, so this build cannot go on the App Store as it is. If a future iOS removes the effect, the beasts stand still.
+- Tested with one Helio Strap and one iPhone 12 Pro Max. Reports from other setups are very welcome.
+- The widgets animate with a private WidgetKit effect, so this build can't go on the App Store as it is.
 - **This is not a medical device.** Do not use it to diagnose or treat anything.
 
-## Contributing
+## Join in
 
-`tools/test.sh` runs the tests in the simulator. The project file is generated: change `project.yml` and run `xcodegen generate` (`brew install xcodegen`). How everything works is described in [docs/DEVELOPMENT.vi.md](docs/DEVELOPMENT.vi.md) (Vietnamese).
+Some things that would really help:
 
-**Text and translations.** Strings in the code are Vietnamese and act as keys. English lives in `Resources/Localizable.xcstrings`, which you can edit in Xcode. `tools/test.sh` fails if a string has no translation. New languages are welcome.
+- **Try it** on another iPhone or with another Zepp device and [tell us what happens](https://github.com/BuccKyy/HelioHub/issues). Leave out your health data and your key.
+- **Add your sport.** Each scene is a small set of moves in [`Core/Moves.swift`](Core/Moves.swift).
+- **Add your language** in `Resources/Localizable.xcstrings`. Vietnamese strings are the keys, and English is the example to follow.
+- **Question the math.** Bring a paper.
 
-**Icon.** The dragon is a pixel grid in `tools/icon.py`. Its body carries the colors of the four scores, the ring is the strap, and the sun is Helio.
+Run `tools/test.sh` before a pull request. The project file is generated: edit `project.yml`, then run `xcodegen generate`. The developer guide is in [Vietnamese](docs/DEVELOPMENT.vi.md) for now.
 
-## License
+## Thanks and neighbors
 
-[MIT](LICENSE). The strap protocol code builds on other people's work, see [THIRD_PARTY.md](THIRD_PARTY.md). Keep that file if you redistribute the app.
+The strap protocol code stands on [unstrap](https://github.com/sayed0am/unstrap) and [helio-strap-protocol](https://github.com/aamikus/helio-strap-protocol). See [THIRD_PARTY.md](THIRD_PARTY.md).
 
-Not affiliated with or endorsed by Amazfit, Zepp Health or Apple.
+Not on iPhone? Try [unstrap](https://github.com/sayed0am/unstrap) for Android, [HelioBar](https://github.com/TirthCodes/HelioBar) for the Mac menu bar, or [ha-amazfit-helio-ble](https://github.com/ciaran-png/ha-amazfit-helio-ble) for Home Assistant.
+
+[MIT licensed](LICENSE). Not affiliated with or endorsed by Amazfit, Zepp Health or Apple.
+
+If a pixel dragon made you smile, a ⭐ helps other strap owners find it.
