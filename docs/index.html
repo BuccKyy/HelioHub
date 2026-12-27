@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Helio Hub — Local-First iPhone Health Lab, HR Zone & Sleep Planner</title>
+  <meta name="description" content="Free local-first Heart Rate 5-Zone Calculator, 3-Mode Sleep Planner, and open-source iPhone app for Amazfit Helio Strap & Apple Health. Zero cloud, zero subscription.">
+  <meta property="og:title" content="Helio Hub — Local-First Health Lab & Free Sleep/HR Tools">
+  <meta property="og:description" content="Recovery, Strain, Sleep, 1Hz Heart Lab, and 4 evolving 3D pixel beasts. 100% on-device. No account, no subscription.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bucckyy.github.io/HelioHub/">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #F5F0E3;
+      --ink: #181613;
+      --muted: #5E564C;
+      --track: #E6DFCE;
+      --line: #CEC5B2;
+      --slab: #0E0C0A;
+      --recovery: #4E6D35;
+      --strain: #B8532F;
+      --sleep: #5B56A6;
+      --energy: #2F6FA8;
+      --heart: #B03A66;
+      --amber: #9A6410;
+      --butter: #FCEB78;
+      --font-serif: "New York", "Iowan Old Style", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #14110E;
+      --ink: #FAF3E8;
+      --muted: #B3AAA0;
+      --track: #2A241E;
+      --line: #3D352D;
+      --recovery: #9DBB73;
+      --strain: #E08A6A;
+      --sleep: #A5A0E6;
+      --energy: #74ACDE;
+      --heart: #F47BA8;
+      --amber: #E5B254;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: clip; background: var(--paper); color: var(--ink); font-family: var(--font-sans); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    body {
+      background-image: radial-gradient(color-mix(in srgb, var(--ink) 5%, transparent) 0.7px, transparent 0.7px);
+      background-size: 22px 22px;
+    }
+    ::selection { background: var(--butter); color: #181613; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    a { color: inherit; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 24px 20px 72px; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--ink); padding-bottom: 14px; margin-bottom: 36px; }
+    .brand { font-family: var(--font-mono); font-weight: 700; font-size: 14px; letter-spacing: 0.04em; text-decoration: none; }
+    .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 40px; padding: 0 14px; border: 1px solid var(--ink);
+      background: transparent; color: var(--ink); font-family: var(--font-mono);
+      font-size: 12px; font-weight: 600; text-decoration: none; cursor: pointer;
+    }
+    .btn:hover { background: var(--ink); color: var(--paper); }
+    .btn.primary { background: var(--ink); color: var(--paper); }
+    .btn.primary:hover { opacity: 0.86; }
+    .double-frame { position: relative; border: 1px solid var(--ink); background: var(--paper); padding: 22px; }
+    .double-frame::after { content: ""; position: absolute; inset: 3px; border: 1px solid var(--ink); pointer-events: none; }
+    .taped {
+      position: relative; display: inline-block; background: var(--butter); color: #181613;
+      border: 1px solid rgba(24,22,19,0.85); padding: 6px 12px; font-family: var(--font-mono);
+      font-size: 12px; font-weight: 700; transform: rotate(-1.2deg);
+    }
+    .taped::before {
+      content: ""; position: absolute; top: -6px; left: 50%; width: 34px; height: 10px;
+      transform: translateX(-50%); background: rgba(212,204,184,0.7); border: 0.5px solid rgba(24,22,19,0.2);
+    }
+    .hero { display: grid; gap: 22px; margin-bottom: 48px; }
+    .hero h1 { font-family: var(--font-serif); font-size: clamp(32px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.025em; max-width: 18ch; }
+    .hero p.lead { font-size: 17px; color: var(--muted); max-width: 62ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 4px; }
+    .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 52px; }
+    .pillar { border-top: 1px solid var(--ink); padding-top: 14px; }
+    .pillar h3 { font-family: var(--font-serif); font-size: 18px; margin-bottom: 6px; }
+    .pillar p { font-size: 14px; color: var(--muted); }
+    .section-head { border-top: 1px solid var(--ink); padding-top: 18px; margin-bottom: 20px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .section-head h2 { font-family: var(--font-serif); font-size: clamp(24px, 3.5vw, 32px); letter-spacing: -0.02em; }
+    .section-head span { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; margin-bottom: 52px; }
+    .field { display: grid; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; font-family: var(--font-mono); }
+    .field input, .field select {
+      width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--line);
+      background: var(--paper); color: var(--ink); font-family: var(--font-mono); font-size: 15px;
+    }
+    .seg { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 16px; }
+    .seg button {
+      min-height: 40px; border: 1px solid var(--ink); margin-left: -1px; background: transparent;
+      color: var(--ink); font-family: var(--font-mono); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .seg button:first-child { margin-left: 0; }
+    .seg button.active { background: var(--ink); color: var(--paper); }
+    .zone-list { display: grid; gap: 10px; margin-top: 14px; }
+    .zone-row { display: grid; grid-template-columns: 76px 1fr 94px; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; }
+    .bar-track { height: 10px; background: var(--track); position: relative; }
+    .bar-fill { height: 100%; }
+    .result-box { border: 1px solid var(--line); padding: 14px; margin-top: 14px; display: grid; gap: 6px; }
+    .big-clock { font-family: var(--font-mono); font-size: 38px; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .compare { width: 100%; border-collapse: collapse; margin-bottom: 48px; font-size: 14px; }
+    .compare th, .compare td { border-bottom: 1px solid var(--line); padding: 11px 10px; text-align: left; }
+    .compare th { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+    footer { border-top: 1px solid var(--ink); padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./">HELIO HUB // LOCAL LAB</a>
+      <nav class="nav" aria-label="Primary">
+        <a class="btn" href="#tools">Free Tools</a>
+        <a class="btn" href="https://github.com/BuccKyy/HelioHub" target="_blank" rel="noopener">GitHub (MIT)</a>
+        <a class="btn" href="./privacy.html">Privacy</a>
+        <button class="btn" type="button" id="themeBtn" aria-label="Toggle dark espresso theme">Espresso</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div><span class="taped">100% LOCAL · $0 SUBSCRIPTION · OPEN SOURCE</span></div>
+      <h1>Live well, and four pixel beasts evolve.</h1>
+      <p class="lead">
+        A local-first iPhone health lab for <strong>Amazfit Helio Strap</strong> &amp; <strong>Apple Health</strong>.
+        Recovery, Strain, Sleep Regularity (SRI), 1Hz Signal Lab, 3D workout replays, and live BLE heart rate —
+        with zero accounts, zero cloud servers, and transparent science.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="https://github.com/BuccKyy/HelioHub" target="_blank" rel="noopener">View Source on GitHub</a>
+        <a class="btn" href="#tools">Try Free Sleep &amp; HR Calculators</a>
+      </div>
+    </section>
+
+    <section class="pillars" aria-label="Key capabilities">
+      <div class="pillar">
+        <h3>Transparent Science</h3>
+        <p>Every score shows its exact math: 28-day rolling HRV &amp; RHR baselines, Sleep Regularity Index (SRI), Welch 3×SE journal impact.</p>
+      </div>
+      <div class="pillar">
+        <h3>1Hz Signal Lab</h3>
+        <p>Inspect raw sleep stages, heart rate waveforms, RMSSD, skin temperature, and compare two workouts side by side.</p>
+      </div>
+      <div class="pillar">
+        <h3>3D Pixel Beasts &amp; Widgets</h3>
+        <p>Four Vietnamese mythical beasts grow with your real habits, fly in 3D SceneKit, and roam live Home Screen habitat widgets.</p>
+      </div>
+      <div class="pillar">
+        <h3>Private by Architecture</h3>
+        <p>Read-only Apple Health &amp; local BLE. No login, no analytics SDK, no cloud sync. Export encrypted-free local JSON backups anytime.</p>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="section-head">
+        <h2>Free Browser Health Calculators</h2>
+        <span>Runs 100% locally in your browser · Same formulas as Helio Hub iOS</span>
+      </div>
+
+      <div class="tools-grid">
+        <div class="double-frame">
+          <h3 style="font-family:var(--font-serif);font-size:21px;margin-bottom:4px;">3-Mode Sleep Planner</h3>
+          <p class="muted" style="margin-bottom:16px;">Calculate your exact bedtime from wake time, sleep debt, and today's training strain.</p>
+
+          <div class="seg" role="group" aria-label="Sleep goal mode">
+            <button type="button" data-mode="peak" class="active">Peak 100%</button>
+            <button type="button" data-mode="perform">Perform 88%</button>
+            <button type="button" data-mode="getBy">Get By 78%</button>
+          </div>
+
+          <div class="field">
+            <label for="wakeInput"><span>Target wake time</span><span id="wakeVal">06:30</span></label>
+            <input id="wakeInput" type="time" value="06:30">
+          </div>
+          <div class="field">
+            <label for="debtInput"><span>14-day sleep debt (hours)</span><span id="debtVal">1.5 h</span></label>
+            <input id="debtInput" type="range" min="0" max="10" step="0.5" value="1.5">
+          </div>
+          <div class="field">
+            <label for="strainInput"><span>Today's strain (0–100)</span><span id="strainVal">55</span></label>
+            <input id="strainInput" type="range" min="0" max="100" step="5" value="55">
+          </div>
+
+          <div class="result-box" aria-live="polite">
+            <span class="muted" style="font-family:var(--font-mono);font-size:11px;">RECOMMENDED BEDTIME (INCL. 20m FALL-ASLEEP BUFFER)</span>
+            <div class="big-clock" id="bedResult">22:30</div>
+            <p class="muted" id="needDetail">Target sleep: 7h 40m · Base 7h 30m + debt payback + strain load.</p>
+          </div>
+        </div>
+
+        <div class="double-frame">
+          <h3 style="font-family:var(--font-serif);font-size:21px;margin-bottom:4px;">5-Zone Heart Rate Calculator</h3>
+          <p class="muted" style="margin-bottom:16px;">Uses Tanaka's formula (208 − 0.7 × age) or your measured Max HR to map Helio Hub strain zones.</p>
+
+          <div class="field">
+            <label for="ageInput"><span>Age (years)</span><span id="ageVal">24</span></label>
+            <input id="ageInput" type="range" min="15" max="75" step="1" value="24">
+          </div>
+          <div class="field">
+            <label for="maxHrInput"><span>Or override Max HR (bpm)</span><span id="maxHrVal">191 bpm</span></label>
+            <input id="maxHrInput" type="number" min="140" max="225" value="191">
+          </div>
+
+          <div class="zone-list" id="zoneList" aria-live="polite"></div>
+          <p class="muted" style="margin-top:12px;">Tip: Wearing a strap on your bicep reduces wrist motion noise during basketball &amp; strength training.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Why Local-First?</h2>
+        <span>No monthly rent on your own heartbeat</span>
+      </div>
+      <table class="compare">
+        <thead>
+          <tr><th>Feature</th><th>Subscription Trackers</th><th>Helio Hub</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Annual cost</td><td>$60 – $359 / year</td><td><strong>$0 open-source</strong></td></tr>
+          <tr><td>Cloud account required</td><td>Yes</td><td><strong>No — 100% on-device</strong></td></tr>
+          <tr><td>Raw 1Hz Signal Lab</td><td>Hidden behind scores</td><td><strong>Full zoom &amp; inspection</strong></td></tr>
+          <tr><td>Scoring transparency</td><td>Black box</td><td><strong>Open Swift &amp; Python code</strong></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <span>Helio Hub · MIT License · Not affiliated with Amazfit or Zepp</span>
+      <span><a href="https://github.com/BuccKyy/HelioHub">GitHub</a> · <a href="./privacy.html">Privacy Policy</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const savedTheme = localStorage.getItem('helio-pages-theme');
+    if (savedTheme === 'dark') { root.dataset.theme = 'dark'; themeBtn.textContent = 'Paper'; }
+    themeBtn.addEventListener('click', () => {
+      const dark = root.dataset.theme === 'dark';
+      root.dataset.theme = dark ? 'light' : 'dark';
+      localStorage.setItem('helio-pages-theme', dark ? 'light' : 'dark');
+      themeBtn.textContent = dark ? 'Espresso' : 'Paper';
+    });
+
+    // Sleep Planner (exact Helio Hub DayPlan.schedule math)
+    let mode = 'peak';
+    const factors = { peak: 1.0, perform: 0.88, getBy: 0.78 };
+    const modeButtons = document.querySelectorAll('[data-mode]');
+    const wakeInput = document.getElementById('wakeInput');
+    const debtInput = document.getElementById('debtInput');
+    const strainInput = document.getElementById('strainInput');
+
+    function fmtClock(min) {
+      const m = ((Math.round(min) % 1440) + 1440) % 1440;
+      return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    }
+    function fmtDur(min) {
+      const t = Math.round(min);
+      return `${Math.floor(t / 60)}h ${String(t % 60).padStart(2, '0')}m`;
+    }
+    function updateSleep() {
+      const [wh, wm] = (wakeInput.value || '06:30').split(':').map(Number);
+      const wake = wh * 60 + wm;
+      const debtHours = parseFloat(debtInput.value);
+      const strain = parseFloat(strainInput.value);
+      document.getElementById('wakeVal').textContent = wakeInput.value;
+      document.getElementById('debtVal').textContent = `${debtHours.toFixed(1)} h`;
+      document.getElementById('strainVal').textContent = `${strain}`;
+
+      const debtPayback = Math.min(45, (debtHours * 60) / 7);
+      const strainBonus = Math.min(30, Math.max(0, (strain - 40) * 0.5));
+      const need = Math.max(330, (450 + debtPayback + strainBonus) * factors[mode]);
+      const bed = Math.floor((wake - need - 20) / 5) * 5;
+      document.getElementById('bedResult').textContent = fmtClock(bed);
+      document.getElementById('needDetail').textContent =
+        `Target sleep: ${fmtDur(need)} · Debt payback +${Math.round(debtPayback)}m · Strain bonus +${Math.round(strainBonus)}m.`;
+    }
+    modeButtons.forEach(btn => btn.addEventListener('click', () => {
+      mode = btn.dataset.mode;
+      modeButtons.forEach(b => b.classList.toggle('active', b === btn));
+      updateSleep();
+    }));
+    [wakeInput, debtInput, strainInput].forEach(el => el.addEventListener('input', updateSleep));
+    updateSleep();
+
+    // 5-Zone HR Calculator (exact Scoring.zones math)
+    const ageInput = document.getElementById('ageInput');
+    const maxHrInput = document.getElementById('maxHrInput');
+    const zoneList = document.getElementById('zoneList');
+    const zones = [
+      { label: 'Z5 Max', pct: 0.90, color: 'var(--heart)', w: 100 },
+      { label: 'Z4 Hard', pct: 0.80, color: 'var(--strain)', w: 84 },
+      { label: 'Z3 Tempo', pct: 0.70, color: 'var(--amber)', w: 68 },
+      { label: 'Z2 Aerobic', pct: 0.60, color: 'var(--recovery)', w: 52 },
+      { label: 'Z1 Light', pct: 0.50, color: 'var(--energy)', w: 36 },
+    ];
+    function renderZones(maxHR) {
+      document.getElementById('maxHrVal').textContent = `${maxHR} bpm`;
+      zoneList.innerHTML = zones.map((z, i) => {
+        const lo = Math.ceil(z.pct * maxHR);
+        const hi = i === 0 ? `${lo}+ bpm` : `${lo}–${Math.ceil(zones[i - 1].pct * maxHR) - 1} bpm`;
+        return `<div class="zone-row">
+          <strong>${z.label}</strong>
+          <div class="bar-track"><div class="bar-fill" style="width:${z.w}%;background:${z.color}"></div></div>
+          <span style="text-align:right">${hi}</span>
+        </div>`;
+      }).join('');
+    }
+    ageInput.addEventListener('input', () => {
+      const age = parseInt(ageInput.value, 10);
+      document.getElementById('ageVal').textContent = age;
+      const tanaka = Math.round(208 - 0.7 * age);
+      maxHrInput.value = tanaka;
+      renderZones(tanaka);
+    });
+    maxHrInput.addEventListener('input', () => {
+      const v = Math.max(140, Math.min(225, parseInt(maxHrInput.value, 10) || 190));
+      renderZones(v);
+    });
+    renderZones(parseInt(maxHrInput.value, 10));
+  </script>
+</body>
+</html>
