@@ -18,10 +18,10 @@ Tập xong, buổi tập thành một sa bàn 3D theo đúng môn. **Bức tư�
 
 | | Linh thú | Giữ điểm | Thế nào là ngày tốt |
 |:-:|---|---|---|
-| <img src="docs/images/phoenix.svg" height="56" alt=""> | **Phụng** | Recovery | Recovery từ 65 |
-| <img src="docs/images/dragon.svg" height="56" alt=""> | **Rồng** | Strain | Strain từ 45, hoặc nghỉ khi Recovery thấp |
-| <img src="docs/images/qilin.svg" height="56" alt=""> | **Lân** | Energy | Cuối ngày Energy còn từ 25 |
-| <img src="docs/images/turtle.svg" height="56" alt=""> | **Quy** | Sleep | Sleep Score từ 75 |
+| <img src="docs/images/phoenix.svg" width="64" alt=""> | **Phụng** | Recovery | Recovery từ 65 |
+| <img src="docs/images/dragon.svg" width="64" alt=""> | **Rồng** | Strain | Strain từ 45, hoặc nghỉ khi Recovery thấp |
+| <img src="docs/images/qilin.svg" width="64" alt=""> | **Lân** | Energy | Cuối ngày Energy còn từ 25 |
+| <img src="docs/images/turtle.svg" width="64" alt=""> | **Quy** | Sleep | Sleep Score từ 75 |
 
 Linh thú lớn lên sau **3, 10 và 21 ngày tốt**. Lỡ một ngày cũng không mất gì, và nghỉ đúng lúc cũng được tính là tiến bộ.
 

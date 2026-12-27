@@ -28,10 +28,10 @@ The *Tứ linh* are the four sacred beasts carved on Vietnamese temples. Here, e
 
 | | Beast | Guards | A good day means |
 |:-:|---|---|---|
-| <img src="docs/images/phoenix.svg" height="56" alt=""> | **Phoenix** (Phụng) | Recovery | Recovery of 65 or more |
-| <img src="docs/images/dragon.svg" height="56" alt=""> | **Dragon** (Rồng) | Strain | Strain of 45 or more, or a rest day when Recovery is low |
-| <img src="docs/images/qilin.svg" height="56" alt=""> | **Qilin** (Lân) | Energy | Ending the day with Energy at 25 or more |
-| <img src="docs/images/turtle.svg" height="56" alt=""> | **Turtle** (Quy) | Sleep | Sleep Score of 75 or more |
+| <img src="docs/images/phoenix.svg" width="64" alt=""> | **Phoenix** (Phụng) | Recovery | Recovery of 65 or more |
+| <img src="docs/images/dragon.svg" width="64" alt=""> | **Dragon** (Rồng) | Strain | Strain of 45 or more, or a rest day when Recovery is low |
+| <img src="docs/images/qilin.svg" width="64" alt=""> | **Qilin** (Lân) | Energy | Ending the day with Energy at 25 or more |
+| <img src="docs/images/turtle.svg" width="64" alt=""> | **Turtle** (Quy) | Sleep | Sleep Score of 75 or more |
 
 They start as hatchlings and evolve after **3, 10 and 21 good days**. Miss a day and nothing is lost. Growth never goes backwards, and resting when you need it counts as progress.
 
