@@ -214,6 +214,29 @@
           <p class="muted" style="margin-top:12px;">Tip: Wearing a strap on your bicep reduces wrist motion noise during basketball &amp; strength training.</p>
         </div>
       </div>
+
+      <div class="double-frame" style="margin-bottom:52px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px;">
+          <h3 style="font-family:var(--font-serif);font-size:22px;">Local Zepp CSV &amp; Helio Backup Analyzer</h3>
+          <span class="muted" style="font-family:var(--font-mono);font-size:11px;">100% IN-BROWSER · ZERO UPLOAD</span>
+        </div>
+        <p class="muted" style="margin-bottom:14px;">
+          Drop a <strong>Zepp CSV export</strong> (sleep, heart rate, activity) or a <strong>Helio Hub JSON backup</strong> to inspect sleep averages, HRV/RHR trends, and night consistency locally on your device.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;">
+          <label class="btn primary" for="healthFile" style="cursor:pointer;">Choose CSV / JSON File</label>
+          <input id="healthFile" type="file" accept=".csv,.json,text/csv,application/json" style="display:none;">
+          <button type="button" class="btn" id="sampleDataBtn">Load 14-Day Sample</button>
+          <span class="muted" id="fileStatus" style="font-family:var(--font-mono);font-size:12px;">No file loaded yet.</span>
+        </div>
+        <div id="analyzerOut" style="display:none;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:14px;" id="analyzerStats"></div>
+          <div style="border-top:1px solid var(--line);padding-top:12px;">
+            <p class="muted" style="font-family:var(--font-mono);font-size:11px;margin-bottom:8px;">RECENT NIGHTS / DAYS (SLEEP HOURS)</p>
+            <div id="analyzerBars" style="display:flex;align-items:flex-end;gap:6px;height:96px;padding-top:8px;"></div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section>
@@ -328,6 +351,130 @@
       renderZones(v);
     });
     renderZones(parseInt(maxHrInput.value, 10));
+
+    // Tool #3: Local Zepp CSV / Helio Hub JSON Backup Analyzer (100% in-browser)
+    const healthFile = document.getElementById('healthFile');
+    const sampleDataBtn = document.getElementById('sampleDataBtn');
+    const fileStatus = document.getElementById('fileStatus');
+    const analyzerOut = document.getElementById('analyzerOut');
+    const analyzerStats = document.getElementById('analyzerStats');
+    const analyzerBars = document.getElementById('analyzerBars');
+
+    function renderAnalysis(label, rows) {
+      if (!rows.length) {
+        fileStatus.textContent = `Could not find sleep/HR columns in ${label}.`;
+        analyzerOut.style.display = 'none';
+        return;
+      }
+      const avg = (arr) => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
+      const sleeps = rows.map(r => r.sleepMin).filter(v => v > 0);
+      const hrvs = rows.map(r => r.hrv).filter(v => v > 0);
+      const rhrs = rows.map(r => r.rhr).filter(v => v > 0);
+      const avgSleep = avg(sleeps);
+      const avgHRV = avg(hrvs);
+      const avgRHR = avg(rhrs);
+      const debtMin = sleeps.reduce((sum, m) => sum + Math.max(0, 450 - m), 0);
+
+      fileStatus.textContent = `${label} · ${rows.length} days parsed locally.`;
+      const cards = [
+        ['AVG SLEEP', avgSleep != null ? fmtDur(avgSleep) : '—', 'var(--sleep)'],
+        ['AVG HRV', avgHRV != null ? `${Math.round(avgHRV)} ms` : '—', 'var(--recovery)'],
+        ['AVG RHR', avgRHR != null ? `${Math.round(avgRHR)} bpm` : '—', 'var(--heart)'],
+        ['SLEEP DEBT (<7h30)', sleeps.length ? fmtDur(debtMin) : '—', 'var(--amber)'],
+      ];
+      analyzerStats.innerHTML = cards.map(([k, v, c]) =>
+        `<div style="border:1px solid var(--line);padding:10px;">
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);">${k}</div>
+          <div style="font-family:var(--font-mono);font-size:22px;font-weight:700;color:${c};margin-top:2px;">${v}</div>
+        </div>`
+      ).join('');
+
+      const recent = rows.slice(-14);
+      const maxM = Math.max(540, ...recent.map(r => r.sleepMin || 0));
+      analyzerBars.innerHTML = recent.map(r => {
+        const h = r.sleepMin ? Math.max(6, Math.round((r.sleepMin / maxM) * 76)) : 3;
+        const color = r.sleepMin >= 450 ? 'var(--recovery)' : r.sleepMin > 0 ? 'var(--sleep)' : 'var(--line)';
+        const dayLbl = (r.day || '').slice(-2) || '·';
+        return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;" title="${r.day}: ${r.sleepMin ? fmtDur(r.sleepMin) : 'no sleep'}">
+          <div style="width:100%;height:${h}px;background:${color};"></div>
+          <span style="font-family:var(--font-mono);font-size:10px;color:var(--muted);">${dayLbl}</span>
+        </div>`;
+      }).join('');
+      analyzerOut.style.display = 'block';
+    }
+
+    function parseCSV(text) {
+      const lines = text.trim().split(/\r?\n/).filter(Boolean);
+      if (lines.length < 2) return [];
+      const head = lines[0].split(',').map(s => s.trim().toLowerCase().replace(/^"|"$/g, ''));
+      const findCol = (pats) => head.findIndex(h => pats.some(p => h.includes(p)));
+      const iDate = findCol(['date', 'day', 'time']);
+      const iDeep = findCol(['deep']), iLight = findCol(['shallow', 'light', 'core']), iRem = findCol(['rem']);
+      const iSleep = findCol(['asleep', 'sleep_min', 'total_sleep', 'duration']);
+      const iHRV = findCol(['hrv', 'rmssd']);
+      const iRHR = findCol(['rhr', 'resting', 'heartrate', 'hr']);
+      const rows = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = lines[i].split(',').map(s => s.trim().replace(/^"|"$/g, ''));
+        const num = (idx) => idx >= 0 ? (parseFloat(cols[idx]) || 0) : 0;
+        let sleepMin = iSleep >= 0 ? num(iSleep) : (num(iDeep) + num(iLight) + num(iRem));
+        if (sleepMin > 1440) sleepMin = sleepMin / 60; // seconds -> minutes
+        rows.push({
+          day: iDate >= 0 ? cols[iDate].slice(0, 10) : `D${i}`,
+          sleepMin,
+          hrv: num(iHRV),
+          rhr: num(iRHR),
+        });
+      }
+      return rows.filter(r => r.sleepMin > 0 || r.hrv > 0 || r.rhr > 0);
+    }
+
+    function parseJSONBackup(text) {
+      const data = JSON.parse(text);
+      const pts = data?.history?.points || data?.points || {};
+      return Object.entries(pts).sort(([a], [b]) => a.localeCompare(b)).map(([day, p]) => ({
+        day,
+        sleepMin: p.asleep || 0,
+        hrv: p.rmssd || p.hrv || 0,
+        rhr: p.restingHR || 0,
+      }));
+    }
+
+    healthFile.addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const text = String(reader.result || '');
+          const rows = f.name.endsWith('.json') ? parseJSONBackup(text) : parseCSV(text);
+          renderAnalysis(f.name, rows);
+        } catch {
+          fileStatus.textContent = `Could not parse ${f.name}.`;
+        }
+      };
+      reader.readAsText(f);
+    });
+
+    sampleDataBtn.addEventListener('click', () => {
+      const sample = [
+        { day: '2026-12-14', sleepMin: 432, hrv: 58, rhr: 56 },
+        { day: '2026-12-15', sleepMin: 468, hrv: 64, rhr: 54 },
+        { day: '2026-12-16', sleepMin: 410, hrv: 52, rhr: 58 },
+        { day: '2026-12-17', sleepMin: 475, hrv: 68, rhr: 53 },
+        { day: '2026-12-18', sleepMin: 455, hrv: 66, rhr: 54 },
+        { day: '2026-12-19', sleepMin: 390, hrv: 49, rhr: 59 },
+        { day: '2026-12-20', sleepMin: 492, hrv: 72, rhr: 52 },
+        { day: '2026-12-21', sleepMin: 460, hrv: 65, rhr: 54 },
+        { day: '2026-12-22', sleepMin: 445, hrv: 63, rhr: 55 },
+        { day: '2026-12-23', sleepMin: 480, hrv: 70, rhr: 53 },
+        { day: '2026-12-24', sleepMin: 425, hrv: 57, rhr: 56 },
+        { day: '2026-12-25', sleepMin: 465, hrv: 67, rhr: 54 },
+        { day: '2026-12-26', sleepMin: 452, hrv: 64, rhr: 55 },
+        { day: '2026-12-27', sleepMin: 478, hrv: 71, rhr: 52 },
+      ];
+      renderAnalysis('14-day sample', sample);
+    });
   </script>
 </body>
 </html>
