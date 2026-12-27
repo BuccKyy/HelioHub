@@ -23,6 +23,10 @@ struct RecordsView: View {
     @Environment(DashboardViewModel.self) private var model
     @Environment(\.looks) private var looks
     @Environment(\.showsBeasts) private var showsBeasts
+    @AppStorage("playerName") private var playerName = "DUC"
+    @State private var rivalLink = ""
+    @State private var rival: WeeklyChallenge?
+    @State private var linkError: String?
 
     var body: some View {
         let known = RecordKind.allCases.filter { model.records[$0] != nil }
@@ -32,6 +36,7 @@ struct RecordsView: View {
                 Statement(head: known.isEmpty ? String(localized: "Chưa có kỷ lục.") : String(localized: "\(known.count) kỷ lục của bạn."), rest: String(localized: "Phá được cái nào thì tứ linh nhảy mừng trên sân."))
                 VStack(spacing: 0) { ForEach(RecordKind.allCases) { row($0) } }
                 stampBook(stamps)
+                weeklyDuel
                 EmptyHint(text: String(localized: "Kỷ lục chỉ tính từ những ngày app đã đọc được. Cần ít nhất \(Records.minDays) ngày có số thì app mới báo phá kỷ lục. HRV phải có từ 3 mẫu trong đêm. Strain cao nhất là ngày nặng nhất, không phải mục tiêu để vượt."))
             }
             .padding(.horizontal, 20).padding(.top, 8).padding(.bottom, 32)
@@ -110,6 +115,86 @@ struct RecordsView: View {
 
     private func date(_ day: Date) -> String {
         day == model.today ? String(localized: "Hôm nay") : day.formatted(.dateTime.day().month(.wide).locale(Language.locale))
+    }
+
+    /// Thách đấu tuần ngang hàng không cần server qua link tĩnh `heliohub://challenge?...`.
+    private var weeklyDuel: some View {
+        let hero = Beast.allCases.max { (looks[$0]?.form ?? 0) < (looks[$1]?.form ?? 0) } ?? .phoenix
+        let me = WeeklyChallenge.make(
+            name: playerName,
+            beast: hero,
+            form: looks[hero]?.form ?? 0,
+            reports: model.reports,
+            today: model.today
+        )
+        return Block(title: String(localized: "Thách đấu tuần (không server)"), note: String(localized: "Gửi mã tuần của bạn qua tin nhắn/AirDrop (chỉ gồm ngày Xanh, buổi tập, SRI — không lộ số y tế thô), hoặc dán mã của bạn bè để so kè.")) {
+            if let link = me.shareLink {
+                ShareLink(item: link, subject: Text("Thách đấu tuần Helio Hub"), message: Text("So kè tuần này cùng \(me.name) trên Helio Hub:")) {
+                    Label("Gửi mã thách đấu tuần của bạn", systemImage: "paperplane").frame(maxWidth: .infinity).boxed(true)
+                }
+                .buttonStyle(.plain)
+            }
+            HStack(spacing: 8) {
+                TextField("Dán mã heliohub://challenge?...", text: $rivalLink)
+                    .font(.footnote)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .padding(.horizontal, 12).frame(minHeight: 44)
+                    .overlay { Rectangle().strokeBorder(Theme.line) }
+                Button {
+                    if let decoded = WeeklyChallenge.decode(from: rivalLink) {
+                        rival = decoded
+                        linkError = nil
+                    } else {
+                        linkError = "Mã không hợp lệ."
+                    }
+                } label: {
+                    Text("So kè").boxed(!rivalLink.isEmpty)
+                }
+                .buttonStyle(.plain)
+                .disabled(rivalLink.isEmpty)
+            }
+            if let linkError {
+                Text(linkError).font(.footnote).foregroundStyle(Theme.strain)
+            }
+            if let rival {
+                VStack(spacing: 12) {
+                    HStack {
+                        duelHeader(me, align: .leading)
+                        Text("VS").font(.system(.caption, design: .monospaced, weight: .black)).foregroundStyle(Theme.amber)
+                        duelHeader(rival, align: .trailing)
+                    }
+                    duelRow("Ngày Xanh", "\(me.greenDays)", "\(rival.greenDays)")
+                    duelRow("Buổi tập", "\(me.workouts)", "\(rival.workouts)")
+                    duelRow("Độ đều SRI", me.sri.map(String.init) ?? "–", rival.sri.map(String.init) ?? "–")
+                    duelRow("Ngủ TB", me.sleepAvgMin.map { Format.hoursMinutes(Double($0)) } ?? "–", rival.sleepAvgMin.map { Format.hoursMinutes(Double($0)) } ?? "–")
+                }
+                .padding(14)
+                .doubleFrame()
+            }
+        }
+    }
+
+    private func duelHeader(_ p: WeeklyChallenge, align: HorizontalAlignment) -> some View {
+        VStack(alignment: align, spacing: 4) {
+            if showsBeasts {
+                Canvas { ctx, size in
+                    p.beast.draw(in: ctx, look: Look(form: p.form, hasAura: p.form >= 2), feet: CGPoint(x: size.width / 2, y: size.height), pixel: 2.4, stride: 0.1, facingLeft: align == .trailing)
+                }
+                .frame(width: 44, height: 34)
+            }
+            Text(p.name).font(.system(.subheadline, design: .serif, weight: .bold)).lineLimit(1)
+        }
+        .frame(maxWidth: .infinity, alignment: align == .leading ? .leading : .trailing)
+    }
+
+    private func duelRow(_ label: String, _ left: String, _ right: String) -> some View {
+        HStack {
+            Text(left).font(.system(.subheadline, design: .monospaced, weight: .bold)).frame(maxWidth: .infinity, alignment: .leading)
+            Text(label).font(.caption).foregroundStyle(Theme.muted)
+            Text(right).font(.system(.subheadline, design: .monospaced, weight: .bold)).frame(maxWidth: .infinity, alignment: .trailing)
+        }
+        .monospacedDigit()
     }
 }
 

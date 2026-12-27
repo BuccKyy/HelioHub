@@ -1,5 +1,7 @@
 import Charts
+import CoreTransferable
 import SwiftUI
+import UniformTypeIdentifiers
 
 extension TrendMetric {
     var color: Color {
@@ -25,6 +27,8 @@ private let spans = [7, 28, 90]
 
 struct TrendsView: View {
     @Environment(DashboardViewModel.self) private var model
+    @AppStorage("playerName") private var playerName = "DUC"
+    @AppStorage("wearableDevice") private var wearableDevice = WearableDevice.helioStrap
     @State private var span = 28
     @State private var opened: TrendMetric?
     @State private var picked: [TrendMetric: Date] = [:]
@@ -48,6 +52,7 @@ struct TrendsView: View {
                 ForEach(TrendMetric.allCases) { block($0) }
                 debt
                 load
+                pdfExportBlock
             }
             .padding(.horizontal, 20).padding(.vertical, 16)
         }
@@ -254,6 +259,32 @@ struct TrendsView: View {
             }
             if model.trainingLoad == nil { EmptyHint(text: String(localized: "Cần ít nhất 14 ngày có Strain trong 28 ngày, trong đó 4 ngày thuộc tuần này.")) }
         }
+    }
+
+    private var pdfExportBlock: some View {
+        let pdf = PDFReportFile(data: HealthReportPDF.render(
+            playerName: playerName.isEmpty ? "DUC" : playerName,
+            deviceLabel: wearableDevice.label,
+            reports: model.reports,
+            history: model.history,
+            journal: model.journal,
+            bodySignals: model.bodySignals,
+            today: model.today,
+            maxHR: model.maxHR
+        ))
+        return Block(title: String(localized: "Hồ sơ sức khỏe PDF (2 trang)"), note: String(localized: "Tổng hợp 28 ngày gồm HRV, bản đồ giờ ngủ, buổi tập, lệch mức quen và tác động thói quen. Xuất hoàn toàn cục bộ.")) {
+            ShareLink(item: pdf, preview: SharePreview("Hồ sơ sức khỏe Helio Hub 28 ngày")) {
+                Label("Xuất báo cáo PDF 28 ngày", systemImage: "doc.richtext").frame(maxWidth: .infinity).boxed(true)
+            }
+            .buttonStyle(.plain)
+        }
+    }
+}
+
+private struct PDFReportFile: Transferable {
+    let data: Data
+    static var transferRepresentation: some TransferRepresentation {
+        DataRepresentation(exportedContentType: .pdf) { $0.data }
     }
 }
 

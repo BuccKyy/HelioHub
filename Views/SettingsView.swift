@@ -8,7 +8,8 @@ struct SettingsView: View {
     @AppStorage(Season.key, store: Shared.defaults) private var festive = true
     @AppStorage("showsBeasts") private var showsBeasts = true
     @AppStorage("appLock") private var appLock = false
-    @AppStorage("playerName") private var playerName = ""
+    @AppStorage("wearableDevice") private var wearableDevice = WearableDevice.helioStrap
+    @AppStorage("playerName") private var playerName = "DUC"
     @AppStorage("playerBuild") private var playerBuild = "Basketball Build"
     @AppStorage("avatarRevision") private var avatarRevision = 0
     @State private var avatarItem: PhotosPickerItem?
@@ -22,11 +23,22 @@ struct SettingsView: View {
                 StatCard(title: String(localized: "Nguồn dữ liệu")) {
                     Choice(selection: $model.source, options: [(.mock, String(localized: "Dữ liệu mẫu")), (.live, "Apple Health")])
                         .disabled(!HealthKitProvider.isAvailable)
+                    Text("Thiết bị đang đeo").font(.subheadline)
+                    ScrollView(.horizontal) {
+                        HStack(spacing: -1) {
+                            ForEach(WearableDevice.allCases) { d in
+                                Button { wearableDevice = d } label: { Text(d.label).boxed(wearableDevice == d) }
+                                    .buttonStyle(.plain)
+                                    .accessibilityAddTraits(wearableDevice == d ? .isSelected : [])
+                            }
+                        }
+                    }
+                    .scrollIndicators(.hidden)
                     EmptyHint(text: HealthKitProvider.isAvailable
-                        ? String(localized: "Apple Health chỉ được đọc và mọi phép tính chạy trên iPhone. Đổi quyền trong Sức khỏe → ảnh hồ sơ → Ứng dụng → Helio Hub.")
+                        ? wearableDevice.syncHint
                         : String(localized: "Thiết bị này không có Apple Health."))
                 }
-                if model.source == .live { StrapSection() }
+                if model.source == .live, wearableDevice.supportsDirectStrap { StrapSection() }
                 EditorialSection(title: String(localized: "Giao diện")) {
                     Choice(selection: $appearance, options: Appearance.allCases.map { ($0, $0.label) })
                     HStack {

@@ -4646,6 +4646,22 @@
         }
       }
     },
+    "Dán mã heliohub://challenge?...": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste heliohub://challenge?... link"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dán mã heliohub://challenge?..."
+          }
+        }
+      }
+    },
     "Dùng mục tiêu riêng của app, không phải khoảng tham chiếu ở trên.": {
       "localizations": {
         "en": {
@@ -5394,6 +5410,38 @@
         }
       }
     },
+    "Gửi mã thách đấu tuần của bạn": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share your weekly challenge link"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gửi mã thách đấu tuần của bạn"
+          }
+        }
+      }
+    },
+    "Gửi mã tuần của bạn qua tin nhắn/AirDrop (chỉ gồm ngày Xanh, buổi tập, SRI — không lộ số y tế thô), hoặc dán mã của bạn bè để so kè.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send your weekly code via Messages/AirDrop (only Green days, workouts, SRI — no raw medical data), or paste a friend's code to compare."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gửi mã tuần của bạn qua tin nhắn/AirDrop (chỉ gồm ngày Xanh, buổi tập, SRI — không lộ số y tế thô), hoặc dán mã của bạn bè để so kè."
+          }
+        }
+      }
+    },
     "HELIO HUB": {
       "localizations": {
         "en": {
@@ -5978,6 +6026,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hồ sơ nhân vật"
+          }
+        }
+      }
+    },
+    "Hồ sơ sức khỏe Helio Hub 28 ngày": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helio Hub 28-Day Health Report"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hồ sơ sức khỏe Helio Hub 28 ngày"
+          }
+        }
+      }
+    },
+    "Hồ sơ sức khỏe PDF (2 trang)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2-Page PDF Health Report"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hồ sơ sức khỏe PDF (2 trang)"
           }
         }
       }
@@ -9872,6 +9952,38 @@
         }
       }
     },
+    "So kè": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So kè"
+          }
+        }
+      }
+    },
+    "So kè tuần này cùng %@ trên Helio Hub:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare this week with %@ on Helio Hub:"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So kè tuần này cùng %@ trên Helio Hub:"
+          }
+        }
+      }
+    },
     "So nhịp tối đa": {
       "localizations": {
         "en": {
@@ -10448,6 +10560,22 @@
         }
       }
     },
+    "Thiết bị đang đeo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wearable device"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiết bị đang đeo"
+          }
+        }
+      }
+    },
     "Thiếu ngủ": {
       "localizations": {
         "en": {
@@ -10492,6 +10620,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Thu nhỏ"
+          }
+        }
+      }
+    },
+    "Thách đấu tuần (không server)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly Duel (serverless)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thách đấu tuần (không server)"
+          }
+        }
+      }
+    },
+    "Thách đấu tuần Helio Hub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helio Hub Weekly Duel"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thách đấu tuần Helio Hub"
           }
         }
       }
@@ -11970,6 +12130,22 @@
         }
       }
     },
+    "Tổng hợp 28 ngày gồm HRV, bản đồ giờ ngủ, buổi tập, lệch mức quen và tác động thói quen. Xuất hoàn toàn cục bộ.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "28-day summary of HRV, sleep map, workouts, nocturnal deviations, and journal impacts. Generated 100% on-device."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tổng hợp 28 ngày gồm HRV, bản đồ giờ ngủ, buổi tập, lệch mức quen và tác động thói quen. Xuất hoàn toàn cục bộ."
+          }
+        }
+      }
+    },
     "Tổng ngày tốt": {
       "localizations": {
         "en": {
@@ -12266,6 +12442,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "V%lld · %@"
+          }
+        }
+      }
+    },
+    "VS": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VS"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VS"
           }
         }
       }
@@ -12918,6 +13110,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Xuất JSON"
+          }
+        }
+      }
+    },
+    "Xuất báo cáo PDF 28 ngày": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export 28-Day PDF Report"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xuất báo cáo PDF 28 ngày"
           }
         }
       }

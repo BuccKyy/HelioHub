@@ -5,6 +5,7 @@ struct HomeView: View {
     var onOpenTraining: () -> Void = {}
     @Environment(DashboardViewModel.self) private var model
     @Environment(\.showsBeasts) private var showsBeasts
+    @AppStorage("wearableDevice") private var wearableDevice = WearableDevice.helioStrap
     @State private var isSharing = false
     @State private var isBreathing = false
     @State private var court: WorkoutEntry?
@@ -30,7 +31,7 @@ struct HomeView: View {
                 if let message = model.errorMessage {
                     Notice(icon: "lock.fill", text: message)
                 } else if model.source == .live && model.hasNoData {
-                    Notice(icon: "heart.text.square.fill", text: String(localized: "Apple Health chưa có dữ liệu. Trong Zepp, bật đồng bộ Apple Health. Sau đó mở Sức khỏe → ảnh hồ sơ → Ứng dụng → Helio Hub và cho phép đọc."))
+                    Notice(icon: "heart.text.square.fill", text: wearableDevice.syncHint)
                 }
                 if let report = model.report {
                     cards(report)

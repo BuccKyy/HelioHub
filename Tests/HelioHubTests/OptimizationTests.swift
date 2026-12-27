@@ -316,4 +316,31 @@ final class OptimizationTests: XCTestCase {
         XCTAssertEqual(decoded.customNames, ["Magnesium"])
         XCTAssertTrue(decoded.custom(on: day(25), utc7).contains("Magnesium"))
     }
+
+    func testHealthReportPDFGeneratesValidDocument() {
+        let d = day(25)
+        let snap = HealthSnapshot(dailies: [DailySummary(day: d, restingHR: 54, hrvAvgMs: 68)])
+        let r = DayReport(day: d, snapshot: snap, now: d.addingTimeInterval(12 * 3600), maxHR: 192, calendar: utc7)
+        let pdf = HealthReportPDF.render(
+            playerName: "DUC",
+            deviceLabel: WearableDevice.helioStrap.label,
+            reports: [r],
+            history: History(),
+            journal: Journal(),
+            bodySignals: BodySignals(history: History(), day: d, calendar: utc7),
+            today: d,
+            maxHR: 192,
+            calendar: utc7
+        )
+        XCTAssertGreaterThan(pdf.count, 1000)
+        XCTAssertEqual(String(data: pdf.prefix(5), encoding: .ascii), "%PDF-")
+    }
+
+    func testWeeklyChallengeLinkRoundTrip() throws {
+        let c = WeeklyChallenge(name: "DUC", beast: .dragon, form: 2, greenDays: 5, workouts: 4, sri: 84, sleepAvgMin: 462, weekKey: "2026-12-27")
+        let link = try XCTUnwrap(c.shareLink)
+        XCTAssertTrue(link.hasPrefix("heliohub://challenge?d="))
+        XCTAssertEqual(WeeklyChallenge.decode(from: link), c)
+        XCTAssertNil(WeeklyChallenge.decode(from: "https://example.com/not-a-challenge"))
+    }
 }

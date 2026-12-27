@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		0122B82B8395761D08B4608E /* DioramaScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = E90FC68F1ADC216BAB58F92E /* DioramaScene.swift */; };
+		0179EDB042A1BA3A9642F5AF /* HealthReportPDF.swift in Sources */ = {isa = PBXBuildFile; fileRef = 902D1AB4664F8EED295F98F0 /* HealthReportPDF.swift */; };
 		01A6C7D3110CACC3B8E30900 /* StrapSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2834953826D483D35BEEF9A0 /* StrapSync.swift */; };
 		022BDEEF933FF07DA0819025 /* Journal.swift in Sources */ = {isa = PBXBuildFile; fileRef = A929779E09C7C25172863082 /* Journal.swift */; };
 		05583B7B770FE5F033067FE7 /* DayReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D11DBDEB794A72187D1E2B2 /* DayReport.swift */; };
@@ -20,6 +21,7 @@
 		111C8EB37F2AB39D18FD8854 /* Scoring.swift in Sources */ = {isa = PBXBuildFile; fileRef = 585797F366F6AA3D0C1E8172 /* Scoring.swift */; };
 		14E89B49B5AFDD714D8F6D8D /* ScoringTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E3FD7C2A48B88AB874E180B /* ScoringTests.swift */; };
 		18C3BE8AD89ECFEE9AE0771E /* StrapChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1056E6A255CBFE5EE248AA5 /* StrapChannel.swift */; };
+		1AB3D6A08127E52CCCDD3FBD /* WearableDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3210E1BA99273CBDA299380 /* WearableDevice.swift */; };
 		1C829DA71093C91CB1754683 /* TrendsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19ABDFB3E24143FBA5E6BBEC /* TrendsView.swift */; };
 		1E26AC316EE9454276186696 /* TrainingSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9E8BF32C1FA9054CF5C8EDF /* TrainingSession.swift */; };
 		2248F5112A7943E4E5D05969 /* DetailParts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE58280EAC6DEE8BAEAF36 /* DetailParts.swift */; };
@@ -44,6 +46,7 @@
 		39D7FB5751C9C04CD62DCB99 /* Sky.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEE2D8C8C827ACE354352468 /* Sky.swift */; };
 		3D609B92E6F36BA5E9FAB061 /* HealthKitProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1321E04A88CB7D853B291A4B /* HealthKitProvider.swift */; };
 		3E9BBACC84224ADE2E24909B /* Beasts.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE69E5DCD0F7CA00042FABD6 /* Beasts.swift */; };
+		3EC6133035867DED8668B4CF /* WeeklyChallenge.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0AD6B7676C0F6946813D43 /* WeeklyChallenge.swift */; };
 		3F11D90F402D716CA9487BA3 /* NightVitals.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBBF58FD0330F7289C813C45 /* NightVitals.swift */; };
 		3FB7BAF85175B668D0B4CA45 /* TrainingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1814A1F1D4A23941E4494D84 /* TrainingView.swift */; };
 		40D4B36A829B5B94F55C3FD9 /* PlayerHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA909295D06E11955E07101B /* PlayerHeader.swift */; };
@@ -61,6 +64,7 @@
 		4A63FC61288D6E12BE270054 /* StrapSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2834953826D483D35BEEF9A0 /* StrapSync.swift */; };
 		4A90934FD76F465E5D3B24AA /* Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B0E004277C9AD36E73138BB /* Language.swift */; };
 		4C76329ACAE18F764E6C0297 /* LabAndHeartTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB4E7B67547E45A5B288992C /* LabAndHeartTests.swift */; };
+		4E65784628946E66EFF5BCF9 /* HealthReportPDF.swift in Sources */ = {isa = PBXBuildFile; fileRef = 902D1AB4664F8EED295F98F0 /* HealthReportPDF.swift */; };
 		51322D0586D75F0F534C7C74 /* WidgetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC673C3031CCCB215B98075B /* WidgetTests.swift */; };
 		51468876255531355B7E579D /* PlanCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E63C81BB1CA2465D6572FD /* PlanCard.swift */; };
 		52949A41D16EC1C25753345E /* PulseCheckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C260B2A83B5662DD3EF88F8 /* PulseCheckView.swift */; };
@@ -71,6 +75,7 @@
 		58F3FF6A486A48CCB36B2142 /* LabMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = F06AC54356BEF19BC65788B3 /* LabMetrics.swift */; };
 		5ABE5787D8F19E515293C26F /* StrapRecords.swift in Sources */ = {isa = PBXBuildFile; fileRef = E24DFB47DB49B057E5777F8E /* StrapRecords.swift */; };
 		5B7BD8D8C901F355E64551D2 /* Records.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCEE63346D93464B1F952EDC /* Records.swift */; };
+		5E8B210C214F131507BE1EF7 /* WeeklyChallenge.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0AD6B7676C0F6946813D43 /* WeeklyChallenge.swift */; };
 		613E0C7880EE18B0CAAB67AF /* SignalMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED55873E94D567DD3057A0B8 /* SignalMetrics.swift */; };
 		614DE10735F22292C028F79E /* SignalMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED55873E94D567DD3057A0B8 /* SignalMetrics.swift */; };
 		6606C542A24D0A627C219763 /* LiveHeartMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D0D1F9EE15507512336F029 /* LiveHeartMonitor.swift */; };
@@ -89,6 +94,7 @@
 		7667AD96829CBB36CDFEF006 /* HeartRateMeasurement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC0E6C45D50C792F21446AE /* HeartRateMeasurement.swift */; };
 		777B0059D734BE6415BD30AF /* RecordTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D764468B99E127ADCC7F95C9 /* RecordTests.swift */; };
 		79C7B601307A9639BC26AE2C /* SleepDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 313531F44CC590709C8B65B8 /* SleepDetailView.swift */; };
+		7FB9F7ED09C4A70C30226F2C /* WearableDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3210E1BA99273CBDA299380 /* WearableDevice.swift */; };
 		811FAE1AA47E91ADC244A636 /* Stamps.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD84AF0C02AA7B1908128E67 /* Stamps.swift */; };
 		82479C3C78878D868D8E4653 /* ChristmasArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8ADC21B03B0F7E05C9C464A /* ChristmasArt.swift */; };
 		8409A9EFE87B8D60A3DE2619 /* CourtView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E4809448E221C2A164DA3D2 /* CourtView.swift */; };
@@ -265,6 +271,7 @@
 		8A4451E42A7C75E878662778 /* FlightTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightTests.swift; sourceTree = "<group>"; };
 		8B4384D4AF84E7973247D289 /* HeartCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartCard.swift; sourceTree = "<group>"; };
 		901F9852D2B8443ADC955CC3 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		902D1AB4664F8EED295F98F0 /* HealthReportPDF.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthReportPDF.swift; sourceTree = "<group>"; };
 		91125C1AB17DD40A61915447 /* Scenery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scenery.swift; sourceTree = "<group>"; };
 		920A2AE0A9404BF0327BABCF /* HeartDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartDetailView.swift; sourceTree = "<group>"; };
 		928801233DE5A367E2F0F632 /* MockAndReportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockAndReportTests.swift; sourceTree = "<group>"; };
@@ -288,6 +295,7 @@
 		AD84AF0C02AA7B1908128E67 /* Stamps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stamps.swift; sourceTree = "<group>"; };
 		B0C6ECF89ED64C28F332EC9E /* LanguageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageTests.swift; sourceTree = "<group>"; };
 		BAE5068BBBCC367A4EA8D9A7 /* Reminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminders.swift; sourceTree = "<group>"; };
+		C3210E1BA99273CBDA299380 /* WearableDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WearableDevice.swift; sourceTree = "<group>"; };
 		C6A8D3EDCC79B15741AE06E4 /* LiveHeartRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveHeartRow.swift; sourceTree = "<group>"; };
 		C8EC7EBC05637EAECD8BDFBE /* HeartSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartSummary.swift; sourceTree = "<group>"; };
 		CC673C3031CCCB215B98075B /* WidgetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetTests.swift; sourceTree = "<group>"; };
@@ -316,8 +324,9 @@
 		F7FAED25AD074F417D93EA70 /* TrainingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingTests.swift; sourceTree = "<group>"; };
 		F8ADC21B03B0F7E05C9C464A /* ChristmasArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChristmasArt.swift; sourceTree = "<group>"; };
 		FCEE63346D93464B1F952EDC /* Records.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Records.swift; sourceTree = "<group>"; };
+		FD0AD6B7676C0F6946813D43 /* WeeklyChallenge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyChallenge.swift; sourceTree = "<group>"; };
 		FE2BC2F921EAB0BE38C0340C /* TrendTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrendTests.swift; sourceTree = "<group>"; };
-		"TEMP_D3286F7B-EA42-49B1-8063-268CD773D27E" /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		"TEMP_32BB76D8-4030-4DBE-9CEE-2611CBCF0D36" /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -408,6 +417,7 @@
 				D191748AC6CD91E2ACCA4532 /* DayPlan.swift */,
 				0D11DBDEB794A72187D1E2B2 /* DayReport.swift */,
 				1D6F94DAC99A037FBA24BC62 /* Flight.swift */,
+				902D1AB4664F8EED295F98F0 /* HealthReportPDF.swift */,
 				5EC0E6C45D50C792F21446AE /* HeartRateMeasurement.swift */,
 				3C5E37236A791E56B58DCF48 /* HeartReplay.swift */,
 				C8EC7EBC05637EAECD8BDFBE /* HeartSummary.swift */,
@@ -427,6 +437,8 @@
 				F1056E6A255CBFE5EE248AA5 /* StrapChannel.swift */,
 				E24DFB47DB49B057E5777F8E /* StrapRecords.swift */,
 				A9E8BF32C1FA9054CF5C8EDF /* TrainingSession.swift */,
+				C3210E1BA99273CBDA299380 /* WearableDevice.swift */,
+				FD0AD6B7676C0F6946813D43 /* WeeklyChallenge.swift */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -534,10 +546,10 @@
 			path = HelioHubTests;
 			sourceTree = "<group>";
 		};
-		"TEMP_7D09A815-2863-41FB-A690-9611BFE02DBB" /* HelioHub */ = {
+		"TEMP_E07C01F4-5071-4E63-A0D4-3FF8618AAD1F" /* HelioHub */ = {
 			isa = PBXGroup;
 			children = (
-				"TEMP_D3286F7B-EA42-49B1-8063-268CD773D27E" /* Signing.xcconfig */,
+				"TEMP_32BB76D8-4030-4DBE-9CEE-2611CBCF0D36" /* Signing.xcconfig */,
 			);
 			path = HelioHub;
 			sourceTree = "<group>";
@@ -708,6 +720,7 @@
 				2F883CEB39E97F1BF10B548E /* HealthDataProvider.swift in Sources */,
 				371A4B1ABC8D84100141D9FF /* HealthKitProvider.swift in Sources */,
 				B4779ED731F179D9A85EF4EE /* HealthModels.swift in Sources */,
+				0179EDB042A1BA3A9642F5AF /* HealthReportPDF.swift in Sources */,
 				E6A6BB9FF605858FED1E96FE /* HeartCard.swift in Sources */,
 				9F156F6626A193029ED0E373 /* HeartDetailView.swift in Sources */,
 				7667AD96829CBB36CDFEF006 /* HeartRateMeasurement.swift in Sources */,
@@ -763,6 +776,8 @@
 				93147E807952B5AD33E9F088 /* TrainingSession.swift in Sources */,
 				3FB7BAF85175B668D0B4CA45 /* TrainingView.swift in Sources */,
 				1C829DA71093C91CB1754683 /* TrendsView.swift in Sources */,
+				1AB3D6A08127E52CCCDD3FBD /* WearableDevice.swift in Sources */,
+				5E8B210C214F131507BE1EF7 /* WeeklyChallenge.swift in Sources */,
 				B21F62B72AEF028AB14CCEFD /* WidgetSnapshot.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -811,6 +826,7 @@
 				44DC3B751DCBCE9F64B00DF2 /* HealthDataProvider.swift in Sources */,
 				3D609B92E6F36BA5E9FAB061 /* HealthKitProvider.swift in Sources */,
 				482CB9B9480AB134B848BD03 /* HealthModels.swift in Sources */,
+				4E65784628946E66EFF5BCF9 /* HealthReportPDF.swift in Sources */,
 				FB354A42ECF6D196A636DE8D /* HeartRateMeasurement.swift in Sources */,
 				68303A62898A805875C31E63 /* HeartReplay.swift in Sources */,
 				DCB6F323FF5003E076F3F7B4 /* HeartSummary.swift in Sources */,
@@ -844,6 +860,8 @@
 				4A63FC61288D6E12BE270054 /* StrapSync.swift in Sources */,
 				C3242B3AC22633FF357E63E6 /* Theme.swift in Sources */,
 				1E26AC316EE9454276186696 /* TrainingSession.swift in Sources */,
+				7FB9F7ED09C4A70C30226F2C /* WearableDevice.swift in Sources */,
+				3EC6133035867DED8668B4CF /* WeeklyChallenge.swift in Sources */,
 				F56E1F07B17410EA2465552E /* WidgetSnapshot.swift in Sources */,
 				DEDD7218AFFBB90B9EC75950 /* WidgetViews.swift in Sources */,
 			);
@@ -900,7 +918,7 @@
 		};
 		82823D7EE14391DB9E8E7D80 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_D3286F7B-EA42-49B1-8063-268CD773D27E" /* Signing.xcconfig */;
+			baseConfigurationReference = "TEMP_32BB76D8-4030-4DBE-9CEE-2611CBCF0D36" /* Signing.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -1012,7 +1030,7 @@
 		};
 		E4B025701320183136B7B8AA /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_D3286F7B-EA42-49B1-8063-268CD773D27E" /* Signing.xcconfig */;
+			baseConfigurationReference = "TEMP_32BB76D8-4030-4DBE-9CEE-2611CBCF0D36" /* Signing.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
