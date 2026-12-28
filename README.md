@@ -19,7 +19,7 @@ Everything runs on your iPhone. No account, no server, no analytics, no subscrip
 
 <p align="center">
   <a href="https://ko-fi.com/bucckyy"><img src="https://storage.ko-fi.com/cdn/kofi3.png?v=3" height="36" alt="Buy Me a Coffee at ko-fi.com"></a><br>
-  <sub>Free &amp; open-source — help fund the <strong>$99/yr Apple Developer Program</strong> to bring Helio Hub to TestFlight &amp; the App Store.</sub>
+  <sub>Free &amp; open-source — help fund the <strong>$99/yr Apple Developer Program</strong>. Supporters get <strong>first access to the TestFlight beta</strong> as soon as we hit $99.</sub>
 </p>
 
 ## Your workout, replayed

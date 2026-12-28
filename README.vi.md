@@ -17,7 +17,7 @@ Mọi thứ chạy ngay trên iPhone. Không tài khoản, không máy chủ, kh
 
 <p align="center">
   <a href="https://ko-fi.com/bucckyy"><img src="https://storage.ko-fi.com/cdn/kofi3.png?v=3" height="36" alt="Ủng hộ trên Ko-fi"></a><br>
-  <sub>Miễn phí &amp; mã nguồn mở — góp một ly cà phê cho mục tiêu <strong>$99/năm Apple Developer Program</strong> để đưa Helio Hub lên TestFlight &amp; App Store.</sub>
+  <sub>Miễn phí &amp; mã nguồn mở — góp một ly cà phê cho mục tiêu <strong>$99/năm Apple Developer Program</strong>. Người ủng hộ được <strong>ưu tiên vào bản TestFlight đầu tiên</strong> ngay khi đủ $99.</sub>
 </p>
 
 ## Xem lại buổi tập bằng cảnh 3D
