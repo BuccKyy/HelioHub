@@ -76,6 +76,7 @@
 		58F3FF6A486A48CCB36B2142 /* LabMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = F06AC54356BEF19BC65788B3 /* LabMetrics.swift */; };
 		5ABE5787D8F19E515293C26F /* StrapRecords.swift in Sources */ = {isa = PBXBuildFile; fileRef = E24DFB47DB49B057E5777F8E /* StrapRecords.swift */; };
 		5B7BD8D8C901F355E64551D2 /* Records.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCEE63346D93464B1F952EDC /* Records.swift */; };
+		5D705FBB6762F2A7809932B6 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0BBB4AC3EC14EFDD59BEBE8 /* OnboardingView.swift */; };
 		5E8B210C214F131507BE1EF7 /* WeeklyChallenge.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0AD6B7676C0F6946813D43 /* WeeklyChallenge.swift */; };
 		613E0C7880EE18B0CAAB67AF /* SignalMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED55873E94D567DD3057A0B8 /* SignalMetrics.swift */; };
 		614DE10735F22292C028F79E /* SignalMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED55873E94D567DD3057A0B8 /* SignalMetrics.swift */; };
@@ -94,12 +95,14 @@
 		74CA7EC5E1F2F20A7FB0BB33 /* Motion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45176BCE0050319367AB67B5 /* Motion.swift */; };
 		7667AD96829CBB36CDFEF006 /* HeartRateMeasurement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC0E6C45D50C792F21446AE /* HeartRateMeasurement.swift */; };
 		777B0059D734BE6415BD30AF /* RecordTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D764468B99E127ADCC7F95C9 /* RecordTests.swift */; };
+		77A335A7480A94A1FFF9F582 /* Onboarding.swift in Sources */ = {isa = PBXBuildFile; fileRef = B777CDC3BB3EBF13B8F2876D /* Onboarding.swift */; };
 		79C7B601307A9639BC26AE2C /* SleepDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 313531F44CC590709C8B65B8 /* SleepDetailView.swift */; };
 		7FB9F7ED09C4A70C30226F2C /* WearableDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3210E1BA99273CBDA299380 /* WearableDevice.swift */; };
 		811FAE1AA47E91ADC244A636 /* Stamps.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD84AF0C02AA7B1908128E67 /* Stamps.swift */; };
 		82479C3C78878D868D8E4653 /* ChristmasArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8ADC21B03B0F7E05C9C464A /* ChristmasArt.swift */; };
 		8409A9EFE87B8D60A3DE2619 /* CourtView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E4809448E221C2A164DA3D2 /* CourtView.swift */; };
 		84744081AE36A6D6FF18118B /* Daylight.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56F822076E3BEAF1F7A105FE /* Daylight.swift */; };
+		858C4C3EBEAC0D8EFAE4AFE6 /* OnboardingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 072DD219FFC9C120C442215B /* OnboardingTests.swift */; };
 		862FC4243DEDAA0566F81D63 /* BoxBreathingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D00B14B74563A717130F7 /* BoxBreathingView.swift */; };
 		8641A7B63A1A04742C940E62 /* PulseWave.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ECD6C5203BE9A7543F07AB3 /* PulseWave.swift */; };
 		87A893A97AFEFFC889CB943A /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 901F9852D2B8443ADC955CC3 /* Theme.swift */; };
@@ -153,6 +156,7 @@
 		DFF86BF9535E16DCE0EB75DB /* StrainCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0735D48A80A6F1B0ADBA29DF /* StrainCard.swift */; };
 		E1299F8E5398FC89E8A1F8C6 /* BeastForms.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76670113A2633C1CC50AB248 /* BeastForms.swift */; };
 		E1BF19C92A625EEEFEA3B60D /* LanguageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0C6ECF89ED64C28F332EC9E /* LanguageTests.swift */; };
+		E264F4C4B29C50F6B39DE246 /* Onboarding.swift in Sources */ = {isa = PBXBuildFile; fileRef = B777CDC3BB3EBF13B8F2876D /* Onboarding.swift */; };
 		E4609315B68B44991AF6CACF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A24CB327B92F6D31E775E880 /* Assets.xcassets */; };
 		E68F9906645DF796ECB01066 /* Shared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AF55FA95850EDC11EBDB595 /* Shared.swift */; };
 		E6A6BB9FF605858FED1E96FE /* HeartCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B4384D4AF84E7973247D289 /* HeartCard.swift */; };
@@ -208,6 +212,7 @@
 		029946C9016E68BFF5330ACE /* HealthDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthDataProvider.swift; sourceTree = "<group>"; };
 		035752EE140CC5DF6FF3E1C7 /* MotionDataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionDataTests.swift; sourceTree = "<group>"; };
 		069869848C3229AEEA23AA59 /* WidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
+		072DD219FFC9C120C442215B /* OnboardingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingTests.swift; sourceTree = "<group>"; };
 		0735D48A80A6F1B0ADBA29DF /* StrainCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrainCard.swift; sourceTree = "<group>"; };
 		08D3CA670FCF6FF20D17DDBF /* BodySignalsCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BodySignalsCard.swift; sourceTree = "<group>"; };
 		0B1CC1BAD0517C3BE3DA4087 /* ChristmasScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChristmasScene.swift; sourceTree = "<group>"; };
@@ -296,7 +301,9 @@
 		AD062620D2BF4B72C97C8976 /* Sky.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sky.swift; sourceTree = "<group>"; };
 		AD84AF0C02AA7B1908128E67 /* Stamps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stamps.swift; sourceTree = "<group>"; };
 		B0C6ECF89ED64C28F332EC9E /* LanguageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageTests.swift; sourceTree = "<group>"; };
+		B777CDC3BB3EBF13B8F2876D /* Onboarding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Onboarding.swift; sourceTree = "<group>"; };
 		BAE5068BBBCC367A4EA8D9A7 /* Reminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminders.swift; sourceTree = "<group>"; };
+		C0BBB4AC3EC14EFDD59BEBE8 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		C3210E1BA99273CBDA299380 /* WearableDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WearableDevice.swift; sourceTree = "<group>"; };
 		C6A8D3EDCC79B15741AE06E4 /* LiveHeartRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveHeartRow.swift; sourceTree = "<group>"; };
 		C8EC7EBC05637EAECD8BDFBE /* HeartSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartSummary.swift; sourceTree = "<group>"; };
@@ -328,7 +335,7 @@
 		FCEE63346D93464B1F952EDC /* Records.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Records.swift; sourceTree = "<group>"; };
 		FD0AD6B7676C0F6946813D43 /* WeeklyChallenge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyChallenge.swift; sourceTree = "<group>"; };
 		FE2BC2F921EAB0BE38C0340C /* TrendTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrendTests.swift; sourceTree = "<group>"; };
-		"TEMP_41CED6A8-4117-48C3-91CD-4A2B1441A6A2" /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		"TEMP_2101E701-17C0-406C-8526-9397E324EC7A" /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -429,6 +436,7 @@
 				4B0E004277C9AD36E73138BB /* Language.swift */,
 				24D43DF5B9E1630C3B095144 /* Moves.swift */,
 				EBBF58FD0330F7289C813C45 /* NightVitals.swift */,
+				B777CDC3BB3EBF13B8F2876D /* Onboarding.swift */,
 				2E681FEC95A5F9F576437118 /* PlayerStats.swift */,
 				5ECD6C5203BE9A7543F07AB3 /* PulseWave.swift */,
 				FCEE63346D93464B1F952EDC /* Records.swift */,
@@ -473,6 +481,7 @@
 				C6A8D3EDCC79B15741AE06E4 /* LiveHeartRow.swift */,
 				304D4FCF410B826D9A252CD9 /* LiveSessionView.swift */,
 				45176BCE0050319367AB67B5 /* Motion.swift */,
+				C0BBB4AC3EC14EFDD59BEBE8 /* OnboardingView.swift */,
 				83E63C81BB1CA2465D6572FD /* PlanCard.swift */,
 				AA909295D06E11955E07101B /* PlayerHeader.swift */,
 				3C260B2A83B5662DD3EF88F8 /* PulseCheckView.swift */,
@@ -535,6 +544,7 @@
 				928801233DE5A367E2F0F632 /* MockAndReportTests.swift */,
 				035752EE140CC5DF6FF3E1C7 /* MotionDataTests.swift */,
 				457C52EBC41B6099E1856FAD /* MovesTests.swift */,
+				072DD219FFC9C120C442215B /* OnboardingTests.swift */,
 				34DA1A7BF6736D8995C3BDF1 /* OptimizationTests.swift */,
 				19C445E5DAF99D41B6D2AF96 /* PulseTests.swift */,
 				D764468B99E127ADCC7F95C9 /* RecordTests.swift */,
@@ -549,10 +559,10 @@
 			path = HelioHubTests;
 			sourceTree = "<group>";
 		};
-		"TEMP_AA8F4D7A-B5BE-4AF0-9A6A-34353BACE1E3" /* HelioHub */ = {
+		"TEMP_D0FAC46A-55FF-4116-AA34-7FDE9FB3A85F" /* HelioHub */ = {
 			isa = PBXGroup;
 			children = (
-				"TEMP_41CED6A8-4117-48C3-91CD-4A2B1441A6A2" /* Signing.xcconfig */,
+				"TEMP_2101E701-17C0-406C-8526-9397E324EC7A" /* Signing.xcconfig */,
 			);
 			path = HelioHub;
 			sourceTree = "<group>";
@@ -747,6 +757,8 @@
 				74CA7EC5E1F2F20A7FB0BB33 /* Motion.swift in Sources */,
 				0A83BF796E1E7C56F2B60A56 /* Moves.swift in Sources */,
 				2D0B58FD355F4B01704A593F /* NightVitals.swift in Sources */,
+				77A335A7480A94A1FFF9F582 /* Onboarding.swift in Sources */,
+				5D705FBB6762F2A7809932B6 /* OnboardingView.swift in Sources */,
 				51468876255531355B7E579D /* PlanCard.swift in Sources */,
 				40D4B36A829B5B94F55C3FD9 /* PlayerHeader.swift in Sources */,
 				923AFB28F1BE7EE8C7071A97 /* PlayerStats.swift in Sources */,
@@ -801,6 +813,7 @@
 				88941F72C83C3ABFD41E7464 /* MockAndReportTests.swift in Sources */,
 				D733DBAB1D216C5E09627FFE /* MotionDataTests.swift in Sources */,
 				C42A1C8BD0C27F5129BC68BD /* MovesTests.swift in Sources */,
+				858C4C3EBEAC0D8EFAE4AFE6 /* OnboardingTests.swift in Sources */,
 				C248EA95E198A21EB4F54154 /* OptimizationTests.swift in Sources */,
 				CCBF17C1628CD0E2F734AD24 /* PulseTests.swift in Sources */,
 				777B0059D734BE6415BD30AF /* RecordTests.swift in Sources */,
@@ -845,6 +858,7 @@
 				A97C96FF1D68223B68239A2F /* Motion.swift in Sources */,
 				E7DBEB0F8F141BA153EE166A /* Moves.swift in Sources */,
 				3F11D90F402D716CA9487BA3 /* NightVitals.swift in Sources */,
+				E264F4C4B29C50F6B39DE246 /* Onboarding.swift in Sources */,
 				A01A36AB69148DCCCD7F2402 /* PlayerStats.swift in Sources */,
 				099A39FBAA7A9FB044EC8BF3 /* PulseWave.swift in Sources */,
 				EDEBC846ECFA148662E04F0E /* Records.swift in Sources */,
@@ -922,7 +936,7 @@
 		};
 		82823D7EE14391DB9E8E7D80 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_41CED6A8-4117-48C3-91CD-4A2B1441A6A2" /* Signing.xcconfig */;
+			baseConfigurationReference = "TEMP_2101E701-17C0-406C-8526-9397E324EC7A" /* Signing.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -1034,7 +1048,7 @@
 		};
 		E4B025701320183136B7B8AA /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_41CED6A8-4117-48C3-91CD-4A2B1441A6A2" /* Signing.xcconfig */;
+			baseConfigurationReference = "TEMP_2101E701-17C0-406C-8526-9397E324EC7A" /* Signing.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;

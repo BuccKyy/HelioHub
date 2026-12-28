@@ -1,6 +1,8 @@
 name: test
 on:
-  push: {branches: [main]}
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**", ".github/FUNDING.yml"]
   pull_request:
 permissions: {contents: read}
 concurrency: {group: "${{ github.ref }}", cancel-in-progress: true}

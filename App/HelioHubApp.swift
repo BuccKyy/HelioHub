@@ -11,6 +11,7 @@ struct HelioHubApp: App {
 
     init() {
         Shared.migrate()  // trước khi StrapSync đọc tệp
+        Onboarding.prepare()
         Season.refresh()
         _strap = State(initialValue: StrapSync())
     }
@@ -33,6 +34,7 @@ struct RootView: View {
     @AppStorage("showsBeasts") private var showsBeasts = true
     @AppStorage("showsGreeting") private var showsGreeting = true
     @AppStorage("appLock") private var appLock = false
+    @AppStorage(Onboarding.key) private var needsOnboarding = false
     @AppStorage(Reminders.Kind.bed.key) private var remindsBed = false
     @AppStorage(Reminders.Kind.journal.key) private var remindsJournal = false
     @AppStorage(Reminders.Kind.expiry.key) private var remindsExpiry = false
@@ -45,7 +47,7 @@ struct RootView: View {
     @State private var greetingBeast: Beast? = Beast.allCases.randomElement()
 
     var body: some View {
-        tabs
+        content
             .id(isFestive)  // màu đổi cả bộ nên dựng lại mọi màn hình
             .ignoresSafeArea(.keyboard)  // bàn phím phủ lên thanh tab thay vì đẩy nó lên
             .background { Theme.paper.ignoresSafeArea() }  // mỗi tab đã có nền và tuyết riêng
@@ -77,9 +79,22 @@ struct RootView: View {
                 Reminders.schedule(bed: model.plan?.bed, hasLoggedToday: model.habits(on: model.today) != nil)
             }
             // Tải khi mở app, khi quay lại từ nền và khi đổi nguồn dữ liệu.
-            .task(id: Reload(source: model.source, active: scenePhase == .active)) {
+            .task(id: Reload(source: model.source, active: scenePhase == .active, isReady: !needsOnboarding)) {
                 await reloadLoop()
             }
+    }
+
+    @ViewBuilder private var content: some View {
+        if needsOnboarding {
+            OnboardingView {
+                greetingBeast = nil  // vừa được chào xong
+                tab = .home
+                needsOnboarding = false
+                if model.source == .live { live.resume() }
+            }
+        } else {
+            tabs
+        }
     }
 
     private var tabs: some View {
@@ -96,7 +111,7 @@ struct RootView: View {
     }
 
     @ViewBuilder private var greetingOverlay: some View {
-        if showsBeasts, showsGreeting, scenePhase == .active, (!appLock || isUnlocked), let beast = greetingBeast {
+        if !needsOnboarding, showsBeasts, showsGreeting, scenePhase == .active, (!appLock || isUnlocked), let beast = greetingBeast {
             BeastGreetingView(beast: beast, look: model.looks[beast] ?? Look()) {
                 withAnimation(.easeOut(duration: 0.35)) { greetingBeast = nil }
             }
@@ -105,7 +120,7 @@ struct RootView: View {
     }
 
     @ViewBuilder private var evolutionOverlay: some View {
-        if showsBeasts, let next = model.evolutions.first {
+        if !needsOnboarding, showsBeasts, let next = model.evolutions.first {
             EvolutionScene(evolution: next) { model.evolutions.removeFirst() }.id(next.id).transition(.opacity)
         }
     }
@@ -122,7 +137,7 @@ struct RootView: View {
         if scenePhase == .active {
             changeOutfit()
             live.onMinute = { LiveLog.add($0) }
-            live.resume()
+            if !needsOnboarding { live.resume() }  // iPhone hỏi Bluetooth ở đây, nên đợi hướng dẫn xong
             if appLock && !isUnlocked { authenticate() }
         } else if scenePhase == .background {
             live.suspend()
@@ -139,7 +154,7 @@ struct RootView: View {
     }
 
     private func reloadLoop() async {
-        guard scenePhase == .active else { return }
+        guard scenePhase == .active, !needsOnboarding else { return }
         // Lặp mỗi 3 phút khi app đang mở; mỗi lần đọc lại 14 ngày từ Apple Health nên không làm dày hơn. Kéo xuống để tải ngay.
         while !Task.isCancelled {
             await model.refresh()
@@ -209,6 +224,7 @@ struct RootView: View {
     private struct Reload: Equatable {
         let source: DataSource
         let active: Bool
+        let isReady: Bool
     }
 }
 
