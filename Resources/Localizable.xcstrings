@@ -17114,6 +17114,54 @@
           }
         }
       }
+    },
+    "Ủng hộ dự án": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support the project"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ủng hộ dự án"
+          }
+        }
+      }
+    },
+    "Helio Hub miễn phí và mã nguồn mở. Góp một ly cà phê trên Ko-fi để đạt mục tiêu $99/năm Apple Developer, đưa app lên TestFlight và App Store.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helio Hub is free and open-source. Buy a coffee on Ko-fi toward the $99/yr Apple Developer goal to bring it to TestFlight and the App Store."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helio Hub miễn phí và mã nguồn mở. Góp một ly cà phê trên Ko-fi để đạt mục tiêu $99/năm Apple Developer, đưa app lên TestFlight và App Store."
+          }
+        }
+      }
+    },
+    "Mời ly cà phê trên Ko-fi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buy me a coffee on Ko-fi"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mời ly cà phê trên Ko-fi"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -259,6 +259,17 @@
       </table>
     </section>
 
+    <section id="support">
+      <div class="section-head">
+        <h2>Support the $99 App Store Goal</h2>
+        <span>1-click tip right here · zero subscription</span>
+      </div>
+      <div class="card" style="padding:16px">
+        <p style="margin:0 0 12px;font-size:14px;color:var(--muted)">Helio Hub is free and open-source. Right now users must rebuild with Xcode every 7 days because there is no paid Apple Developer account yet. Chip in right below to bring Helio Hub to TestFlight &amp; the App Store:</p>
+        <iframe id="kofiframe" src="https://ko-fi.com/bucckyy/?hidefeed=true&amp;widget=true&amp;embed=true&amp;preview=true" style="border:none;width:100%;padding:4px;background:#f9f9f9;border-radius:10px" height="620" loading="lazy" title="Support Helio Hub on Ko-fi"></iframe>
+      </div>
+    </section>
+
     <footer>
       <span>Helio Hub · MIT License · Not affiliated with Amazfit or Zepp</span>
       <span><a href="https://github.com/BuccKyy/HelioHub">GitHub</a> · <a href="https://ko-fi.com/bucckyy" target="_blank" rel="noopener">Ko-fi ($99 App Store Goal)</a> · <a href="./privacy.html">Privacy Policy</a></span>
@@ -477,6 +488,17 @@
       ];
       renderAnalysis('14-day sample', sample);
     });
+  </script>
+  <script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"></script>
+  <script>
+    if (window.kofiWidgetOverlay) {
+      kofiWidgetOverlay.draw('bucckyy', {
+        'type': 'floating-chat',
+        'floating-chat.donateButton.text': 'Support $99 Goal',
+        'floating-chat.donateButton.background-color': '#C41E3A',
+        'floating-chat.donateButton.text-color': '#FFFFFF'
+      });
+    }
   </script>
 </body>
 </html>

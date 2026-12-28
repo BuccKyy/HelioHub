@@ -103,6 +103,10 @@ It checks every hour, and reinstalls when less than 3 days are left. If the app 
 
 </details>
 
+> **Want TestFlight & App Store instead of 7-day Xcode rebuilds?** Help fund the **$99/year Apple Developer Program** so everyone can install Helio Hub in 1 tap:
+>
+> <a href="https://ko-fi.com/bucckyy"><img src="https://storage.ko-fi.com/cdn/kofi3.png?v=3" height="36" alt="Buy Me a Coffee at ko-fi.com"></a>
+
 ## How it works
 
 ```mermaid
@@ -153,7 +157,9 @@ Not on iPhone? Try [unstrap](https://github.com/sayed0am/unstrap) for Android, [
 
 Helio Hub is free, open-source, and has zero subscriptions. Right now you have to build it with Xcode every 7 days because I don't have a paid Apple Developer account yet.
 
-If you'd like to help bring Helio Hub to **TestFlight and the App Store**, you can [buy me a coffee on Ko-fi](https://ko-fi.com/bucckyy) toward the **$99/year Apple Developer Program** goal.
+If you'd like to help bring Helio Hub to **TestFlight and the App Store** (**$99/year Apple Developer Program** goal):
+
+<a href="https://ko-fi.com/bucckyy"><img src="https://storage.ko-fi.com/cdn/kofi3.png?v=3" height="36" alt="Buy Me a Coffee at ko-fi.com"></a>
 
 [MIT licensed](LICENSE). Not affiliated with or endorsed by Amazfit, Zepp Health or Apple.
 

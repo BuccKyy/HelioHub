@@ -114,6 +114,20 @@ struct SettingsView: View {
                     .buttonStyle(.plain)
                     EmptyHint(text: String(localized: "Ảnh đại diện chỉ lưu cục bộ trên máy này và không sao lưu lên đám mây."))
                 }
+                EditorialSection(title: String(localized: "Ủng hộ dự án")) {
+                    HStack(alignment: .center, spacing: 14) {
+                        CherryArt(form: .golden, size: 44)
+                        EmptyHint(text: String(localized: "Helio Hub miễn phí và mã nguồn mở. Góp một ly cà phê trên Ko-fi để đạt mục tiêu $99/năm Apple Developer, đưa app lên TestFlight và App Store."))
+                    }
+                    if let url = URL(string: "https://ko-fi.com/bucckyy") {
+                        Link(destination: url) {
+                            Label(String(localized: "Mời ly cà phê trên Ko-fi"), systemImage: "cup.and.saucer.fill")
+                                .frame(maxWidth: .infinity)
+                                .boxed(true)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
             }
             .padding(.horizontal, 16).padding(.vertical, 16)
         }

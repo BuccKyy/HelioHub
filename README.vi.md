@@ -99,6 +99,10 @@ Mac kiểm tra mỗi giờ và cài lại khi còn dưới 3 ngày. Nếu lỡ h
 
 </details>
 
+> **Muốn cài 1 chạm qua TestFlight / App Store thay vì gia hạn Xcode mỗi 7 ngày?** Góp một ly cà phê cho mục tiêu **$99/năm Apple Developer Program**:
+>
+> <a href="https://ko-fi.com/bucckyy"><img src="https://storage.ko-fi.com/cdn/kofi3.png?v=3" height="36" alt="Ủng hộ trên Ko-fi"></a>
+
 ## Riêng tư
 
 - Dữ liệu nằm trên iPhone của bạn, và app chỉ đọc Apple Health.
@@ -128,7 +132,9 @@ Phần giao thức của vòng dựa trên [unstrap](https://github.com/sayed0am
 
 Helio Hub miễn phí, mã nguồn mở và không thu phí định kỳ. Hiện tại người dùng cần tự build qua Xcode mỗi 7 ngày vì dự án chưa có tài khoản Apple Developer trả phí.
 
-Nếu bạn muốn giúp đưa Helio Hub lên **TestFlight và App Store**, bạn có thể [mời mình một ly cà phê trên Ko-fi](https://ko-fi.com/bucckyy) cho mục tiêu **$99/năm Apple Developer Program**.
+Nếu bạn muốn giúp đưa Helio Hub lên **TestFlight và App Store** (mục tiêu **$99/năm Apple Developer Program**):
+
+<a href="https://ko-fi.com/bucckyy"><img src="https://storage.ko-fi.com/cdn/kofi3.png?v=3" height="36" alt="Ủng hộ trên Ko-fi"></a>
 
 Giấy phép [MIT](LICENSE). Dự án không thuộc và không được Amazfit, Zepp Health hay Apple bảo trợ.
 
