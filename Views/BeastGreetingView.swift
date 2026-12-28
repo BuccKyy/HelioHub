@@ -10,6 +10,7 @@ struct BeastGreetingView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var startedAt = Date()
     @State private var lineIndex = Int.random(in: 0..<3)
+    @State private var cherryForm = CherryForm.allCases.randomElement() ?? .twin
 
     private static let duration = 3.2
 
@@ -72,7 +73,8 @@ struct BeastGreetingView: View {
             Theme.background
             VStack(spacing: 20) {
                 if Season.isOn { KnitBand(pattern: .hem).padding(.horizontal, -20).padding(.top, -20) }
-                HStack {
+                HStack(spacing: 8) {
+                    CherryArt(form: cherryForm, size: 32)
                     GlyphScrambleText("GREET // \(beast.name.uppercased()) · \(Format.clock(startedAt))")
                         .font(.system(size: 11, weight: .semibold, design: .monospaced))
                         .foregroundStyle(Theme.muted)

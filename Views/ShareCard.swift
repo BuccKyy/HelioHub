@@ -11,7 +11,10 @@ struct ShareCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
-                Text("Helio Hub").fontWeight(.bold)
+                HStack(spacing: 6) {
+                    HandSketch(kind: .cherry, size: 20)
+                    Text("Helio Hub").fontWeight(.bold)
+                }
                 Spacer()
                 Text(report.day.formatted(.dateTime.day().month(.wide).year().locale(Language.locale))).foregroundStyle(Theme.muted)
             }
@@ -244,7 +247,10 @@ struct WeeklyDigestCard: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("HELIO HUB // TỔNG KẾT 7 NGÀY").font(.system(size: 13, weight: .bold, design: .monospaced))
+                    HStack(spacing: 6) {
+                        HandSketch(kind: .cherry, size: 20)
+                        Text("HELIO HUB // TỔNG KẾT 7 NGÀY").font(.system(size: 13, weight: .bold, design: .monospaced))
+                    }
                     Text(spanLabel).font(.system(size: 11, design: .monospaced)).foregroundStyle(Theme.muted)
                 }
                 Spacer()

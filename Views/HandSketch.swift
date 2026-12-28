@@ -12,6 +12,7 @@ struct HandSketch: View {
         case courtBall = 6
         case labChart = 7
         case localPhone = 8
+        case cherry = 9
     }
 
     let kind: Kind
@@ -32,6 +33,7 @@ struct HandSketch: View {
             case .courtBall: drawCourtBall(&ctx, &rng)
             case .labChart: drawLabChart(&ctx, &rng)
             case .localPhone: drawLocalPhone(&ctx, &rng)
+            case .cherry: drawCherry(&ctx, &rng)
             }
         }
         .frame(width: size, height: size)
@@ -394,6 +396,221 @@ struct HandSketch: View {
         ]
         sketchPoly(&ctx, roof, &rng, width: 1.85, fillPaper: true)
         hatch(&ctx, rect: CGRect(x: 42, y: 20, width: 16, height: 11), &rng, step: 3.3, opacity: 0.4)
+    }
+
+    /// Trái cherry đỏ chín mọng vẽ tay kiểu minh họa thực vật (nét mực + sắc đỏ ruby + cuống lá xanh olive).
+    private func drawCherry(_ ctx: inout GraphicsContext, _ rng: inout SketchRNG) {
+        let ruby = Color(light: 0xC92A3E, dark: 0xEE4C62)
+        let deepRuby = Color(light: 0x8F1827, dark: 0xB8253A)
+        let leafGreen = Color(light: 0x4E6D35, dark: 0x88B262)
+
+        groundShadow(&ctx, cx: 40, y: 69, halfW: 26, &rng)
+
+        // Cuống hai trái cherry uốn cong nối ở đỉnh
+        var leftStem = Path()
+        leftStem.move(to: CGPoint(x: 41, y: 12))
+        leftStem.addCurve(to: CGPoint(x: 26, y: 40), control1: CGPoint(x: 33, y: 20), control2: CGPoint(x: 27, y: 30))
+        ctx.stroke(leftStem, with: .color(leafGreen), style: pen(2.0))
+        sketchPath(&ctx, leftStem, &rng, width: 1.1)
+
+        var rightStem = Path()
+        rightStem.move(to: CGPoint(x: 41, y: 12))
+        rightStem.addCurve(to: CGPoint(x: 54, y: 42), control1: CGPoint(x: 49, y: 22), control2: CGPoint(x: 54, y: 31))
+        ctx.stroke(rightStem, with: .color(leafGreen), style: pen(2.0))
+        sketchPath(&ctx, rightStem, &rng, width: 1.1)
+
+        // Lá nhỏ xanh olive gắn ở cuống
+        var leaf = Path()
+        leaf.move(to: CGPoint(x: 41, y: 13))
+        leaf.addQuadCurve(to: CGPoint(x: 64, y: 16), control: CGPoint(x: 54, y: 7))
+        leaf.addQuadCurve(to: CGPoint(x: 41, y: 13), control: CGPoint(x: 53, y: 25))
+        ctx.fill(leaf, with: .color(leafGreen.opacity(0.85)))
+        sketchPath(&ctx, leaf, &rng, width: 1.35)
+        sketchLine(&ctx, CGPoint(x: 43, y: 14), CGPoint(x: 59, y: 16), &rng, width: 0.9, opacity: 0.65)
+
+        // Hai trái cherry đỏ (trái trước, phải sau nhẹ)
+        let berries: [(CGRect, CGPoint)] = [
+            (CGRect(x: 39, y: 40, width: 28, height: 27), CGPoint(x: 47, y: 47)),
+            (CGRect(x: 13, y: 38, width: 29, height: 28), CGPoint(x: 21, y: 45)),
+        ]
+        for (rect, shine) in berries {
+            let berry = Path(ellipseIn: rect)
+            ctx.fill(berry, with: .color(ruby))
+            // Bóng đỏ sậm góc dưới phải
+            var shade = Path()
+            shade.addArc(center: CGPoint(x: rect.midX, y: rect.midY), radius: rect.width * 0.45, startAngle: .degrees(10), endAngle: .degrees(110), clockwise: false)
+            ctx.stroke(shade, with: .color(deepRuby.opacity(0.65)), style: pen(3.2))
+            // Nét mực vẽ tay + gạch chéo bóng
+            sketchPath(&ctx, berry, &rng, width: 1.7)
+            hatch(&ctx, rect: CGRect(x: rect.midX + 1, y: rect.midY + 1, width: rect.width * 0.4, height: rect.height * 0.4), &rng, step: 3.3, opacity: 0.35)
+            // Điểm sáng bóng trên vỏ quả
+            var gleam = Path()
+            gleam.addEllipse(in: CGRect(x: shine.x, y: shine.y, width: 5.5, height: 3.4))
+            ctx.fill(gleam, with: .color(Color.white.opacity(0.85)))
+            ctx.fill(Path(ellipseIn: CGRect(x: shine.x + 6.5, y: shine.y + 2.5, width: 2.2, height: 2.2)), with: .color(Color.white.opacity(0.75)))
+        }
+    }
+}
+
+/// Nghi thức chạm trái cherry đỏ mỗi ngày ngay trên màn hình chính: hái cherry giữ chuỗi ngày và bung hạt sáng khi chạm.
+struct DailyCherryBar: View {
+    @AppStorage("cherryDays.v1") private var rawDays = ""
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var popCount = 0
+    @State private var isPopping = false
+    @State private var sparklePhase = 0.0
+
+    private static let notes = [
+        "Đỏ mọng, giữ nhịp đều cho hôm nay nhé.",
+        "Hai trái cherry sinh đôi — ngủ ngon và tập chất.",
+        "Một điểm nhấn nhỏ ngọt ngào mỗi lần mở app.",
+        "Nhịp tim khỏe, tinh thần tươi như cherry chín.",
+    ]
+
+    private var todayKey: String { DayKey.text(Date(), .current) }
+    private var pickedDays: Set<String> { Set(rawDays.split(separator: ",").map(String.init)) }
+    private var isPickedToday: Bool { pickedDays.contains(todayKey) }
+
+    private var streak: Int {
+        let cal = Calendar.current
+        let set = pickedDays
+        var count = 0
+        var cursor = cal.startOfDay(for: Date())
+        if !set.contains(DayKey.text(cursor, cal)) {
+            cursor = cal.date(byAdding: .day, value: -1, to: cursor) ?? cursor
+        }
+        while set.contains(DayKey.text(cursor, cal)) {
+            count += 1
+            guard let prev = cal.date(byAdding: .day, value: -1, to: cursor) else { break }
+            cursor = prev
+        }
+        return count
+    }
+
+    private var last7Keys: [(key: String, label: String)] {
+        let cal = Calendar.current
+        let today = cal.startOfDay(for: Date())
+        return (0..<7).reversed().map { back in
+            let d = cal.date(byAdding: .day, value: -back, to: today)!
+            return (DayKey.text(d, cal), d.formatted(.dateTime.weekday(.narrow).locale(Language.locale)))
+        }
+    }
+
+    var body: some View {
+        let activeForm = CherryForm.forStreak(streak)
+        return VStack(spacing: 10) {
+            Button(action: pickCherry) {
+                HStack(spacing: 12) {
+                    ZStack {
+                        if !reduceMotion && sparklePhase > 0 {
+                            CherrySparkles(progress: sparklePhase)
+                                .frame(width: 52, height: 52)
+                        }
+                        CherryArt(form: activeForm, size: 44)
+                            .scaleEffect(isPopping ? 1.22 : 1.0)
+                            .rotationEffect(.degrees(isPopping ? -10 : 0))
+                    }
+                    .frame(width: 46, height: 46)
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        HStack(spacing: 6) {
+                            Text(isPickedToday ? String(localized: "Đã hái cherry hôm nay") : String(localized: "Hái trái cherry hôm nay"))
+                                .font(.system(.subheadline, design: .serif, weight: .bold))
+                                .foregroundStyle(Theme.ink)
+                            Text(activeForm.title)
+                                .font(.system(size: 10, weight: .bold, design: .monospaced))
+                                .foregroundStyle(Color(light: 0xC92A3E, dark: 0xEE4C62))
+                                .padding(.horizontal, 5).padding(.vertical, 1.5)
+                                .overlay { Rectangle().strokeBorder(Color(light: 0xC92A3E, dark: 0xEE4C62).opacity(0.6), lineWidth: 0.8) }
+                        }
+                        Text(isPickedToday ? Self.notes[popCount % Self.notes.count] : String(localized: "Chạm để giữ chuỗi ngày cùng trái cherry đỏ"))
+                            .font(.caption)
+                            .foregroundStyle(Theme.muted)
+                            .lineLimit(1)
+                    }
+
+                    Spacer(minLength: 4)
+
+                    VStack(alignment: .trailing, spacing: 1) {
+                        Text("\(streak)")
+                            .font(.system(.headline, design: .monospaced, weight: .bold))
+                            .foregroundStyle(Color(light: 0xC92A3E, dark: 0xEE4C62))
+                        Text("ngày")
+                            .font(.caption2)
+                            .foregroundStyle(Theme.muted)
+                    }
+                    .monospacedDigit()
+                }
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .sensoryFeedback(.impact(weight: .medium), trigger: popCount)
+            .accessibilityLabel(isPickedToday ? String(localized: "Đã hái cherry hôm nay, chuỗi \(streak) ngày") : String(localized: "Hái trái cherry hôm nay"))
+
+            // Giỏ cherry 7 ngày gần nhất: ngày đã hái hiện trái cherry đỏ mọng, ngày chưa hái hiện nét phác mờ.
+            HStack(spacing: 4) {
+                ForEach(last7Keys, id: \.key) { item in
+                    let has = pickedDays.contains(item.key)
+                    VStack(spacing: 2) {
+                        CherryArt(form: has ? (item.key == todayKey ? activeForm : .single) : .single, size: 22, outlineOnly: !has)
+                        Text(item.label)
+                            .font(.system(size: 9, design: .monospaced))
+                            .foregroundStyle(has ? Theme.ink : Theme.muted)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+            }
+            .padding(.top, 2)
+        }
+        .padding(.horizontal, 12).padding(.vertical, 10)
+        .background(isPickedToday ? Color(light: 0xC92A3E, dark: 0xEE4C62).opacity(0.07) : .clear)
+        .overlay {
+            Rectangle().strokeBorder(
+                isPickedToday ? Color(light: 0xC92A3E, dark: 0xEE4C62).opacity(0.65) : Theme.line,
+                lineWidth: isPickedToday ? 1.2 : 1
+            )
+        }
+    }
+
+    private func pickCherry() {
+        var set = pickedDays
+        set.insert(todayKey)
+        // Giữ tối đa 180 ngày gần nhất để UserDefaults luôn gọn.
+        rawDays = set.sorted().suffix(180).joined(separator: ",")
+        popCount += 1
+        guard !reduceMotion else { return }
+        withAnimation(.spring(duration: 0.25, bounce: 0.55)) { isPopping = true }
+        sparklePhase = 0.01
+        withAnimation(.easeOut(duration: 0.55)) { sparklePhase = 1.0 }
+        Task {
+            try? await Task.sleep(for: .milliseconds(240))
+            withAnimation(.spring(duration: 0.35, bounce: 0.35)) { isPopping = false }
+            try? await Task.sleep(for: .milliseconds(360))
+            sparklePhase = 0
+        }
+    }
+}
+
+private struct CherrySparkles: View, Animatable {
+    var progress: Double
+    var animatableData: Double {
+        get { progress }
+        set { progress = newValue }
+    }
+
+    var body: some View {
+        Canvas { ctx, size in
+            let center = CGPoint(x: size.width / 2, y: size.height / 2)
+            let ruby = Color(light: 0xC92A3E, dark: 0xEE4C62)
+            for i in 0..<8 {
+                let a = Double(i) * .pi / 4.0 + 0.2
+                let r = 8.0 + progress * 16.0
+                let pt = CGPoint(x: center.x + cos(a) * r, y: center.y + sin(a) * r)
+                let s = max(0.5, (1.0 - progress) * 4.0)
+                ctx.fill(Path(CGRect(x: pt.x - s / 2, y: pt.y - s / 2, width: s, height: s)), with: .color(ruby.opacity(1.0 - progress)))
+            }
+        }
+        .allowsHitTesting(false)
     }
 }
 

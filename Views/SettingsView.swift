@@ -8,8 +8,9 @@ struct SettingsView: View {
     @AppStorage(Season.key, store: Shared.defaults) private var festive = true
     @AppStorage("showsBeasts") private var showsBeasts = true
     @AppStorage("appLock") private var appLock = false
+    @AppStorage(Onboarding.key) private var needsOnboarding = false
     @AppStorage("wearableDevice") private var wearableDevice = WearableDevice.helioStrap
-    @AppStorage("playerName") private var playerName = "DUC"
+    @AppStorage("playerName") private var playerName = ""
     @AppStorage("playerBuild") private var playerBuild = "Basketball Build"
     @AppStorage("avatarRevision") private var avatarRevision = 0
     @State private var avatarItem: PhotosPickerItem?
@@ -37,6 +38,8 @@ struct SettingsView: View {
                     EmptyHint(text: HealthKitProvider.isAvailable
                         ? wearableDevice.syncHint
                         : String(localized: "Thiết bị này không có Apple Health."))
+                    Button { needsOnboarding = true } label: { Text("Xem lại hướng dẫn").frame(maxWidth: .infinity).boxed() }
+                        .buttonStyle(.plain)
                 }
                 if model.source == .live, wearableDevice.supportsDirectStrap { StrapSection() }
                 EditorialSection(title: String(localized: "Giao diện")) {
@@ -82,14 +85,19 @@ struct SettingsView: View {
                     CountRow(label: String(localized: "Cấp độ nhân vật"), value: $model.level, range: 1...99)
                 }
                 EditorialSection(title: String(localized: "Hồ sơ nhân vật")) {
-                    TextField("Tên hiển thị", text: $playerName)
-                        .font(.subheadline)
-                        .padding(.horizontal, 12).frame(minHeight: 40)
-                        .overlay { Rectangle().strokeBorder(Theme.line) }
-                    TextField("Môn chính / Build", text: $playerBuild)
-                        .font(.subheadline)
-                        .padding(.horizontal, 12).frame(minHeight: 40)
-                        .overlay { Rectangle().strokeBorder(Theme.line) }
+                    HStack(spacing: 12) {
+                        CherryArt(form: .cluster, size: 44)
+                        VStack(spacing: 8) {
+                            TextField("Tên hiển thị", text: $playerName)
+                                .font(.subheadline)
+                                .padding(.horizontal, 12).frame(minHeight: 40)
+                                .overlay { Rectangle().strokeBorder(Theme.line) }
+                            TextField("Môn chính / Build", text: $playerBuild)
+                                .font(.subheadline)
+                                .padding(.horizontal, 12).frame(minHeight: 40)
+                                .overlay { Rectangle().strokeBorder(Theme.line) }
+                        }
+                    }
                     HStack(spacing: 8) {
                         PhotosPicker(selection: $avatarItem, matching: .images) {
                             Label("Chọn ảnh đại diện", systemImage: "photo").frame(maxWidth: .infinity).boxed()

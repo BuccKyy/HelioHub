@@ -11,7 +11,12 @@ struct RecoveryCard: View {
         StatCard(title: "Recovery", subtitle: "HP", icon: "heart.fill", color: Theme.recovery, beast: .phoenix, score: report.scores.recovery) {
             VStack(spacing: 8) {
                 PixelHeart(level: shown / 100, sloshing: sloshing, color: Theme.recovery)
-                BigNumber(value: report.scores.recovery.map { _ in shown }, size: 34)
+                HStack(spacing: 4) {
+                    BigNumber(value: report.scores.recovery.map { _ in shown }, size: 34)
+                    if let rec = report.scores.recovery, rec >= 67 {
+                        CherryArt(form: rec >= 85 ? .golden : .single, size: 22)
+                    }
+                }
             }
             .frame(height: 136)
             .frame(maxWidth: .infinity)

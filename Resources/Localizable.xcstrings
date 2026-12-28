@@ -1487,6 +1487,7 @@
       }
     },
     "Apple Health chưa có dữ liệu. Trong Zepp, bật đồng bộ Apple Health. Sau đó mở Sức khỏe → ảnh hồ sơ → Ứng dụng → Helio Hub và cho phép đọc.": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1503,6 +1504,7 @@
       }
     },
     "Apple Health chỉ được đọc và mọi phép tính chạy trên iPhone. Đổi quyền trong Sức khỏe → ảnh hồ sơ → Ứng dụng → Helio Hub.": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1727,6 +1729,7 @@
       }
     },
     "Bóng bàn": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1743,6 +1746,7 @@
       }
     },
     "Bóng chuyền": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1759,6 +1763,7 @@
       }
     },
     "Bóng chày": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1791,6 +1796,7 @@
       }
     },
     "Bóng đá": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1854,6 +1860,38 @@
         }
       }
     },
+    "Bước %lld/3": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step %lld of 3"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bước %lld/3"
+          }
+        }
+      }
+    },
+    "Bạn có thể xem app bằng dữ liệu mẫu trước, rồi đổi lại trong Cài đặt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can explore with sample data first and switch back in Settings."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn có thể xem app bằng dữ liệu mẫu trước, rồi đổi lại trong Cài đặt."
+          }
+        }
+      }
+    },
     "Bạn giữ nhịp đều từ đầu tới cuối.": {
       "localizations": {
         "en": {
@@ -1866,6 +1904,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bạn giữ nhịp đều từ đầu tới cuối."
+          }
+        }
+      }
+    },
+    "Bạn đang đeo gì?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What do you wear?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn đang đeo gì?"
           }
         }
       }
@@ -2318,6 +2372,54 @@
         }
       }
     },
+    "Cherry hoàng kim": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Golden Cherry"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cherry hoàng kim"
+          }
+        }
+      }
+    },
+    "Cherry sinh đôi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twin Cherries"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cherry sinh đôi"
+          }
+        }
+      }
+    },
+    "Cherry đơn": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Single Cherry"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cherry đơn"
+          }
+        }
+      }
+    },
     "Chi tiết lần đọc": {
       "localizations": {
         "en": {
@@ -2446,6 +2548,38 @@
         }
       }
     },
+    "Chuỗi 3 ngày liền": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3-day streak"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chuỗi 3 ngày liền"
+          }
+        }
+      }
+    },
+    "Chuỗi 7 ngày / Xanh": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7-day streak / Green"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chuỗi 7 ngày / Xanh"
+          }
+        }
+      }
+    },
     "Chuỗi Xanh": {
       "localizations": {
         "en": {
@@ -2543,6 +2677,7 @@
       }
     },
     "Chèo thuyền": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -2586,6 +2721,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chênh lệch"
+          }
+        }
+      }
+    },
+    "Chín mọng đầu ngày": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripe morning pick"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chín mọng đầu ngày"
+          }
+        }
+      }
+    },
+    "Chùm 3 cherry": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Triple Cluster"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chùm 3 cherry"
           }
         }
       }
@@ -3150,6 +3317,38 @@
         }
       }
     },
+    "Chưa thấy dữ liệu nào": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No data found yet"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa thấy dữ liệu nào"
+          }
+        }
+      }
+    },
+    "Chưa đọc được dữ liệu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t read your data"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa đọc được dữ liệu"
+          }
+        }
+      }
+    },
     "Chưa đủ": {
       "localizations": {
         "en": {
@@ -3262,6 +3461,22 @@
         }
       }
     },
+    "Chạm vào từng hình thái trái cherry để tương tác. Đã hái tổng cộng %lld ngày.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap each cherry form to interact. Picked %lld days total."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chạm vào từng hình thái trái cherry để tương tác. Đã hái tổng cộng %lld ngày."
+          }
+        }
+      }
+    },
     "Chạm đáy lúc %@, sau %@ kể từ khi lên giường. So số này với nhịp nghỉ Zepp gửi (%@) để kiểm tra chéo.": {
       "localizations": {
         "en": {
@@ -3290,6 +3505,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chạm để ghi"
+          }
+        }
+      }
+    },
+    "Chạm để giữ chuỗi ngày cùng trái cherry đỏ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to keep your daily red cherry streak"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chạm để giữ chuỗi ngày cùng trái cherry đỏ"
           }
         }
       }
@@ -3566,6 +3797,22 @@
         }
       }
     },
+    "Chỉ đọc giấc ngủ, nhịp tim, HRV, buổi tập và vận động. Không ghi gì vào Apple Health.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reads sleep, heart rate, HRV, workouts and activity. Never writes to Apple Health."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉ đọc giấc ngủ, nhịp tim, HRV, buổi tập và vận động. Không ghi gì vào Apple Health."
+          }
+        }
+      }
+    },
     "Chọc %@": {
       "localizations": {
         "en": {
@@ -3642,6 +3889,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chọn ảnh đại diện"
+          }
+        }
+      }
+    },
+    "Chớm nở nhẹ nhàng": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soft first bloom"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chớm nở nhẹ nhàng"
           }
         }
       }
@@ -4471,6 +4734,7 @@
       }
     },
     "Cầu lông": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -4918,6 +5182,22 @@
         }
       }
     },
+    "Dữ liệu ở lại trên iPhone. Không cần tài khoản, không có máy chủ.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your data stays on this iPhone. No account, no server."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dữ liệu ở lại trên iPhone. Không cần tài khoản, không có máy chủ."
+          }
+        }
+      }
+    },
     "Dự trữ tim đã dùng": {
       "localizations": {
         "en": {
@@ -5155,6 +5435,7 @@
       }
     },
     "Giãn cơ": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -5246,6 +5527,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Giấc ngủ, HRV, nhịp thở, nhiệt độ da và nhịp tim lấy từ vòng; phần nào vòng không có thì dùng Apple Health. Lần đọc đầu có thể mất vài phút, hãy để app mở. App chỉ đọc, không đổi cài đặt của vòng. Đừng hủy ghép vòng trong Zepp vì khóa sẽ mất hiệu lực."
+          }
+        }
+      }
+    },
+    "Giấc ngủ, hồi phục, vận động và năng lượng của bạn, mỗi thứ nuôi một con.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your sleep, recovery, activity and energy each raise one of them."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giấc ngủ, hồi phục, vận động và năng lượng của bạn, mỗi thứ nuôi một con."
           }
         }
       }
@@ -5810,6 +6107,22 @@
         }
       }
     },
+    "Hoa anh đào": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cherry Blossom"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoa anh đào"
+          }
+        }
+      }
+    },
     "Hào quang đang sáng. Nó tắt khi chuỗi đứt và sáng lại sau %lld ngày tốt liền nhau.": {
       "localizations": {
         "en": {
@@ -5834,6 +6147,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hào quang đang sáng. Nó tắt khi chuỗi đứt và sáng lại sau %lld ngày tốt liền nhau."
+          }
+        }
+      }
+    },
+    "Hái trái cherry hôm nay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick today's red cherry"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hái trái cherry hôm nay"
           }
         }
       }
@@ -6815,6 +7144,7 @@
       }
     },
     "Leo cầu thang": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -6831,6 +7161,7 @@
       }
     },
     "Leo núi": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -7183,6 +7514,7 @@
       }
     },
     "Máy elliptical": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -7498,6 +7830,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Một đêm lẻ thường không nói lên nhiều. App sẽ nhắc rõ hơn nếu đêm sau vẫn vậy."
+          }
+        }
+      }
+    },
+    "Mới có một phần dữ liệu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some of your data is in"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mới có một phần dữ liệu"
           }
         }
       }
@@ -7866,6 +8214,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "NHỊP NGHỈ"
+          }
+        }
+      }
+    },
+    "Ngay sau đây iPhone sẽ hỏi quyền. Mục nào không cho đọc thì điểm liên quan ghi Chưa có.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your iPhone asks for permission next. If you leave an item off, the scores that need it show No data."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngay sau đây iPhone sẽ hỏi quyền. Mục nào không cho đọc thì điểm liên quan ghi Chưa có."
           }
         }
       }
@@ -8303,6 +8667,7 @@
       }
     },
     "Nhảy": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -8319,6 +8684,7 @@
       }
     },
     "Nhảy dây": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -8926,6 +9292,22 @@
         }
       }
     },
+    "Nhịp đôi cân bằng": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balanced twin rhythm"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhịp đôi cân bằng"
+          }
+        }
+      }
+    },
     "Nhịp đều": {
       "localizations": {
         "en": {
@@ -9088,6 +9470,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nền %lld/%lld"
+          }
+        }
+      }
+    },
+    "Nối với Apple Health": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect Apple Health"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nối với Apple Health"
           }
         }
       }
@@ -9396,6 +9794,22 @@
         }
       }
     },
+    "Quay lại": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quay lại"
+          }
+        }
+      }
+    },
     "Quy": {
       "localizations": {
         "en": {
@@ -9445,6 +9859,7 @@
       }
     },
     "Quần vợt": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -9564,6 +9979,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recovery cao nhất"
+          }
+        }
+      }
+    },
+    "Recovery cần %lld ngày HRV hoặc nhịp nghỉ để có mốc so sánh. Điểm nào thiếu số thì ghi Chưa có, app không đoán.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recovery needs %lld days of HRV or resting heart rate for a baseline. A score without enough data shows No data. The app never guesses."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recovery cần %lld ngày HRV hoặc nhịp nghỉ để có mốc so sánh. Điểm nào thiếu số thì ghi Chưa có, app không đoán."
           }
         }
       }
@@ -10416,6 +10847,22 @@
         }
       }
     },
+    "Sống khỏe, bốn linh thú lớn lên": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live well, and four beasts grow"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sống khỏe, bốn linh thú lớn lên"
+          }
+        }
+      }
+    },
     "SỔ TEM KHOA HỌC": {
       "localizations": {
         "en": {
@@ -10524,6 +10971,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Theo nhịp tối đa %lld bpm, chỉnh trong Cài đặt. Vùng càng cao, Strain tăng càng nhanh."
+          }
+        }
+      }
+    },
+    "Thiết bị khác": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other device"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiết bị khác"
           }
         }
       }
@@ -11302,6 +11765,54 @@
         }
       }
     },
+    "Trong Garmin Connect, bật Kết nối với Apple Health. Sau đó mở Sức khỏe → ảnh hồ sơ → Ứng dụng → Helio Hub để cho phép đọc.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Garmin Connect, turn on Apple Health. Then open Health → your picture → Apps → Helio Hub and allow reading."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trong Garmin Connect, bật Kết nối với Apple Health. Sau đó mở Sức khỏe → ảnh hồ sơ → Ứng dụng → Helio Hub để cho phép đọc."
+          }
+        }
+      }
+    },
+    "Trong Garmin Connect, bật kết nối với Apple Health. Garmin chuyển số đo sang đó, rồi Helio Hub đọc.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Garmin Connect, turn on Apple Health. Garmin sends your data there, and Helio Hub reads it."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trong Garmin Connect, bật kết nối với Apple Health. Garmin chuyển số đo sang đó, rồi Helio Hub đọc."
+          }
+        }
+      }
+    },
+    "Trong Zepp, bật đồng bộ với Apple Health. Zepp chuyển số đo sang đó, rồi Helio Hub đọc.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Zepp, turn on Apple Health sync. Zepp sends your data there, and Helio Hub reads it."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trong Zepp, bật đồng bộ với Apple Health. Zepp chuyển số đo sang đó, rồi Helio Hub đọc."
+          }
+        }
+      }
+    },
     "Trong Zepp, mở mục tập, chọn môn rồi bấm bắt đầu.": {
       "localizations": {
         "en": {
@@ -11314,6 +11825,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trong Zepp, mở mục tập, chọn môn rồi bấm bắt đầu."
+          }
+        }
+      }
+    },
+    "Trong app Oura, bật Apple Health. Oura chuyển số đo sang đó, rồi Helio Hub đọc.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the Oura app, turn on Apple Health. Oura sends your data there, and Helio Hub reads it."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trong app Oura, bật Apple Health. Oura chuyển số đo sang đó, rồi Helio Hub đọc."
+          }
+        }
+      }
+    },
+    "Trong app Oura, bật tích hợp Apple Health. Sau đó mở Sức khỏe → ảnh hồ sơ → Ứng dụng → Helio Hub để cho phép đọc.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the Oura app, turn on Apple Health. Then open Health → your picture → Apps → Helio Hub and allow reading."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trong app Oura, bật tích hợp Apple Health. Sau đó mở Sức khỏe → ảnh hồ sơ → Ứng dụng → Helio Hub để cho phép đọc."
+          }
+        }
+      }
+    },
+    "Trong app của vòng hoặc đồng hồ, bật ghi sang Apple Health, rồi Helio Hub đọc từ đó.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In your band or watch app, turn on writing to Apple Health. Helio Hub reads from there."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trong app của vòng hoặc đồng hồ, bật ghi sang Apple Health, rồi Helio Hub đọc từ đó."
           }
         }
       }
@@ -12478,6 +13037,38 @@
         }
       }
     },
+    "Vào Helio Hub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Helio Hub"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vào Helio Hub"
+          }
+        }
+      }
+    },
+    "Vào app": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the app"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vào app"
+          }
+        }
+      }
+    },
     "Vào ngay →": {
       "localizations": {
         "en": {
@@ -12699,6 +13290,7 @@
       }
     },
     "Võ thuật": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -12758,6 +13350,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vùng dựa trên nhịp tối đa %lld bpm trong Cài đặt. Công thức 220 − tuổi có thể lệch hơn 10 nhịp ở từng người; mặc định của app theo Tanaka (2001), 208 − 0,7 × tuổi, cũng chỉ là ước tính. Nếu bạn từng đo được nhịp cao hơn khi gắng hết sức thì hãy dùng số đó."
+          }
+        }
+      }
+    },
+    "Vườn Cherry Đỏ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Red Cherry Garden"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vườn Cherry Đỏ"
           }
         }
       }
@@ -12906,6 +13514,22 @@
         }
       }
     },
+    "Xem bằng dữ liệu mẫu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explore with sample data"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xem bằng dữ liệu mẫu"
+          }
+        }
+      }
+    },
     "Xem chi tiết giấc ngủ": {
       "localizations": {
         "en": {
@@ -12986,6 +13610,22 @@
         }
       }
     },
+    "Xem lại hướng dẫn": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show the introduction again"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xem lại hướng dẫn"
+          }
+        }
+      }
+    },
     "Xem sóng mạch trực tiếp trong 60 giây rồi tính RMSSD. Tính năng thử nghiệm.": {
       "localizations": {
         "en": {
@@ -13014,6 +13654,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Xem tiến hóa"
+          }
+        }
+      }
+    },
+    "Xem trước bằng dữ liệu mẫu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview with sample data"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xem trước bằng dữ liệu mẫu"
           }
         }
       }
@@ -14665,6 +15321,22 @@
         }
       }
     },
+    "Đang đọc Apple Health": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading Apple Health"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang đọc Apple Health"
+          }
+        }
+      }
+    },
     "Đang đọc các buổi tập": {
       "localizations": {
         "en": {
@@ -14757,6 +15429,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đang ở %lld. %@"
+          }
+        }
+      }
+    },
+    "Đeo Apple Watch khi ngủ và khi tập. Số đo tự vào Apple Health, rồi Helio Hub đọc.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wear your Apple Watch for sleep and workouts. Its data goes to Apple Health, and Helio Hub reads it."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đeo Apple Watch khi ngủ và khi tập. Số đo tự vào Apple Health, rồi Helio Hub đọc."
+          }
+        }
+      }
+    },
+    "Đeo Apple Watch khi ngủ và tập luyện. Mở Sức khỏe → ảnh hồ sơ → Ứng dụng → Helio Hub và bật quyền đọc để app tự đồng bộ.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wear your Apple Watch for sleep and workouts. Open Health → your picture → Apps → Helio Hub and allow reading so the app can sync."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đeo Apple Watch khi ngủ và tập luyện. Mở Sức khỏe → ảnh hồ sơ → Ứng dụng → Helio Hub và bật quyền đọc để app tự đồng bộ."
           }
         }
       }
@@ -15033,6 +15737,38 @@
         }
       }
     },
+    "Đã hái cherry hôm nay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picked today's cherry"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã hái cherry hôm nay"
+          }
+        }
+      }
+    },
+    "Đã hái cherry hôm nay, chuỗi %lld ngày": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picked today's cherry, %lld-day streak"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã hái cherry hôm nay, chuỗi %lld ngày"
+          }
+        }
+      }
+    },
     "Đã hạ sau 1 phút": {
       "localizations": {
         "en": {
@@ -15093,6 +15829,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đã lưu khóa, chưa đọc lần nào"
+          }
+        }
+      }
+    },
+    "Đã nhận cherry nhật ký cho ngày này.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earned today's journal cherry."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã nhận cherry nhật ký cho ngày này."
           }
         }
       }
@@ -15205,6 +15957,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đã đặt lại mốc đọc loại %u"
+          }
+        }
+      }
+    },
+    "Đã đọc được dữ liệu của bạn": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your data is in"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã đọc được dữ liệu của bạn"
           }
         }
       }
@@ -15529,6 +16297,22 @@
         }
       }
     },
+    "Đảm bảo ứng dụng của vòng/đồng hồ đã bật ghi sang Apple Health, rồi cấp quyền đọc cho Helio Hub trong ứng dụng Sức khỏe.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make sure your band or watch app writes to Apple Health, then allow Helio Hub to read in the Health app."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đảm bảo ứng dụng của vòng/đồng hồ đã bật ghi sang Apple Health, rồi cấp quyền đọc cho Helio Hub trong ứng dụng Sức khỏe."
+          }
+        }
+      }
+    },
     "Đậm: %@ · Mờ: %@": {
       "localizations": {
         "en": {
@@ -15733,6 +16517,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đỉnh phiên"
+          }
+        }
+      }
+    },
+    "Đọc lại": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read again"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc lại"
           }
         }
       }

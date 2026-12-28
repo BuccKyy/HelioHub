@@ -22,6 +22,17 @@ struct JournalView: View {
                 }
                 .padding(.top, 8)
                 strip
+                if model.habits(on: day) != nil {
+                    HStack(spacing: 10) {
+                        HandSketch(kind: .cherry, size: 30)
+                        Text("Đã nhận cherry nhật ký cho ngày này.")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(Color(light: 0xC92A3E, dark: 0xEE4C62))
+                        Spacer()
+                    }
+                    .padding(.horizontal, 12).padding(.vertical, 6)
+                    .overlay { Rectangle().strokeBorder(Color(light: 0xC92A3E, dark: 0xEE4C62).opacity(0.5)) }
+                }
                 form
                 results
                 if model.journal.count > 0 {

@@ -23,7 +23,7 @@ struct RecordsView: View {
     @Environment(DashboardViewModel.self) private var model
     @Environment(\.looks) private var looks
     @Environment(\.showsBeasts) private var showsBeasts
-    @AppStorage("playerName") private var playerName = "DUC"
+    @AppStorage("playerName") private var playerName = ""
     @State private var rivalLink = ""
     @State private var rival: WeeklyChallenge?
     @State private var linkError: String?
@@ -36,6 +36,7 @@ struct RecordsView: View {
                 Statement(head: known.isEmpty ? String(localized: "Chưa có kỷ lục.") : String(localized: "\(known.count) kỷ lục của bạn."), rest: String(localized: "Phá được cái nào thì tứ linh nhảy mừng trên sân."))
                 VStack(spacing: 0) { ForEach(RecordKind.allCases) { row($0) } }
                 stampBook(stamps)
+                CherryCollectionGrid()
                 weeklyDuel
                 EmptyHint(text: String(localized: "Kỷ lục chỉ tính từ những ngày app đã đọc được. Cần ít nhất \(Records.minDays) ngày có số thì app mới báo phá kỷ lục. HRV phải có từ 3 mẫu trong đêm. Strain cao nhất là ngày nặng nhất, không phải mục tiêu để vượt."))
             }
@@ -121,7 +122,7 @@ struct RecordsView: View {
     private var weeklyDuel: some View {
         let hero = Beast.allCases.max { (looks[$0]?.form ?? 0) < (looks[$1]?.form ?? 0) } ?? .phoenix
         let me = WeeklyChallenge.make(
-            name: playerName,
+            name: playerName.isEmpty ? "HELIO" : playerName,
             beast: hero,
             form: looks[hero]?.form ?? 0,
             reports: model.reports,

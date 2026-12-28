@@ -54,6 +54,7 @@ struct PlayerHeader: View {
             .font(.footnote)
             .lineLimit(1)
             ExpBar(report: report)
+            if isToday { DailyCherryBar() }
         }
         .padding(.top, 8)
     }

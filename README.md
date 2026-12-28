@@ -6,9 +6,10 @@
 <img src="https://img.shields.io/badge/Swift-SwiftUI%20%2B%20SceneKit-E5522B" alt="Built with SwiftUI and SceneKit">
 <img src="https://img.shields.io/badge/dependencies-0-74A83F" alt="No dependencies">
 <img src="https://img.shields.io/badge/license-MIT-3C8FD6" alt="MIT license">
+<a href="https://ko-fi.com/bucckyy"><img src="https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-FF5E5B?logo=ko-fi&logoColor=white" alt="Support on Ko-fi"></a>
 </p>
 
-<p align="center">English · <a href="README.vi.md">Tiếng Việt</a></p>
+<p align="center">English · <a href="README.vi.md">Tiếng Việt</a> · <a href="https://bucckyy.github.io/HelioHub/">Free Web Tools</a></p>
 
 **Health apps give you charts. This one gives you a dragon.**
 
@@ -147,6 +148,12 @@ Run `tools/test.sh` before a pull request. The project file is generated: edit `
 The strap protocol code stands on [unstrap](https://github.com/sayed0am/unstrap) and [helio-strap-protocol](https://github.com/aamikus/helio-strap-protocol). See [THIRD_PARTY.md](THIRD_PARTY.md).
 
 Not on iPhone? Try [unstrap](https://github.com/sayed0am/unstrap) for Android, [HelioBar](https://github.com/TirthCodes/HelioBar) for the Mac menu bar, or [ha-amazfit-helio-ble](https://github.com/ciaran-png/ha-amazfit-helio-ble) for Home Assistant.
+
+## Support
+
+Helio Hub is free, open-source, and has zero subscriptions. Right now you have to build it with Xcode every 7 days because I don't have a paid Apple Developer account yet.
+
+If you'd like to help bring Helio Hub to **TestFlight and the App Store**, you can [buy me a coffee on Ko-fi](https://ko-fi.com/bucckyy) toward the **$99/year Apple Developer Program** goal.
 
 [MIT licensed](LICENSE). Not affiliated with or endorsed by Amazfit, Zepp Health or Apple.
 

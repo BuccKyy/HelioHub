@@ -21,6 +21,7 @@
 		111C8EB37F2AB39D18FD8854 /* Scoring.swift in Sources */ = {isa = PBXBuildFile; fileRef = 585797F366F6AA3D0C1E8172 /* Scoring.swift */; };
 		14E89B49B5AFDD714D8F6D8D /* ScoringTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E3FD7C2A48B88AB874E180B /* ScoringTests.swift */; };
 		18C3BE8AD89ECFEE9AE0771E /* StrapChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1056E6A255CBFE5EE248AA5 /* StrapChannel.swift */; };
+		19B93151D2A3C9E9C878A89F /* CherryArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = A426565F1F232C49ABD5EA21 /* CherryArt.swift */; };
 		1AB3D6A08127E52CCCDD3FBD /* WearableDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3210E1BA99273CBDA299380 /* WearableDevice.swift */; };
 		1C829DA71093C91CB1754683 /* TrendsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19ABDFB3E24143FBA5E6BBEC /* TrendsView.swift */; };
 		1E26AC316EE9454276186696 /* TrainingSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9E8BF32C1FA9054CF5C8EDF /* TrainingSession.swift */; };
@@ -286,6 +287,7 @@
 		A11D00B14B74563A717130F7 /* BoxBreathingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoxBreathingView.swift; sourceTree = "<group>"; };
 		A24CB327B92F6D31E775E880 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A2F902BE3C1FC24BD420F66C /* Spin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Spin.swift; sourceTree = "<group>"; };
+		A426565F1F232C49ABD5EA21 /* CherryArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CherryArt.swift; sourceTree = "<group>"; };
 		A88501EE9D6EB68F37B215A9 /* BeastEvolution.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeastEvolution.swift; sourceTree = "<group>"; };
 		A929779E09C7C25172863082 /* Journal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Journal.swift; sourceTree = "<group>"; };
 		A9E8BF32C1FA9054CF5C8EDF /* TrainingSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingSession.swift; sourceTree = "<group>"; };
@@ -326,7 +328,7 @@
 		FCEE63346D93464B1F952EDC /* Records.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Records.swift; sourceTree = "<group>"; };
 		FD0AD6B7676C0F6946813D43 /* WeeklyChallenge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyChallenge.swift; sourceTree = "<group>"; };
 		FE2BC2F921EAB0BE38C0340C /* TrendTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrendTests.swift; sourceTree = "<group>"; };
-		"TEMP_32BB76D8-4030-4DBE-9CEE-2611CBCF0D36" /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		"TEMP_41CED6A8-4117-48C3-91CD-4A2B1441A6A2" /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -454,6 +456,7 @@
 				2BEAEFA0D2D0B9D74C657A49 /* BeastStage.swift */,
 				08D3CA670FCF6FF20D17DDBF /* BodySignalsCard.swift */,
 				A11D00B14B74563A717130F7 /* BoxBreathingView.swift */,
+				A426565F1F232C49ABD5EA21 /* CherryArt.swift */,
 				F8ADC21B03B0F7E05C9C464A /* ChristmasArt.swift */,
 				0B1CC1BAD0517C3BE3DA4087 /* ChristmasScene.swift */,
 				4E4809448E221C2A164DA3D2 /* CourtView.swift */,
@@ -546,10 +549,10 @@
 			path = HelioHubTests;
 			sourceTree = "<group>";
 		};
-		"TEMP_E07C01F4-5071-4E63-A0D4-3FF8618AAD1F" /* HelioHub */ = {
+		"TEMP_AA8F4D7A-B5BE-4AF0-9A6A-34353BACE1E3" /* HelioHub */ = {
 			isa = PBXGroup;
 			children = (
-				"TEMP_32BB76D8-4030-4DBE-9CEE-2611CBCF0D36" /* Signing.xcconfig */,
+				"TEMP_41CED6A8-4117-48C3-91CD-4A2B1441A6A2" /* Signing.xcconfig */,
 			);
 			path = HelioHub;
 			sourceTree = "<group>";
@@ -704,6 +707,7 @@
 				445F9053EA0DC13895D88CFB /* BodySignals.swift in Sources */,
 				DBDD2017E0A8455CBA5E20D9 /* BodySignalsCard.swift in Sources */,
 				862FC4243DEDAA0566F81D63 /* BoxBreathingView.swift in Sources */,
+				19B93151D2A3C9E9C878A89F /* CherryArt.swift in Sources */,
 				53FA9E94D5EF05A267DD0E99 /* ChristmasArt.swift in Sources */,
 				420B14EFDDCB6EC3F62F8C6F /* ChristmasScene.swift in Sources */,
 				8409A9EFE87B8D60A3DE2619 /* CourtView.swift in Sources */,
@@ -918,7 +922,7 @@
 		};
 		82823D7EE14391DB9E8E7D80 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_32BB76D8-4030-4DBE-9CEE-2611CBCF0D36" /* Signing.xcconfig */;
+			baseConfigurationReference = "TEMP_41CED6A8-4117-48C3-91CD-4A2B1441A6A2" /* Signing.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -1030,7 +1034,7 @@
 		};
 		E4B025701320183136B7B8AA /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_32BB76D8-4030-4DBE-9CEE-2611CBCF0D36" /* Signing.xcconfig */;
+			baseConfigurationReference = "TEMP_41CED6A8-4117-48C3-91CD-4A2B1441A6A2" /* Signing.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;

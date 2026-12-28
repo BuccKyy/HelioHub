@@ -20,7 +20,12 @@ struct SleepCard: View {
                     .accessibilityLabel("\(Int((report.scores.sleep ?? 0).rounded())) trên 100")
                     Spacer()
                     VStack(alignment: .trailing, spacing: 2) {
-                        Text(Format.duration(sleep.asleepMinutes)).font(.headline)
+                        HStack(spacing: 4) {
+                            if (report.scores.sleep ?? 0) >= 80 {
+                                CherryArt(form: .blossom, size: 20)
+                            }
+                            Text(Format.duration(sleep.asleepMinutes)).font(.headline)
+                        }
                         Text("\(Format.clock(sleep.bedtime)) – \(Format.clock(sleep.wake))")
                             .font(.footnote).foregroundStyle(Theme.muted)
                     }

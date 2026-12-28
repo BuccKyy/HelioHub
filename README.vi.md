@@ -1,6 +1,13 @@
 <p align="center"><img src="docs/images/banner.svg" alt="Helio Hub, app iPhone mã nguồn mở cho vòng Amazfit Helio Strap"></p>
 
-<p align="center"><a href="README.md">English</a> · Tiếng Việt</p>
+<p align="center">
+<a href="https://github.com/BuccKyy/HelioHub/actions/workflows/test.yml"><img src="https://github.com/BuccKyy/HelioHub/actions/workflows/test.yml/badge.svg" alt="Trạng thái test"></a>
+<img src="https://img.shields.io/badge/iOS-17%2B-14110E" alt="iOS 17 trở lên">
+<img src="https://img.shields.io/badge/license-MIT-3C8FD6" alt="Giấy phép MIT">
+<a href="https://ko-fi.com/bucckyy"><img src="https://img.shields.io/badge/Ko--fi-M%E1%BB%9Di%20m%E1%BB%99t%20ly%20c%C3%A0%20ph%C3%AA-FF5E5B?logo=ko-fi&logoColor=white" alt="Ủng hộ trên Ko-fi"></a>
+</p>
+
+<p align="center"><a href="README.md">English</a> · Tiếng Việt · <a href="https://bucckyy.github.io/HelioHub/">Công cụ web miễn phí</a></p>
 
 **App sức khỏe nào cũng cho bạn biểu đồ. App này cho bạn một con rồng.**
 
@@ -116,6 +123,12 @@ Chạy `tools/test.sh` trước khi gửi pull request. File dự án được s
 ## Cảm ơn
 
 Phần giao thức của vòng dựa trên [unstrap](https://github.com/sayed0am/unstrap) và [helio-strap-protocol](https://github.com/aamikus/helio-strap-protocol), xem [THIRD_PARTY.md](THIRD_PARTY.md).
+
+## Ủng hộ
+
+Helio Hub miễn phí, mã nguồn mở và không thu phí định kỳ. Hiện tại người dùng cần tự build qua Xcode mỗi 7 ngày vì dự án chưa có tài khoản Apple Developer trả phí.
+
+Nếu bạn muốn giúp đưa Helio Hub lên **TestFlight và App Store**, bạn có thể [mời mình một ly cà phê trên Ko-fi](https://ko-fi.com/bucckyy) cho mục tiêu **$99/năm Apple Developer Program**.
 
 Giấy phép [MIT](LICENSE). Dự án không thuộc và không được Amazfit, Zepp Health hay Apple bảo trợ.
 
