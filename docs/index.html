@@ -10,14 +10,19 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bucckyy.github.io/HelioHub/">
   <style>
+    /* Hallmark · v2.0.0 | theme: editorial-paper (custom) | signature: interactive 4-guardian showcase + 3D arena stage */
+    /* critique: replaces wall-of-text hero and clipped third-party Ko-fi iframe with real product visuals, interactive beast switcher, and a zero-clip native floating support pill */
     :root {
       color-scheme: light;
       --paper: #F5F0E3;
+      --surface: #EDE6D4;
       --ink: #181613;
-      --muted: #5E564C;
-      --track: #E6DFCE;
-      --line: #CEC5B2;
-      --slab: #0E0C0A;
+      --muted: #5A5247;
+      --track: #E3DBCA;
+      --line: #CFC6B2;
+      --cherry: #B91C36;
+      --cherry-hover: #99152B;
+      --cherry-ink: #FFFDF8;
       --recovery: #4E6D35;
       --strain: #B8532F;
       --sleep: #5B56A6;
@@ -25,6 +30,7 @@
       --heart: #B03A66;
       --amber: #9A6410;
       --butter: #FCEB78;
+      --kofi-frame: #F9F9F9;
       --font-serif: "New York", "Iowan Old Style", Georgia, serif;
       --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
@@ -32,140 +38,350 @@
     :root[data-theme="dark"] {
       color-scheme: dark;
       --paper: #14110E;
+      --surface: #1D1814;
       --ink: #FAF3E8;
       --muted: #B3AAA0;
       --track: #2A241E;
       --line: #3D352D;
+      --cherry: #D42C48;
+      --cherry-hover: #E0455F;
+      --cherry-ink: #FFFDF8;
       --recovery: #9DBB73;
       --strain: #E08A6A;
       --sleep: #A5A0E6;
       --energy: #74ACDE;
       --heart: #F47BA8;
       --amber: #E5B254;
+      --kofi-frame: #F9F9F9;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { overflow-x: clip; background: var(--paper); color: var(--ink); font-family: var(--font-sans); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    html, body {
+      overflow-x: clip;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
     body {
       background-image: radial-gradient(color-mix(in srgb, var(--ink) 5%, transparent) 0.7px, transparent 0.7px);
       background-size: 22px 22px;
     }
-    ::selection { background: var(--butter); color: #181613; }
+    ::selection { background: var(--butter); color: var(--ink); }
     :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
     a { color: inherit; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 24px 20px 72px; }
-    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--ink); padding-bottom: 14px; margin-bottom: 36px; }
-    .brand { font-family: var(--font-mono); font-weight: 700; font-size: 14px; letter-spacing: 0.04em; text-decoration: none; }
-    .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    img { display: block; max-width: 100%; height: auto; }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 20px 24px 96px; }
+
+    /* Header */
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 32px;
+    }
+    .brand {
+      font-family: var(--font-serif); font-weight: 700; font-size: 22px;
+      letter-spacing: -0.02em; text-decoration: none;
+    }
+    .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .nav-link {
+      display: inline-flex; align-items: center; min-height: 38px; padding: 0 10px;
+      font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none;
+    }
+    .nav-link:hover { color: var(--ink); }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      min-height: 40px; padding: 0 14px; border: 1px solid var(--ink);
-      background: transparent; color: var(--ink); font-family: var(--font-mono);
-      font-size: 12px; font-weight: 600; text-decoration: none; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 40px; padding: 0 15px; border: 1px solid var(--ink);
+      background: transparent; color: var(--ink); font-family: var(--font-sans);
+      font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, opacity 140ms ease;
     }
     .btn:hover { background: var(--ink); color: var(--paper); }
     .btn.primary { background: var(--ink); color: var(--paper); }
     .btn.primary:hover { opacity: 0.86; }
+    .btn.cherry { background: var(--cherry); color: var(--cherry-ink); border-color: var(--cherry); }
+    .btn.cherry:hover { background: var(--cherry-hover); border-color: var(--cherry-hover); color: var(--cherry-ink); }
+
+    /* Hero + Signature Visual Stage */
+    .hero { display: grid; gap: 16px; margin-bottom: 32px; }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(36px, 5.4vw, 62px);
+      line-height: 1.03;
+      letter-spacing: -0.03em;
+      max-width: 16ch;
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+    .hero-sub { font-size: 17px; color: var(--muted); max-width: 58ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px; }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 56px;
+    }
+    @media (max-width: 820px) {
+      .stage-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .stage-frame {
+      border: 1px solid var(--ink);
+      background: var(--surface);
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+    }
+    .stage-media {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .stage-caption {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Interactive 4-Guardian Switcher */
+    .guardian-panel {
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+    .guardian-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .guardian-tab {
+      display: grid;
+      justify-items: center;
+      gap: 4px;
+      padding: 8px 4px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .guardian-tab img { width: 40px; height: 40px; object-fit: contain; }
+    .guardian-tab[aria-selected="true"] {
+      border-color: var(--ink);
+      background: var(--surface);
+    }
+    .guardian-preview {
+      display: grid;
+      grid-template-columns: minmax(0, 118px) minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+    }
+    .guardian-shot {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .guardian-meta h3 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+    .guardian-meta p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .guardian-rule {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink);
+      background: var(--surface);
+      padding: 6px 8px;
+      border-left: 3px solid var(--cherry);
+    }
+
+    /* Widget Showcase Band */
+    .widget-band {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+      border-top: 1px solid var(--ink);
+      padding: 32px 0 48px;
+    }
+    @media (max-width: 780px) {
+      .widget-band { grid-template-columns: minmax(0, 1fr); }
+    }
+    .widget-band h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3vw, 32px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .widget-band p { font-size: 15px; color: var(--muted); max-width: 48ch; margin-bottom: 14px; }
+    .widget-media { border: 1px solid var(--ink); background: var(--surface); padding: 8px; }
+
+    /* Sections & Tools */
     .double-frame { position: relative; border: 1px solid var(--ink); background: var(--paper); padding: 22px; }
-    .double-frame::after { content: ""; position: absolute; inset: 3px; border: 1px solid var(--ink); pointer-events: none; }
-    .taped {
-      position: relative; display: inline-block; background: var(--butter); color: #181613;
-      border: 1px solid rgba(24,22,19,0.85); padding: 6px 12px; font-family: var(--font-mono);
-      font-size: 12px; font-weight: 700; transform: rotate(-1.2deg);
+    .section-head {
+      border-top: 1px solid var(--ink); padding-top: 20px; margin-bottom: 20px;
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px;
     }
-    .taped::before {
-      content: ""; position: absolute; top: -6px; left: 50%; width: 34px; height: 10px;
-      transform: translateX(-50%); background: rgba(212,204,184,0.7); border: 0.5px solid rgba(24,22,19,0.2);
-    }
-    .hero { display: grid; gap: 22px; margin-bottom: 48px; }
-    .hero h1 { font-family: var(--font-serif); font-size: clamp(32px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.025em; max-width: 18ch; }
-    .hero p.lead { font-size: 17px; color: var(--muted); max-width: 62ch; }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 4px; }
-    .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 52px; }
-    .pillar { border-top: 1px solid var(--ink); padding-top: 14px; }
-    .pillar h3 { font-family: var(--font-serif); font-size: 18px; margin-bottom: 6px; }
-    .pillar p { font-size: 14px; color: var(--muted); }
-    .section-head { border-top: 1px solid var(--ink); padding-top: 18px; margin-bottom: 20px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
-    .section-head h2 { font-family: var(--font-serif); font-size: clamp(24px, 3.5vw, 32px); letter-spacing: -0.02em; }
-    .section-head span { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-    .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; margin-bottom: 52px; }
+    .section-head h2 { font-family: var(--font-serif); font-size: clamp(24px, 3.2vw, 32px); letter-spacing: -0.02em; }
+    .section-head span { font-size: 14px; color: var(--muted); }
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; margin-bottom: 28px; }
     .field { display: grid; gap: 6px; margin-bottom: 14px; }
-    .field label { font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; font-family: var(--font-mono); }
+    .field label { font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
     .field input, .field select {
       width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--line);
       background: var(--paper); color: var(--ink); font-family: var(--font-mono); font-size: 15px;
     }
-    .seg { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 16px; }
+    .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 16px; }
     .seg button {
       min-height: 40px; border: 1px solid var(--ink); margin-left: -1px; background: transparent;
-      color: var(--ink); font-family: var(--font-mono); font-size: 12px; font-weight: 600; cursor: pointer;
+      color: var(--ink); font-family: var(--font-sans); font-size: 13px; font-weight: 600; cursor: pointer;
     }
     .seg button:first-child { margin-left: 0; }
     .seg button.active { background: var(--ink); color: var(--paper); }
     .zone-list { display: grid; gap: 10px; margin-top: 14px; }
-    .zone-row { display: grid; grid-template-columns: 76px 1fr 94px; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; }
+    .zone-row { display: grid; grid-template-columns: 76px 1fr 94px; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
     .bar-track { height: 10px; background: var(--track); position: relative; }
     .bar-fill { height: 100%; }
-    .result-box { border: 1px solid var(--line); padding: 14px; margin-top: 14px; display: grid; gap: 6px; }
+    .result-box { border: 1px solid var(--line); background: var(--surface); padding: 14px; margin-top: 14px; display: grid; gap: 6px; }
     .big-clock { font-family: var(--font-mono); font-size: 38px; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; }
-    .muted { color: var(--muted); font-size: 13px; }
-    .compare { width: 100%; border-collapse: collapse; margin-bottom: 48px; font-size: 14px; }
-    .compare th, .compare td { border-bottom: 1px solid var(--line); padding: 11px 10px; text-align: left; }
-    .compare th { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-    footer { border-top: 1px solid var(--ink); padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    .muted { color: var(--muted); font-size: 14px; }
+    .compare { width: 100%; border-collapse: collapse; margin-bottom: 48px; font-size: 15px; }
+    .compare th, .compare td { border-bottom: 1px solid var(--line); padding: 12px 10px; text-align: left; }
+    .compare th { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .support-frame { border: 1px solid var(--ink); background: var(--surface); padding: 20px; margin-bottom: 48px; }
+    .kofi-iframe { border: none; width: 100%; padding: 4px; background: var(--kofi-frame); border-radius: 10px; }
+    footer {
+      border-top: 1px solid var(--ink); padding-top: 20px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 13px; color: var(--muted);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+
+    /* Zero-clipping native floating Ko-fi button */
+    .floating-kofi {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: var(--cherry);
+      color: var(--cherry-ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px color-mix(in srgb, var(--ink) 22%, transparent);
+      transition: transform 140ms ease, background-color 140ms ease;
+    }
+    .floating-kofi:hover { background: var(--cherry-hover); transform: translateY(-2px); }
+    .floating-kofi svg { width: 18px; height: 18px; flex: 0 0 auto; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="topbar">
-      <a class="brand" href="./">HELIO HUB // LOCAL LAB</a>
+      <a class="brand" href="./">Helio Hub</a>
       <nav class="nav" aria-label="Primary">
-        <a class="btn" href="#tools">Free Tools</a>
-        <a class="btn" href="https://github.com/BuccKyy/HelioHub" target="_blank" rel="noopener">GitHub (MIT)</a>
-        <a class="btn" style="background:#C41E3A;color:#FFFDF8;border-color:#C41E3A" href="https://ko-fi.com/bucckyy" target="_blank" rel="noopener">☕ Support ($99 Goal)</a>
-        <a class="btn" href="./privacy.html">Privacy</a>
+        <a class="nav-link" href="#tools">Free tools</a>
+        <a class="nav-link" href="https://github.com/BuccKyy/HelioHub" target="_blank" rel="noopener">GitHub</a>
+        <a class="nav-link" href="./privacy.html">Privacy</a>
+        <a class="btn cherry" href="#support">Support $99 goal</a>
         <button class="btn" type="button" id="themeBtn" aria-label="Toggle dark espresso theme">Espresso</button>
       </nav>
     </header>
 
     <section class="hero">
-      <div><span class="taped">100% LOCAL · $0 SUBSCRIPTION · OPEN SOURCE</span></div>
       <h1>Live well, and four pixel beasts evolve.</h1>
-      <p class="lead">
-        A local-first iPhone health lab for <strong>Amazfit Helio Strap</strong> &amp; <strong>Apple Health</strong>.
-        Recovery, Strain, Sleep Regularity (SRI), 1Hz Signal Lab, 3D workout replays, and live BLE heart rate —
-        with zero accounts, zero cloud servers, and transparent science.
+      <p class="hero-sub">
+        A 100% local-first iPhone health lab for the Amazfit Helio Strap and Apple Health — Recovery, Strain, Sleep Regularity, 1Hz Signal Lab, and 3D workout replays with zero accounts and zero subscription.
       </p>
       <div class="hero-actions">
-        <a class="btn primary" href="https://github.com/BuccKyy/HelioHub" target="_blank" rel="noopener">View Source on GitHub</a>
-        <a class="btn" href="#tools">Try Free Sleep &amp; HR Calculators</a>
-        <a class="btn" style="background:#C41E3A;color:#FFFDF8;border-color:#C41E3A" href="https://ko-fi.com/bucckyy" target="_blank" rel="noopener">☕ Buy me a coffee ($99 App Store Goal)</a>
+        <a class="btn primary" href="https://github.com/BuccKyy/HelioHub" target="_blank" rel="noopener">View source on GitHub</a>
+        <a class="btn" href="#tools">Open free calculators</a>
+        <a class="btn cherry" href="https://ko-fi.com/bucckyy" target="_blank" rel="noopener">Back TestFlight ($99 goal)</a>
       </div>
     </section>
 
-    <section class="pillars" aria-label="Key capabilities">
-      <div class="pillar">
-        <h3>Transparent Science</h3>
-        <p>Every score shows its exact math: 28-day rolling HRV &amp; RHR baselines, Sleep Regularity Index (SRI), Welch 3×SE journal impact.</p>
+    <section class="stage-grid" aria-label="Live app showcase">
+      <div class="stage-frame">
+        <img class="stage-media" src="images/sports.gif" alt="Eight animated 3D SceneKit workout arenas: basketball, running, cycling, swimming, badminton, boxing, calisthenics and soccer">
+        <div class="stage-caption">
+          <span>3D SceneKit replays for 8 sports — the arena wall is your heart rate curve.</span>
+          <span>Pure SwiftUI + SceneKit</span>
+        </div>
       </div>
-      <div class="pillar">
-        <h3>1Hz Signal Lab</h3>
-        <p>Inspect raw sleep stages, heart rate waveforms, RMSSD, skin temperature, and compare two workouts side by side.</p>
+
+      <div class="guardian-panel" aria-label="Interactive guardian showcase">
+        <div class="guardian-tabs" role="tablist" aria-label="Choose a guardian">
+          <button class="guardian-tab" type="button" role="tab" aria-selected="true" data-guardian="phoenix">
+            <img src="images/phoenix.svg" alt="">
+            <span>Phoenix</span>
+          </button>
+          <button class="guardian-tab" type="button" role="tab" aria-selected="false" data-guardian="dragon">
+            <img src="images/dragon.svg" alt="">
+            <span>Dragon</span>
+          </button>
+          <button class="guardian-tab" type="button" role="tab" aria-selected="false" data-guardian="qilin">
+            <img src="images/qilin.svg" alt="">
+            <span>Qilin</span>
+          </button>
+          <button class="guardian-tab" type="button" role="tab" aria-selected="false" data-guardian="turtle">
+            <img src="images/turtle.svg" alt="">
+            <span>Turtle</span>
+          </button>
+        </div>
+
+        <div class="guardian-preview" id="guardianPreview" aria-live="polite">
+          <img class="guardian-shot" id="guardianShot" src="images/home.jpg" alt="Helio Hub home screen showing Recovery, Strain, Energy and Sleep">
+          <div class="guardian-meta">
+            <h3 id="guardianName">Phoenix guards Recovery</h3>
+            <p id="guardianDesc">50% HRV, 30% resting heart rate, and 20% sleep measured against your own 28-day baseline.</p>
+            <div class="guardian-rule" id="guardianRule">Evolves after 3, 10, and 21 good days (Recovery ≥ 65)</div>
+          </div>
+        </div>
       </div>
-      <div class="pillar">
-        <h3>3D Pixel Beasts &amp; Widgets</h3>
-        <p>Four Vietnamese mythical beasts grow with your real habits, fly in 3D SceneKit, and roam live Home Screen habitat widgets.</p>
+    </section>
+
+    <section class="widget-band" aria-label="Animated Home Screen widgets">
+      <div>
+        <h2>Habitat widgets that move with the sky.</h2>
+        <p>Your guardians roam freely on the Home Screen while the sky shifts from dawn to night. Pre-rendered pixel sprites stay well inside WidgetKit's strict memory cap with zero third-party packages.</p>
+        <a class="btn" href="https://github.com/BuccKyy/HelioHub#how-it-works" target="_blank" rel="noopener">Read how it works</a>
       </div>
-      <div class="pillar">
-        <h3>Private by Architecture</h3>
-        <p>Read-only Apple Health &amp; local BLE. No login, no analytics SDK, no cloud sync. Export encrypted-free local JSON backups anytime.</p>
+      <div class="widget-media">
+        <img src="images/widget.gif" alt="Animated Home Screen widget with pixel beasts roaming a sunset beach">
       </div>
     </section>
 
     <section id="tools">
       <div class="section-head">
-        <h2>Free Browser Health Calculators</h2>
-        <span>Runs 100% locally in your browser · Same formulas as Helio Hub iOS</span>
+        <h2>Free browser health calculators</h2>
+        <span>Runs locally in your browser using the same math as Helio Hub iOS</span>
       </div>
 
       <div class="tools-grid">
@@ -261,20 +477,35 @@
 
     <section id="support">
       <div class="section-head">
-        <h2>Support the $99 App Store Goal</h2>
-        <span>1-click tip right here · zero subscription</span>
+        <h2>Support the $99 App Store goal</h2>
+        <span>Zero subscription, first TestFlight access for supporters</span>
       </div>
-      <div class="card" style="padding:16px">
-        <p style="margin:0 0 12px;font-size:14px;color:var(--muted)">Helio Hub is free and open-source. Right now users must rebuild with Xcode every 7 days because there is no paid Apple Developer account yet. Chip in right below to help fund the $99/yr Apple Developer Program — <strong>supporters get first access to the TestFlight beta</strong> as soon as we hit $99:</p>
-        <iframe id="kofiframe" src="https://ko-fi.com/bucckyy/?hidefeed=true&amp;widget=true&amp;embed=true&amp;preview=true" style="border:none;width:100%;padding:4px;background:#f9f9f9;border-radius:10px" height="620" loading="lazy" title="Support Helio Hub on Ko-fi"></iframe>
+      <div class="support-frame">
+        <p style="margin:0 0 14px;font-size:15px;color:var(--muted)">Helio Hub is free and open-source. Right now users must rebuild with Xcode every 7 days because there is no paid Apple Developer account yet. Chip in right below to help fund the $99/yr Apple Developer Program — <strong>supporters get first access to the TestFlight beta</strong> as soon as we hit $99.</p>
+        <iframe id="kofiframe" class="kofi-iframe" src="https://ko-fi.com/bucckyy/?hidefeed=true&amp;widget=true&amp;embed=true&amp;preview=true" height="620" loading="lazy" title="Support Helio Hub on Ko-fi"></iframe>
       </div>
     </section>
 
     <footer>
-      <span>Helio Hub · MIT License · Not affiliated with Amazfit or Zepp</span>
-      <span><a href="https://github.com/BuccKyy/HelioHub">GitHub</a> · <a href="https://ko-fi.com/bucckyy" target="_blank" rel="noopener">Ko-fi ($99 App Store Goal)</a> · <a href="./privacy.html">Privacy Policy</a></span>
+      <span>Helio Hub, MIT License. Not affiliated with Amazfit or Zepp.</span>
+      <span class="footer-links">
+        <a href="https://github.com/BuccKyy/HelioHub">GitHub</a>
+        <a href="https://ko-fi.com/bucckyy" target="_blank" rel="noopener">Ko-fi ($99 goal)</a>
+        <a href="./privacy.html">Privacy policy</a>
+      </span>
     </footer>
   </div>
+
+  <a class="floating-kofi" href="#support" aria-label="Support the $99 App Store goal on Ko-fi">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M17 8h1a4 4 0 0 1 0 8h-1"/>
+      <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+      <line x1="6" y1="2" x2="6" y2="4"/>
+      <line x1="10" y1="2" x2="10" y2="4"/>
+      <line x1="14" y1="2" x2="14" y2="4"/>
+    </svg>
+    <span>Support $99 Goal</span>
+  </a>
 
   <script>
     const root = document.documentElement;
@@ -488,17 +719,56 @@
       ];
       renderAnalysis('14-day sample', sample);
     });
-  </script>
-  <script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"></script>
-  <script>
-    if (window.kofiWidgetOverlay) {
-      kofiWidgetOverlay.draw('bucckyy', {
-        'type': 'floating-chat',
-        'floating-chat.donateButton.text': 'Support $99 Goal',
-        'floating-chat.donateButton.background-color': '#C41E3A',
-        'floating-chat.donateButton.text-color': '#FFFFFF'
+
+    // Interactive 4-Guardian Switcher
+    const guardians = {
+      phoenix: {
+        name: 'Phoenix guards Recovery',
+        desc: '50% HRV, 30% resting heart rate, and 20% sleep measured against your own 28-day baseline.',
+        rule: 'Evolves after 3, 10, and 21 good days (Recovery ≥ 65)',
+        shot: 'images/home.jpg',
+        alt: 'Helio Hub home screen showing Recovery, Strain, Energy and Sleep'
+      },
+      dragon: {
+        name: 'Dragon guards Strain',
+        desc: 'Minutes across 5 heart rate zones weighted 1× to 5×, mapped with Edwards TRIMP and Tanaka Max HR.',
+        rule: 'Evolves on Strain ≥ 45, or smart rest when Recovery is low',
+        shot: 'images/workout.jpg',
+        alt: 'Helio Hub workout replay showing 3D arena and heart rate curve'
+      },
+      qilin: {
+        name: 'Qilin guards Energy',
+        desc: 'Starts from your morning Recovery and drains across waking hours, heart rate, and workouts.',
+        rule: 'Evolves when you finish the day with Energy ≥ 25',
+        shot: 'images/heart.jpg',
+        alt: 'Helio Hub 1Hz heart rate and live telemetry inspection view'
+      },
+      turtle: {
+        name: 'Turtle guards Sleep',
+        desc: '65% duration against your target plus 35% quality from wake time and Sleep Regularity Index (SRI).',
+        rule: 'Evolves after 3, 10, and 21 consistent nights (Sleep ≥ 75)',
+        shot: 'images/sleep.jpg',
+        alt: 'Helio Hub sleep stages and regularity breakdown view'
+      }
+    };
+    const guardianTabs = document.querySelectorAll('[data-guardian]');
+    const gShot = document.getElementById('guardianShot');
+    const gName = document.getElementById('guardianName');
+    const gDesc = document.getElementById('guardianDesc');
+    const gRule = document.getElementById('guardianRule');
+    guardianTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.dataset.guardian;
+        const g = guardians[key];
+        if (!g) return;
+        guardianTabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+        gShot.src = g.shot;
+        gShot.alt = g.alt;
+        gName.textContent = g.name;
+        gDesc.textContent = g.desc;
+        gRule.textContent = g.rule;
       });
-    }
+    });
   </script>
 </body>
 </html>
