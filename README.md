@@ -13,9 +13,33 @@
 
 **Health apps give you charts. This one gives you a dragon.**
 
-Helio Hub turns the data from an [Amazfit Helio Strap](https://www.amazfit.com) into four daily scores, and hands each score to a beast from Vietnamese legend. Sleep well and the turtle grows its armor. Train hard and the dragon breathes fire, in the heart rate zone you really reached.
+Already wear an [Amazfit Helio Strap](https://us.amazfit.com/products/helio-strap)? See your recovery, strain, energy and sleep on your iPhone. No subscription, no Helio Hub account, no server.
 
-Everything runs on your iPhone. No account, no server, no analytics, no subscription.
+<p align="center">
+<img src="docs/images/home.jpg" width="19%" alt="Home: Recovery 82 out of 100 with a one-sentence summary">
+<img src="docs/images/sleep.jpg" width="19%" alt="Energy and sleep cards with a sleep stage chart">
+<img src="docs/images/heart.jpg" width="19%" alt="Live heart rate with the beasts circling a 3D heart">
+<img src="docs/images/workout.jpg" width="19%" alt="Basketball session with heart rate, zones and calories">
+<img src="docs/images/trends.jpg" width="19%" alt="Trends: HRV against your own 28-day average, recovery zones and sleep times">
+</p>
+
+<p align="center"><sub>Sample data.</sub></p>
+
+## Next to a WHOOP 5.0
+
+| | Helio Strap + Helio Hub | WHOOP 5.0 |
+|---|---|---|
+| First year | [$99.99](https://us.amazfit.com/products/helio-strap) for the strap, the app is free | [from $199](https://www.whoop.com/us/en/membership/) |
+| Every year after | $0 | from $199 |
+| Recovery, strain and sleep scores | Yes | Yes |
+| Open-source app, every step of a score shown | **Yes** | No |
+| What the app uploads | Nothing | Your data syncs to WHOOP's cloud |
+| Battery, by the maker | Up to 10 days | 14+ days |
+| ECG | No | Only on WHOOP MG |
+| Android | No | Yes |
+| Install | Build it with Xcode for now | App Store |
+
+<sub>US list prices, December 2026. The strap still syncs through the Zepp app, which has its own account and cloud. The two apps use different formulas, so their scores can't be compared. Not made by, linked to or approved by WHOOP or Amazfit.</sub>
 
 <p align="center">
   <a href="https://ko-fi.com/bucckyy"><img src="https://storage.ko-fi.com/cdn/kofi3.png?v=3" height="36" alt="Buy Me a Coffee at ko-fi.com"></a><br>
@@ -43,21 +67,12 @@ They start as hatchlings and evolve after **3, 10 and 21 good days**. Miss a day
 
 ## A look inside
 
-<p align="center">
-<img src="docs/images/home.jpg" width="24%" alt="Home screen: Recovery 82 out of 100 with a one-sentence summary">
-<img src="docs/images/sleep.jpg" width="24%" alt="Energy and sleep cards with a sleep stage chart">
-<img src="docs/images/heart.jpg" width="24%" alt="Live heart rate with the beasts circling a 3D heart">
-<img src="docs/images/workout.jpg" width="24%" alt="Basketball session in dark mode with heart rate, zones and calories">
-</p>
-
 - **A sentence before the charts.** Every day opens with what happened, in plain words.
 - **Live heart rate** over standard Bluetooth. The beasts run in time with your pulse.
 - **Direct strap reading (experimental, optional):** sleep, HRV, breathing rate and skin temperature with [your own strap key](https://gadgetbridge.org/basics/pairing/huami-xiaomi-server/). So far it has only been tested against a simulated strap, not confirmed on a real one. Apple Health is the main data path.
 - **The Lab.** Turn the phone sideways to inspect every raw sample of a signal.
 - **Trends, journal, bedtime plan, records, shareable day cards** and a local JSON backup.
 - **English and Vietnamese,** light and dark.
-
-<sub>Screenshots use the built-in sample data.</sub>
 
 ### Widgets that wander
 
@@ -77,6 +92,16 @@ Tap any score to see each step. If data is missing, the app says **No data**. It
 | **Energy** | Starts at your Recovery, then drains with time awake, heart rate and training | The app's own model |
 
 The papers support the inputs. **The weights are choices made for this app and are not clinically validated,** and the app tells you so on the same page. Don't compare these scores with those of another app.
+
+## What has been tested
+
+| Part | Status |
+|---|---|
+| Sleep, heart rate and workouts through Apple Health | Works on one iPhone with a real Helio Strap |
+| Live heart rate over Bluetooth | Uses the standard heart rate service. No recorded test with a real strap yet |
+| Direct strap reading | Simulated strap only |
+| Score weights | The app's own choice, not clinically validated |
+| Live heart rate from [LOOPØ](https://github.com/Het-Bhavsar/loop0), an open band in development | Written from its firmware code. No band exists to test with yet |
 
 ## Try it in five minutes
 

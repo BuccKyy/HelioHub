@@ -36,4 +36,12 @@ final class LiveHeartTests: XCTestCase {
         XCTAssertFalse(LiveHeartMonitor.isStrap("Polar H10"))
         XCTAssertFalse(LiveHeartMonitor.isStrap(nil))
     }
+
+    /// LOOPØ chỉ dùng cho nhịp tim trực tiếp; phần đọc bằng khóa của Amazfit không được đụng tới nó.
+    func testOpenBandGivesLiveHeartOnly() {
+        XCTAssertTrue(LiveHeartMonitor.hasLiveHeart("LOOPØ"))
+        XCTAssertTrue(LiveHeartMonitor.hasLiveHeart("Amazfit Helio Strap"))
+        XCTAssertFalse(LiveHeartMonitor.hasLiveHeart("Polar H10"))
+        XCTAssertFalse(LiveHeartMonitor.isStrap("LOOPØ"))
+    }
 }

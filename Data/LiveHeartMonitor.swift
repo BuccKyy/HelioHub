@@ -101,10 +101,13 @@ final class LiveHeartMonitor: NSObject {
         return name.contains("helio") || name.contains("amazfit")
     }
 
+    /// Vòng mở LOOPØ cũng phát nhịp tim chuẩn 0x180D. Viết theo mã firmware 0.12.1, chưa thử vì chưa có vòng thật.
+    static func hasLiveHeart(_ name: String?) -> Bool { isStrap(name) || name?.uppercased() == "LOOPØ" }
+
     private func search() {
         guard let central, central.state == .poweredOn else { return }
         // Zepp thường đang giữ kết nối, khi đó vòng không phát quảng bá nhưng iOS cho dùng chung.
-        if let known = central.retrieveConnectedPeripherals(withServices: [Self.service]).first(where: { Self.isStrap($0.name) }) {
+        if let known = central.retrieveConnectedPeripherals(withServices: [Self.service]).first(where: { Self.hasLiveHeart($0.name) }) {
             connect(known)
         } else {
             state = .searching
@@ -137,7 +140,7 @@ extension LiveHeartMonitor: CBCentralManagerDelegate, CBPeripheralDelegate {
         _ central: CBCentralManager, didDiscover peripheral: CBPeripheral, advertisementData: [String: Any], rssi RSSI: NSNumber
     ) {
         let name = advertisementData[CBAdvertisementDataLocalNameKey] as? String ?? peripheral.name
-        if strap == nil, Self.isStrap(name) { connect(peripheral) }
+        if strap == nil, Self.hasLiveHeart(name) { connect(peripheral) }
     }
 
     func centralManager(_ central: CBCentralManager, didConnect peripheral: CBPeripheral) {

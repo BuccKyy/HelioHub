@@ -483,4 +483,19 @@ final class StrapSyncTests: XCTestCase {
         XCTAssertEqual(same.dailies.map(\.hrvAvgMs), [40, 45])
         XCTAssertEqual(same.dailies.map(\.rmssdMs), [40, 45])
     }
+
+    /// Cảm biến quang học đôi khi cho RMSSD cao gấp đôi; vài mẫu như vậy không được kéo HRV cả đêm lên.
+    func testNightHRVIgnoresAFewFalselyHighSamples() throws {
+        let real = (0..<37).map { [40.0, 42, 44, 46][$0 % 4] }, values = real + [130, 140, 150]
+        var data = StrapData()
+        data.add(values.enumerated().map { StrapHRV(date: date(21, 1).addingTimeInterval(Double($0) * 300), sdnn: $1) })
+        for (i, v) in values.enumerated() {
+            let at = date(21, 1).addingTimeInterval(Double(i) * 300)
+            _ = data.add(.rmssd, seconds(at) + [28, UInt8(v)])
+        }
+        let health = HealthSnapshot(dailies: [DailySummary(day: date(21, 0))])
+        let day = data.merged(into: health, calendar: utc7).dailies[0]
+        XCTAssertEqual(try XCTUnwrap(day.rmssdMs), 43, accuracy: 0.5)
+        XCTAssertEqual(try XCTUnwrap(day.hrvAvgMs), 43, accuracy: 0.5)
+    }
 }

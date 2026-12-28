@@ -118,25 +118,25 @@ struct StrapData: Codable, Equatable {
             let day = out.dailies[i].day
             if sleepDays.contains(day) { out.dailies[i].sources["sleep"] = .strap }
             let window = out.nightWindow(of: day)
-            /// Đưa các mẫu trong đêm vào ảnh chụp thay cho mẫu của Apple Health, trả về trung bình.
-            func night(_ vital: Vital, _ samples: [Date: Double]) -> Double? {
+            /// Đưa các mẫu trong đêm vào ảnh chụp thay cho mẫu của Apple Health, trả về trung bình đã bỏ mẫu lạc.
+            func night(_ vital: Vital, _ samples: [Date: Double], floor: Double) -> Double? {
                 let ours = samples.filter { window.contains($0.key) }.map { VitalPoint(date: $0.key, value: $0.value) }
                 if !ours.isEmpty, out.vitals[vital] != nil {
                     out.vitals[vital]!.removeAll { window.contains($0.date) }
                     out.vitals[vital]! += ours
                 }
-                return Stats.mean(ours.map(\.value))
+                return HealthSnapshot.robustMean(ours.map(\.value), floor: floor)
             }
-            if let mean = night(.hrv, hrv) {
+            if let mean = night(.hrv, hrv, floor: 3.0) {
                 out.dailies[i].hrvAvgMs = mean
                 out.dailies[i].sources["hrv"] = .strap
             }
-            if let mean = night(.breathing, breath) {
+            if let mean = night(.breathing, breath, floor: 0.5) {
                 out.dailies[i].respiratoryRate = mean
                 out.dailies[i].sources["breath"] = .strap
             }
-            let fromHealth = out.hrvIsRMSSD ? Stats.mean(out.vitals[.rmssd]!.filter { window.contains($0.date) }.map(\.value)) : nil
-            if let mean = night(.rmssd, rmssd) {
+            let fromHealth = out.hrvIsRMSSD ? HealthSnapshot.robustMean(out.vitals[.rmssd]!.filter { window.contains($0.date) }.map(\.value), floor: 3.0) : nil
+            if let mean = night(.rmssd, rmssd, floor: 3.0) {
                 out.dailies[i].rmssdMs = mean
                 out.dailies[i].sources["rmssd"] = .strap
             } else {

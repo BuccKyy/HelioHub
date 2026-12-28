@@ -11,9 +11,33 @@
 
 **App sức khỏe nào cũng cho bạn biểu đồ. App này cho bạn một con rồng.**
 
-Helio Hub biến số liệu từ vòng [Amazfit Helio Strap](https://www.amazfit.com) thành bốn điểm mỗi ngày, rồi giao mỗi điểm cho một linh thú trong **Tứ linh**. Bạn ngủ đủ thì Quy khoác giáp. Bạn tập nặng thì Rồng phun lửa, đúng vùng nhịp tim bạn vừa đạt.
+Bạn đang đeo [Amazfit Helio Strap](https://us.amazfit.com/products/helio-strap)? Xem độ hồi phục, mức vận động, năng lượng và giấc ngủ ngay trên iPhone. Không thuê bao, không tài khoản Helio Hub, không máy chủ.
 
-Mọi thứ chạy ngay trên iPhone. Không tài khoản, không máy chủ, không theo dõi, không thu phí.
+<p align="center">
+<img src="docs/images/home.jpg" width="19%" alt="Trang chính: Recovery 82 trên 100 kèm một câu tóm tắt">
+<img src="docs/images/sleep.jpg" width="19%" alt="Thẻ năng lượng và giấc ngủ với biểu đồ giai đoạn ngủ">
+<img src="docs/images/heart.jpg" width="19%" alt="Nhịp tim trực tiếp, linh thú chạy quanh trái tim 3D">
+<img src="docs/images/workout.jpg" width="19%" alt="Buổi bóng rổ với nhịp tim, vùng tập và calo">
+<img src="docs/images/trends.jpg" width="19%" alt="Xu hướng: HRV so với trung bình 28 ngày của bạn">
+</p>
+
+<p align="center"><sub>Dữ liệu mẫu. App có cả tiếng Việt.</sub></p>
+
+## Đặt cạnh WHOOP 5.0
+
+| | Helio Strap + Helio Hub | WHOOP 5.0 |
+|---|---|---|
+| Năm đầu | Vòng [99,99 USD](https://us.amazfit.com/products/helio-strap), app miễn phí | [từ 199 USD](https://www.whoop.com/us/en/membership/) |
+| Mỗi năm sau | 0 USD | từ 199 USD |
+| Điểm hồi phục, vận động, giấc ngủ | Có | Có |
+| App mã nguồn mở, xem được từng bước tính điểm | **Có** | Không |
+| App gửi gì lên mạng | Không gửi gì | Dữ liệu đồng bộ lên đám mây của WHOOP |
+| Pin, theo nhà sản xuất | Tới 10 ngày | Hơn 14 ngày |
+| Điện tim (ECG) | Không | Chỉ có trên WHOOP MG |
+| Android | Không | Có |
+| Cài đặt | Hiện phải tự build bằng Xcode | App Store |
+
+<sub>Giá niêm yết ở Mỹ, tháng 12/2026. Vòng vẫn đồng bộ qua app Zepp, app này có tài khoản và đám mây riêng. Hai app dùng công thức khác nhau nên không so điểm với nhau được. Dự án không do WHOOP hay Amazfit làm, liên kết hay phê duyệt.</sub>
 
 <p align="center">
   <a href="https://ko-fi.com/bucckyy"><img src="https://storage.ko-fi.com/cdn/kofi3.png?v=3" height="36" alt="Ủng hộ trên Ko-fi"></a><br>
@@ -73,6 +97,16 @@ Chạm vào điểm nào cũng xem được từng bước. Thiếu dữ liệu 
 | **Energy** | Bắt đầu bằng Recovery, giảm dần theo thời gian thức, nhịp tim và buổi tập | Mô hình riêng của app |
 
 Các bài báo ủng hộ việc chọn chỉ số. **Trọng số là lựa chọn của app, chưa được kiểm chứng lâm sàng.** Đừng so điểm này với điểm của app khác.
+
+## Đã thử tới đâu
+
+| Phần | Tình trạng |
+|---|---|
+| Giấc ngủ, nhịp tim, buổi tập qua Apple Health | Chạy trên một chiếc iPhone với vòng Helio Strap thật |
+| Nhịp tim trực tiếp qua Bluetooth | Dùng dịch vụ nhịp tim chuẩn. Chưa có lần thử nào với vòng thật được ghi lại |
+| Đọc thẳng từ vòng | Mới thử với vòng giả lập |
+| Trọng số của các điểm | App tự chọn, chưa được kiểm chứng lâm sàng |
+| Nhịp tim trực tiếp từ [LOOPØ](https://github.com/Het-Bhavsar/loop0), vòng mở đang phát triển | Viết theo mã firmware của họ. Chưa có chiếc vòng nào để thử |
 
 ## Chạy thử trong năm phút
 
