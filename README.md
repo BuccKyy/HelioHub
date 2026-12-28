@@ -46,7 +46,7 @@ They start as hatchlings and evolve after **3, 10 and 21 good days**. Miss a day
 
 - **A sentence before the charts.** Every day opens with what happened, in plain words.
 - **Live heart rate** over standard Bluetooth. The beasts run in time with your pulse.
-- **Direct strap reading (optional):** sleep, HRV, breathing rate and skin temperature with [your own strap key](https://gadgetbridge.org/basics/pairing/huami-xiaomi-server/).
+- **Direct strap reading (experimental, optional):** sleep, HRV, breathing rate and skin temperature with [your own strap key](https://gadgetbridge.org/basics/pairing/huami-xiaomi-server/). So far it has only been tested against a simulated strap, not confirmed on a real one. Apple Health is the main data path.
 - **The Lab.** Turn the phone sideways to inspect every raw sample of a signal.
 - **Trends, journal, bedtime plan, records, shareable day cards** and a local JSON backup.
 - **English and Vietnamese,** light and dark.
@@ -107,7 +107,7 @@ It checks every hour, and reinstalls when less than 3 days are left. If the app 
 ```mermaid
 flowchart LR
     S([Helio Strap]) -->|Zepp app| H[(Apple Health)]
-    S -->|Bluetooth| B[Live heart rate and direct reading]
+    S -->|Bluetooth| B[Live heart rate and experimental direct reading]
     subgraph iPhone[Only on your iPhone]
         H --> C[Core: scores and signals]
         B --> C

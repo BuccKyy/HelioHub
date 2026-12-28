@@ -36,7 +36,7 @@ Linh thú lớn lên sau **3, 10 và 21 ngày tốt**. Lỡ một ngày cũng kh
 
 - **Một câu trước khi tới biểu đồ:** mỗi ngày mở đầu bằng lời tóm tắt dễ hiểu.
 - **Nhịp tim trực tiếp** qua Bluetooth chuẩn, linh thú chạy theo nhịp tim của bạn.
-- **Đọc thẳng từ vòng (tùy chọn):** giấc ngủ, HRV, nhịp thở và nhiệt độ da, bằng [khóa vòng của chính bạn](https://gadgetbridge.org/basics/pairing/huami-xiaomi-server/).
+- **Đọc thẳng từ vòng (thử nghiệm, tùy chọn):** giấc ngủ, HRV, nhịp thở và nhiệt độ da, bằng [khóa vòng của chính bạn](https://gadgetbridge.org/basics/pairing/huami-xiaomi-server/). Phần này mới chạy với vòng giả lập, chưa kiểm chứng trên vòng thật. Nguồn dữ liệu chính vẫn là Apple Health.
 - **Phòng đo:** xoay ngang máy để soi từng mẫu số liệu gốc.
 - **Xu hướng, nhật ký, giờ lên giường, kỷ lục, thẻ chia sẻ** và sao lưu ra tệp JSON.
 - **Tiếng Việt và tiếng Anh,** nền sáng và tối.
