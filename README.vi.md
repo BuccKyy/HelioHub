@@ -15,6 +15,11 @@ Helio Hub biến số liệu từ vòng [Amazfit Helio Strap](https://www.amazfi
 
 Mọi thứ chạy ngay trên iPhone. Không tài khoản, không máy chủ, không theo dõi, không thu phí.
 
+<p align="center">
+  <a href="https://ko-fi.com/bucckyy"><img src="https://storage.ko-fi.com/cdn/kofi3.png?v=3" height="36" alt="Ủng hộ trên Ko-fi"></a><br>
+  <sub>Miễn phí &amp; mã nguồn mở — góp một ly cà phê cho mục tiêu <strong>$99/năm Apple Developer Program</strong> để đưa Helio Hub lên TestFlight &amp; App Store.</sub>
+</p>
+
 ## Xem lại buổi tập bằng cảnh 3D
 
 <p align="center"><img src="docs/images/sports.gif" alt="Tám cảnh 3D chuyển động: bóng rổ, chạy bộ, đạp xe, bơi, cầu lông, boxing, calisthenics và bóng đá"></p>

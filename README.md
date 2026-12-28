@@ -17,6 +17,11 @@ Helio Hub turns the data from an [Amazfit Helio Strap](https://www.amazfit.com) 
 
 Everything runs on your iPhone. No account, no server, no analytics, no subscription.
 
+<p align="center">
+  <a href="https://ko-fi.com/bucckyy"><img src="https://storage.ko-fi.com/cdn/kofi3.png?v=3" height="36" alt="Buy Me a Coffee at ko-fi.com"></a><br>
+  <sub>Free &amp; open-source — help fund the <strong>$99/yr Apple Developer Program</strong> to bring Helio Hub to TestFlight &amp; the App Store.</sub>
+</p>
+
 ## Your workout, replayed
 
 <p align="center"><img src="docs/images/sports.gif" alt="Eight animated 3D scenes: basketball, running, cycling, swimming, badminton, boxing, calisthenics and soccer"></p>
