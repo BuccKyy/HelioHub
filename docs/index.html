@@ -442,8 +442,8 @@
           Drop a <strong>Zepp CSV export</strong> (sleep, heart rate, activity) or a <strong>Helio Hub JSON backup</strong> to inspect sleep averages, HRV/RHR trends, and night consistency locally on your device.
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;">
-          <label class="btn primary" for="healthFile" style="cursor:pointer;">Choose CSV / JSON File</label>
-          <input id="healthFile" type="file" accept=".csv,.json,text/csv,application/json" style="display:none;">
+          <label class="btn primary" for="healthFile" style="cursor:pointer;">Choose CSV / JSON / XML</label>
+          <input id="healthFile" type="file" accept=".csv,.json,.xml,text/csv,application/json,text/xml" style="display:none;">
           <button type="button" class="btn" id="sampleDataBtn">Load 14-Day Sample</button>
           <span class="muted" id="fileStatus" style="font-family:var(--font-mono);font-size:12px;">No file loaded yet.</span>
         </div>
@@ -452,6 +452,14 @@
           <div style="border-top:1px solid var(--line);padding-top:12px;">
             <p class="muted" style="font-family:var(--font-mono);font-size:11px;margin-bottom:8px;">RECENT NIGHTS / DAYS (SLEEP HOURS)</p>
             <div id="analyzerBars" style="display:flex;align-items:flex-end;gap:6px;height:96px;padding-top:8px;"></div>
+          </div>
+          <div style="border-top:1px solid var(--line);margin-top:16px;padding-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <input id="pdfNameInput" type="text" placeholder="Your name (Pro A4 PDF)" style="min-height:40px;padding:6px 10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:13px;width:190px;">
+              <input id="pdfKeyInput" type="text" placeholder="Pro key (optional)" style="min-height:40px;padding:6px 10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-family:var(--font-mono);font-size:12px;width:165px;">
+              <button type="button" class="btn primary" id="exportPdfBtn">Export A4 PDF Report</button>
+            </div>
+            <span class="muted" id="pdfProHint" style="font-size:12px;">Free 7-day preview · <a href="https://ko-fi.com/bucckyy/shop" target="_blank" rel="noopener"><strong>Unlock clean 30-day A4 PDF ($7)</strong></a></span>
           </div>
         </div>
       </div>
@@ -684,6 +692,104 @@
       }));
     }
 
+    let lastAnalyzed = { label: '', rows: [] };
+
+    function parseAppleHealthXML(text) {
+      const byDay = {};
+      const ensure = (d) => (byDay[d] ||= { day: d, sleepMin: 0, hrvSum: 0, hrvN: 0, rhrSum: 0, rhrN: 0 });
+      const re = /<Record\s+[^>]*type="(HKQuantityTypeIdentifierHeartRateVariabilitySDNN|HKQuantityTypeIdentifierRestingHeartRate|HKCategoryTypeIdentifierSleepAnalysis)"[^>]*>/g;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        const tag = m[0];
+        const type = m[1];
+        const sd = (tag.match(/startDate="([^"]{10})/) || [])[1];
+        if (!sd) continue;
+        const row = ensure(sd);
+        if (type.includes('HeartRateVariability')) {
+          const v = parseFloat((tag.match(/value="([^"]+)"/) || [])[1] || '0');
+          if (v > 0) { row.hrvSum += v; row.hrvN++; }
+        } else if (type.includes('RestingHeartRate')) {
+          const v = parseFloat((tag.match(/value="([^"]+)"/) || [])[1] || '0');
+          if (v > 0) { row.rhrSum += v; row.rhrN++; }
+        } else if (type.includes('SleepAnalysis') && !/InBed|Awake/.test(tag)) {
+          const s = Date.parse((tag.match(/startDate="([^"]+)"/) || [])[1] || '');
+          const e = Date.parse((tag.match(/endDate="([^"]+)"/) || [])[1] || '');
+          if (e > s && e - s < 16 * 3600000) row.sleepMin += (e - s) / 60000;
+        }
+      }
+      return Object.values(byDay)
+        .sort((a, b) => a.day.localeCompare(b.day))
+        .map(r => ({
+          day: r.day,
+          sleepMin: Math.round(r.sleepMin),
+          hrv: r.hrvN ? Math.round(r.hrvSum / r.hrvN) : 0,
+          rhr: r.rhrN ? Math.round(r.rhrSum / r.rhrN) : 0,
+        }))
+        .filter(r => r.sleepMin > 0 || r.hrv > 0 || r.rhr > 0);
+    }
+
+    function isValidProKey(k) {
+      return /^HELIO-PRO-[A-Z0-9]{4,12}$/i.test((k || '').trim());
+    }
+
+    const pdfKeyInput = document.getElementById('pdfKeyInput');
+    const pdfNameInput = document.getElementById('pdfNameInput');
+    const pdfProHint = document.getElementById('pdfProHint');
+    const exportPdfBtn = document.getElementById('exportPdfBtn');
+    const savedKey = localStorage.getItem('helio-pdf-pro-key') || '';
+    if (savedKey) { pdfKeyInput.value = savedKey; }
+
+    function updateProState() {
+      const unlocked = isValidProKey(pdfKeyInput.value);
+      if (unlocked) {
+        localStorage.setItem('helio-pdf-pro-key', pdfKeyInput.value.trim().toUpperCase());
+        pdfProHint.textContent = 'Pro unlocked: full 30-day clean A4 PDF active.';
+      }
+      return unlocked;
+    }
+    pdfKeyInput.addEventListener('input', updateProState);
+    updateProState();
+
+    exportPdfBtn.addEventListener('click', () => {
+      if (!lastAnalyzed.rows.length) return;
+      const isPro = updateProState();
+      const slice = lastAnalyzed.rows.slice(isPro ? -30 : -7);
+      const avg = (arr) => arr.length ? (arr.reduce((a, b) => a + b, 0) / arr.length) : 0;
+      const avgSleep = avg(slice.filter(r => r.sleepMin > 0).map(r => r.sleepMin));
+      const avgHRV = avg(slice.filter(r => r.hrv > 0).map(r => r.hrv));
+      const avgRHR = avg(slice.filter(r => r.rhr > 0).map(r => r.rhr));
+      const name = isPro && pdfNameInput.value.trim() ? pdfNameInput.value.trim().replace(/[<>]/g, '') : 'Local Health Summary';
+      const rowsHtml = slice.map(r => `<tr><td>${r.day}</td><td>${r.sleepMin ? (r.sleepMin / 60).toFixed(1) + ' h' : '—'}</td><td>${r.hrv ? Math.round(r.hrv) + ' ms' : '—'}</td><td>${r.rhr ? Math.round(r.rhr) + ' bpm' : '—'}</td></tr>`).join('');
+      const w = window.open('', '_blank', 'width=860,height=1020');
+      if (!w) return;
+      w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Helio Hub A4 Health Report</title><style>
+        @page { size: A4; margin: 16mm; }
+        body { font-family: -apple-system, BlinkMacSystemFont, Georgia, serif; color: #181613; max-width: 720px; margin: 24px auto; line-height: 1.5; }
+        h1 { font-size: 24px; margin: 0 0 4px; }
+        .sub { color: #5A5247; font-size: 13px; margin-bottom: 18px; border-bottom: 1px solid #181613; padding-bottom: 10px; }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+        .box { border: 1px solid #181613; padding: 10px 12px; }
+        .box span { display: block; font-size: 11px; color: #5A5247; }
+        .box strong { font-size: 22px; font-family: ui-monospace, monospace; }
+        table { width: 100%; border-collapse: collapse; font-size: 12px; font-family: ui-monospace, monospace; }
+        th, td { border-bottom: 1px solid #CFC6B2; padding: 6px 8px; text-align: left; }
+        th { color: #5A5247; }
+        .foot { margin-top: 18px; font-size: 11px; color: #5A5247; border-top: 1px solid #CFC6B2; padding-top: 8px; }
+      </style></head><body>
+        <h1>Helio Hub — ${name}</h1>
+        <div class="sub">Source: ${lastAnalyzed.label} · Window: ${slice.length} days · Generated 100% locally in browser (not a medical diagnosis)</div>
+        <div class="grid">
+          <div class="box"><span>Average sleep</span><strong>${avgSleep ? (avgSleep / 60).toFixed(1) + ' h' : '—'}</strong></div>
+          <div class="box"><span>Average HRV</span><strong>${avgHRV ? Math.round(avgHRV) + ' ms' : '—'}</strong></div>
+          <div class="box"><span>Average RHR</span><strong>${avgRHR ? Math.round(avgRHR) + ' bpm' : '—'}</strong></div>
+        </div>
+        <table><thead><tr><th>Date</th><th>Sleep</th><th>HRV</th><th>Resting HR</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+        <div class="foot">${isPro ? 'Helio Hub Pro Report · bucckyy.github.io/HelioHub' : 'Free 7-day preview · Unlock clean 30-day A4 PDF + custom header ($7) at ko-fi.com/bucckyy/shop'}</div>
+        <script>window.onload = () => setTimeout(() => window.print(), 250);<\/script>
+      </body></html>`);
+      w.document.close();
+    });
+
     healthFile.addEventListener('change', (e) => {
       const f = e.target.files?.[0];
       if (!f) return;
@@ -691,7 +797,10 @@
       reader.onload = () => {
         try {
           const text = String(reader.result || '');
-          const rows = f.name.endsWith('.json') ? parseJSONBackup(text) : parseCSV(text);
+          const rows = f.name.endsWith('.json')
+            ? parseJSONBackup(text)
+            : (f.name.endsWith('.xml') ? parseAppleHealthXML(text) : parseCSV(text));
+          lastAnalyzed = { label: f.name, rows };
           renderAnalysis(f.name, rows);
         } catch {
           fileStatus.textContent = `Could not parse ${f.name}.`;
@@ -717,6 +826,7 @@
         { day: '2026-12-26', sleepMin: 452, hrv: 64, rhr: 55 },
         { day: '2026-12-27', sleepMin: 478, hrv: 71, rhr: 52 },
       ];
+      lastAnalyzed = { label: '14-day sample', rows: sample };
       renderAnalysis('14-day sample', sample);
     });
 
