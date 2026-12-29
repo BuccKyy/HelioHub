@@ -61,6 +61,19 @@ Tập xong, buổi tập thành một sa bàn 3D theo đúng môn. **Bức tư�
 
 Linh thú lớn lên sau **3, 10 và 21 ngày tốt**. Lỡ một ngày cũng không mất gì, và nghỉ đúng lúc cũng được tính là tiến bộ.
 
+## Cập nhật mới (12/2026)
+
+- **5 tab gọn theo chủ đề:** Hôm nay, Ngủ, Tim, Tập và Nhật ký — tên chỉ số dễ hiểu, gọn 1 chuẩn HRV.
+- **Thẻ buổi sáng & vườn cherry:** Mỗi sáng linh thú rủ 1 việc nhỏ; có vườn cherry quanh năm (thêm làng tuyết tháng 12 & không khí Tết) và hào quang theo **3 ngày tốt trong 7 ngày gần nhất** (bỏ 1 ngày cũng không mất chuỗi).
+- **Gợi ý thói quen chạy hoàn toàn trên máy:** Chạm ghi nhanh ngay trên Home và hiện cặp thói quen → chỉ số rõ nhất (ngưỡng 3 SE Welch, 100% offline). Xuất CSV nay kèm đủ cả thói quen tự tạo (có escape) và hỏi xác nhận trước khi xóa.
+- **Dễ đọc & chuẩn App Store:** Contrast đạt WCAG AA, chữ tương tác & widget ≥11 pt, bổ sung VoiceOver, tách riêng dây đèn Giáng sinh khỏi nội dung, rút gọn cảnh đầu trang để thấy trọn 3 thẻ `Ngủ / Tim / Tập`, nút hành động thẳng khi thiếu quyền/dữ liệu HealthKit, thêm `PrivacyInfo.xcprivacy` và gỡ quyền HealthKit thừa ở widget.
+
+<p align="center">
+<img src="docs/images/vi/home.jpg" width="30%" alt="Trang Home mới với vườn cherry, thẻ buổi sáng và trọn vẹn 3 thẻ Ngủ/Tim/Tập">
+<img src="docs/images/home-dark.jpg" width="30%" alt="Giao diện tháng 12 nền tối tiếng Anh với dây đèn tách sạch thanh tab">
+<img src="docs/images/vi/journal-insight.jpg" width="30%" alt="Ghi nhanh thói quen và thẻ tương quan offline ngay trên Home">
+</p>
+
 ## Bên trong app
 
 <p align="center">

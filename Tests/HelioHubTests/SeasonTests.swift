@@ -31,4 +31,21 @@ final class SeasonTests: XCTestCase {
             }
         }
     }
+
+    func testTetWindowFollowsTheVietnameseCalendar() {
+        var hanoi = Calendar(identifier: .gregorian)
+        hanoi.timeZone = TimeZone(identifier: "Asia/Ho_Chi_Minh")!
+        func days(_ y: Int, _ m: Int, _ d: Int, _ hour: Int = 9, isAllowed: Bool = true) -> Int? {
+            Season.daysToTet(hanoi.date(from: DateComponents(year: y, month: m, day: d, hour: hour))!, isAllowed: isAllowed, calendar: hanoi)
+        }
+        XCTAssertNil(days(2027, 1, 29))
+        XCTAssertEqual(days(2027, 1, 30), 7)
+        XCTAssertEqual(days(2027, 2, 5, 23), 1)
+        XCTAssertEqual(days(2027, 2, 6, 0), 0)
+        XCTAssertEqual(days(2027, 2, 12), -6)
+        XCTAssertNil(days(2027, 2, 13))
+        XCTAssertEqual(days(2030, 2, 2), 0)  // Trung Quốc ăn Tết ngày 3
+        XCTAssertNil(days(2027, 2, 6, isAllowed: false))
+        XCTAssertNil(days(2050, 2, 6))
+    }
 }

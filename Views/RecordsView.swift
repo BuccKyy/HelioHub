@@ -38,7 +38,7 @@ struct RecordsView: View {
                 stampBook(stamps)
                 CherryCollectionGrid()
                 weeklyDuel
-                EmptyHint(text: String(localized: "Kỷ lục chỉ tính từ những ngày app đã đọc được. Cần ít nhất \(Records.minDays) ngày có số thì app mới báo phá kỷ lục. HRV phải có từ 3 mẫu trong đêm. Strain cao nhất là ngày nặng nhất, không phải mục tiêu để vượt."))
+                EmptyHint(text: String(localized: "Kỷ lục chỉ tính từ những ngày app đã đọc được. Cần ít nhất \(Records.minDays) ngày có số thì app mới báo phá kỷ lục. HRV phải có từ 3 mẫu trong đêm. Vận động cao nhất là ngày nặng nhất, không phải mục tiêu để vượt."))
             }
             .padding(.horizontal, 20).padding(.top, 8).padding(.bottom, 32)
         }
@@ -59,12 +59,12 @@ struct RecordsView: View {
                     VStack(alignment: .leading, spacing: 5) {
                         HStack(alignment: .center) {
                             Text(stamp.code)
-                                .font(.system(.caption, design: .monospaced, weight: .bold))
+                                .font(.system(.caption, weight: .bold).monospacedDigit())
                                 .foregroundStyle(ok ? Theme.strain : Theme.muted)
                             Spacer()
                             if ok {
                                 Text("ĐẠT")
-                                    .font(.system(size: 9, weight: .black, design: .monospaced))
+                                    .font(.system(size: 11, weight: .black).monospacedDigit())
                                     .foregroundStyle(Theme.strain)
                                     .padding(.horizontal, 5).padding(.vertical, 2)
                                     .overlay { Rectangle().strokeBorder(Theme.strain, lineWidth: 1) }
@@ -75,7 +75,7 @@ struct RecordsView: View {
                                     .foregroundStyle(Theme.line)
                             }
                         }
-                        Text(stamp.title).font(.system(.subheadline, design: .serif, weight: .bold)).foregroundStyle(ok ? Theme.ink : Theme.muted)
+                        Text(stamp.title).font(.system(.subheadline, weight: .bold)).foregroundStyle(ok ? Theme.ink : Theme.muted)
                         Text(stamp.rule).font(.caption2).foregroundStyle(Theme.muted).fixedSize(horizontal: false, vertical: true)
                     }
                     .padding(10)
@@ -106,7 +106,7 @@ struct RecordsView: View {
                     .font(.footnote).foregroundStyle(Theme.muted)
             }
             Spacer(minLength: 4)
-            if let record { Text(kind.text(record.value)).font(.system(.headline, design: .monospaced)).foregroundStyle(isToday ? Theme.amber : Theme.ink) }
+            if let record { Text(kind.text(record.value)).font(.headline.monospacedDigit()).foregroundStyle(isToday ? Theme.amber : Theme.ink) }
         }
         .monospacedDigit()
         .padding(.vertical, 12)
@@ -162,7 +162,7 @@ struct RecordsView: View {
                 VStack(spacing: 12) {
                     HStack {
                         duelHeader(me, align: .leading)
-                        Text("VS").font(.system(.caption, design: .monospaced, weight: .black)).foregroundStyle(Theme.amber)
+                        Text("VS").font(.system(.caption, weight: .black).monospacedDigit()).foregroundStyle(Theme.amber)
                         duelHeader(rival, align: .trailing)
                     }
                     duelRow("Ngày Xanh", "\(me.greenDays)", "\(rival.greenDays)")
@@ -184,16 +184,16 @@ struct RecordsView: View {
                 }
                 .frame(width: 44, height: 34)
             }
-            Text(p.name).font(.system(.subheadline, design: .serif, weight: .bold)).lineLimit(1)
+            Text(p.name).font(.system(.subheadline, weight: .bold)).lineLimit(1)
         }
         .frame(maxWidth: .infinity, alignment: align == .leading ? .leading : .trailing)
     }
 
     private func duelRow(_ label: String, _ left: String, _ right: String) -> some View {
         HStack {
-            Text(left).font(.system(.subheadline, design: .monospaced, weight: .bold)).frame(maxWidth: .infinity, alignment: .leading)
+            Text(left).font(.system(.subheadline, weight: .bold).monospacedDigit()).frame(maxWidth: .infinity, alignment: .leading)
             Text(label).font(.caption).foregroundStyle(Theme.muted)
-            Text(right).font(.system(.subheadline, design: .monospaced, weight: .bold)).frame(maxWidth: .infinity, alignment: .trailing)
+            Text(right).font(.system(.subheadline, weight: .bold).monospacedDigit()).frame(maxWidth: .infinity, alignment: .trailing)
         }
         .monospacedDigit()
     }
@@ -216,7 +216,7 @@ struct RecordToast: View {
                         Text("Kỷ lục mới").font(.footnote).foregroundStyle(Theme.amber)
                         Text(kind.name).fontWeight(.semibold)
                     }
-                    Text(kind.text(record.value)).font(.system(.title3, design: .monospaced, weight: .heavy)).foregroundStyle(Theme.amber)
+                    Text(kind.text(record.value)).font(.heading(.title3, weight: .heavy).monospacedDigit()).foregroundStyle(Theme.amber)
                 }
                 .lineLimit(1).minimumScaleFactor(0.8)
                 .padding(.horizontal, 18).padding(.vertical, 12)

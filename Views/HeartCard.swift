@@ -14,6 +14,7 @@ struct HeartCard: View {
     @State private var replayStart: Date?
     @State private var zoom: WorkoutEntry?
     @State private var touched: Beast?
+    @State private var treats = 0
     @State private var opensFullStage = false
     @Environment(\.showsBeasts) private var showsBeasts
     @Environment(\.looks) private var looks
@@ -46,22 +47,18 @@ struct HeartCard: View {
     private var selected: PulseMark? { picked.flatMap { x in marks.min { abs($0.hour - x) < abs($1.hour - x) } } }
 
     var body: some View {
-        StatCard(title: "Heart Telemetry", subtitle: "BPM", icon: "waveform.path.ecg", color: Theme.heart, isSlab: true) {
+        StatCard(title: String(localized: "Nhịp tim"), icon: "waveform.path.ecg", color: Theme.heart, isSlab: true) {
             if let heart = report.heart {
                 let replay = HeartReplay(marks)
                 if showsBeasts { stage(replay) }
                 HStack(spacing: 14) {
                     pulse(replay)
                     Spacer(minLength: 0)
-                    stat("Resting", report.daily.restingHR)
-                    stat("Peak", heart.peak.bpm)
+                    stat(String(localized: "Nhịp nghỉ"), report.daily.restingHR)
+                    stat(String(localized: "Cao nhất"), heart.peak.bpm)
                 }
                 chart(replay, axis: heart.axis)
-                // Chữ tiếng Anh dài hơn: hết chỗ thì nút phát lại chỉ còn biểu tượng, không cắt cụt chữ.
-                ViewThatFits(in: .horizontal) {
-                    controls(report) { replayButton }
-                    controls(report) { replayButton.labelStyle(.iconOnly) }
-                }
+                controls(report)
                 if isToday { LiveHeartRow(maxHR: maxHR) }
                 NavigationLink { HeartDetailView() } label: {
                     DetailLink(text: String(localized: "Xem chi tiết nhịp tim"))
@@ -122,24 +119,17 @@ struct HeartCard: View {
                 BeastStage(
                     bpm: now?.bpm, maxHR: maxHR,
                     scores: Dictionary(uniqueKeysWithValues: Beast.allCases.compactMap { b in b.score(in: report).map { (b, $0) } }),
-                    looks: looks, hour: hour, strain: report.scores.strain, celebrates: !model.newRecords.isEmpty, isPlaying: visible && !reduceMotion
+                    looks: looks, hour: hour, strain: report.scores.strain, celebrates: !model.newRecords.isEmpty, isPlaying: visible && !reduceMotion, treats: treats
                 ) { touched = $0 }
                 .background { SkyView(hour: hour) }
-                .overlay {
-                    TelemetryHUD(
-                        bpm: now?.bpm,
-                        maxHR: maxHR,
-                        isReplay: replayStart != nil,
-                        isLive: isToday && live.bpm != nil,
-                        lockedBeast: touched,
-                        lockedScore: touched.flatMap { $0.score(in: report) }
-                    )
-                }
             }
             .frame(height: 270)
             .padding(.horizontal, -12)
             .accessibilityElement()
             .accessibilityLabel("Tứ linh chạy quanh trái tim theo nhịp tim")
+            .overlay(alignment: .bottomLeading) {
+                if !reduceMotion { TreatButton { treats += 1 }.padding(2) }
+            }
             Text(stageCaption).font(.footnote).foregroundStyle(Theme.muted).lineLimit(2, reservesSpace: true).contentTransition(.opacity)
         }
         .animation(.easeOut(duration: 0.2), value: touched)
@@ -173,7 +163,7 @@ struct HeartCard: View {
                     .frame(width: 58, height: 58)
                     VStack(alignment: .leading, spacing: 0) {
                         Text("\(Int(now.bpm.rounded()))")
-                            .font(.system(size: 48, weight: .semibold, design: .monospaced))
+                            .font(.heading(size: 48, weight: .semibold).monospacedDigit())
                             .monospacedDigit()
                         Text(now.caption).font(.caption).monospacedDigit().foregroundStyle(Theme.muted)
                     }
@@ -192,52 +182,57 @@ struct HeartCard: View {
         .accessibilityElement(children: .combine)
     }
 
-    private func controls(_ report: DayReport, @ViewBuilder replay: () -> some View) -> some View {
+    private func controls(_ report: DayReport) -> some View {
         HStack(spacing: 6) {
-            ForEach(report.workouts) { zoomButton($0) }
+            // Tên của dải màu trên biểu đồ.
+            if let first = report.workouts.first {
+                Label(report.workouts.count > 1 ? String(localized: "\(report.workouts.count) buổi tập") : first.kind.label, systemImage: first.kind.icon)
+                    .font(.footnote).foregroundStyle(Theme.amber).lineLimit(1)
+            }
             Spacer(minLength: 0)
-            if showsBeasts {
-                Button { opensFullStage = true } label: {
-                    Image(systemName: "arrow.up.left.and.arrow.down.right").boxed()
+            if replayStart != nil || zoom != nil {
+                Button {
+                    replayStart = nil
+                    setZoom(nil)
+                } label: {
+                    Label(replayStart != nil ? "Dừng" : "Cả ngày", systemImage: replayStart != nil ? "stop.fill" : "arrow.down.right.and.arrow.up.left").boxed(true)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Mở sân 3D toàn màn hình")
-            }
-            if !reduceMotion { replay() }
-            LabButton(signal: .heart)
-        }
-    }
-
-    /// Vừa là chú thích cho dải màu trên biểu đồ, vừa là nút phóng to buổi tập đó.
-    private func zoomButton(_ workout: WorkoutEntry) -> some View {
-        let isOn = zoom?.id == workout.id
-        return Button {
-            replayStart = nil
-            picked = nil
-            setZoom(isOn ? nil : workout)
-        } label: {
-            Label(isOn ? String(localized: "Cả ngày") : workout.kind.label, systemImage: isOn ? "arrow.down.right.and.arrow.up.left" : workout.kind.icon)
-                .boxed(isOn)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(isOn ? "Xem cả ngày" : "Phóng to \(workout.kind.label)")
-    }
-
-    private var replayButton: some View {
-        Button {
-            picked = nil
-            if replayStart == nil {
-                replayStart = Date()
             } else {
-                replayStart = nil
-                setZoom(nil)
+                if showsBeasts {
+                    Button { opensFullStage = true } label: { Text(verbatim: "3D").boxed() }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Mở sân 3D toàn màn hình")
+                }
+                LabButton(signal: .heart)
+                more(report)
             }
-        } label: {
-            Label(replayStart == nil ? "Phát lại" : "Dừng", systemImage: replayStart == nil ? "play.fill" : "stop.fill")
-                .boxed(replayStart != nil)
         }
-        .buttonStyle(.plain)
         .sensoryFeedback(.impact(weight: .light), trigger: replayStart)
+    }
+
+    /// Việc ít dùng gom vào một nút: phát lại cả ngày, phóng to từng buổi tập.
+    @ViewBuilder private func more(_ report: DayReport) -> some View {
+        if !reduceMotion || !report.workouts.isEmpty {
+            Menu {
+                if !reduceMotion {
+                    Button {
+                        picked = nil
+                        replayStart = Date()
+                    } label: { Label("Phát lại", systemImage: "play.fill") }
+                }
+                ForEach(report.workouts) { w in
+                    Button {
+                        picked = nil
+                        setZoom(w)
+                    } label: { Label("Phóng to \(w.kind.label)", systemImage: w.kind.icon) }
+                }
+            } label: {
+                Image(systemName: "ellipsis").boxed()
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Thêm")
+        }
     }
 
     private func chart(_ replay: HeartReplay, axis: ClosedRange<Double>) -> some View {
@@ -335,93 +330,23 @@ struct HeartCard: View {
     private func hour(_ date: Date) -> Double { min(24, date.timeIntervalSince(report.day) / 3600) }
 }
 
-/// Khung ngắm theo dõi thông số kiểu TouchDesigner Blob-Track trên sân 3D (khung góc, tọa độ nhịp tim & khóa mục tiêu linh thú).
-private struct TelemetryHUD: View {
-    let bpm: Double?
-    let maxHR: Int
-    let isReplay: Bool
-    let isLive: Bool
-    let lockedBeast: Beast?
-    let lockedScore: Double?
-
-    private var zoneLabel: String {
-        guard let bpm else { return "Z0" }
-        let pct = bpm / Double(maxHR)
-        if let idx = Scoring.zones.firstIndex(where: { pct >= $0.pct }) {
-            return "Z\(5 - idx)"
-        }
-        return "Z0"
-    }
-
-    private var telemetryLine: String {
-        guard let bpm else { return "TRK // STANDBY" }
-        let hz = String(format: "%.2f", bpm / 60.0)
-        return String(format: "TRK // %03d BPM · %@ · %@ HZ", Int(bpm.rounded()), zoneLabel, hz)
-    }
-
-    private var statusTag: String {
-        if let lockedBeast {
-            let s = lockedScore.map { "\(Int($0.rounded()))/100" } ?? "--"
-            return "[ LOCK: \(lockedBeast.name.uppercased()) · \(s) ]"
-        }
-        if isReplay { return "[ REPLAY · 3D ]" }
-        if isLive { return "[ LIVE · BLE ]" }
-        return "[ STAGE · 3D ]"
-    }
-
+private struct TreatButton: View {
+    let action: () -> Void
+    @State private var taps = 0
     var body: some View {
-        ZStack {
-            // 4 góc khung ngắm [ ]
-            Canvas { ctx, size in
-                let pad: CGFloat = 10
-                let arm: CGFloat = 10
-                var path = Path()
-                // Trên trái
-                path.move(to: CGPoint(x: pad, y: pad + arm))
-                path.addLine(to: CGPoint(x: pad, y: pad))
-                path.addLine(to: CGPoint(x: pad + arm, y: pad))
-                // Trên phải
-                path.move(to: CGPoint(x: size.width - pad - arm, y: pad))
-                path.addLine(to: CGPoint(x: size.width - pad, y: pad))
-                path.addLine(to: CGPoint(x: size.width - pad, y: pad + arm))
-                // Dưới trái
-                path.move(to: CGPoint(x: pad, y: size.height - pad - arm))
-                path.addLine(to: CGPoint(x: pad, y: size.height - pad))
-                path.addLine(to: CGPoint(x: pad + arm, y: size.height - pad))
-                // Dưới phải
-                path.move(to: CGPoint(x: size.width - pad - arm, y: size.height - pad))
-                path.addLine(to: CGPoint(x: size.width - pad, y: size.height - pad))
-                path.addLine(to: CGPoint(x: size.width - pad, y: size.height - pad - arm))
-                ctx.stroke(path, with: .color(Theme.ink.opacity(0.42)), style: StrokeStyle(lineWidth: 1))
+        Button {
+            taps += 1
+            action()
+        } label: {
+            HStack(spacing: 5) {
+                CherryArt(form: .twin, size: 20)
+                Text("Thả cherry")
             }
-            VStack {
-                HStack {
-                    GlyphScrambleText(telemetryLine)
-                        .font(.system(size: 9.5, weight: .semibold, design: .monospaced))
-                        .foregroundStyle(Theme.ink.opacity(0.82))
-                        .padding(.horizontal, 6).padding(.vertical, 3)
-                        .background(Theme.slab.opacity(0.68))
-                    Spacer()
-                }
-                Spacer()
-                HStack {
-                    Spacer()
-                    GlyphScrambleText(statusTag)
-                        .font(.system(size: 9.5, weight: .bold, design: .monospaced))
-                        .foregroundStyle(lockedBeast != nil ? Theme.amber : Theme.ink.opacity(0.75))
-                        .padding(.horizontal, 6).padding(.vertical, 3)
-                        .background(Theme.slab.opacity(0.72))
-                        .overlay {
-                            if lockedBeast != nil {
-                                Rectangle().strokeBorder(Theme.amber.opacity(0.85), lineWidth: 0.8)
-                            }
-                        }
-                }
-            }
-            .padding(14)
+            .boxed()
         }
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
+        .buttonStyle(.plain)
+        .background(Theme.slab.opacity(0.92))
+        .sensoryFeedback(.impact(weight: .light), trigger: taps)
     }
 }
 
@@ -438,6 +363,7 @@ private struct FullScreenStageView: View {
     @State private var skyHour: Double
     @State private var locked: Beast?
     @State private var celebrate = false
+    @State private var treats = 0
 
     init(report: DayReport, maxHR: Int, isToday: Bool) {
         self.report = report
@@ -462,29 +388,19 @@ private struct FullScreenStageView: View {
                 hour: skyHour,
                 strain: report.scores.strain,
                 celebrates: celebrate,
-                isPlaying: !reduceMotion
+                isPlaying: !reduceMotion,
+                treats: treats
             ) { beast in
                 locked = beast
             }
             .ignoresSafeArea()
-
-            TelemetryHUD(
-                bpm: currentBPM,
-                maxHR: maxHR,
-                isReplay: false,
-                isLive: isToday && live.bpm != nil,
-                lockedBeast: locked,
-                lockedScore: locked.flatMap { $0.score(in: report) }
-            )
-            .padding(.top, 52)
-            .padding(.bottom, 130)
 
             VStack {
                 HStack {
                     Spacer()
                     Button { dismiss() } label: { Image(systemName: "xmark").boxed() }
                         .buttonStyle(.plain)
-                        .background(Theme.slab.opacity(0.75))
+                        .background(Theme.slab.opacity(0.92))
                         .accessibilityLabel("Đóng sân 3D")
                 }
                 .padding(.horizontal, 16).padding(.top, 12)
@@ -492,8 +408,9 @@ private struct FullScreenStageView: View {
                 VStack(spacing: 12) {
                     HStack {
                         Text("BẦU TRỜI · \(Format.clock(hour: skyHour))")
-                            .font(.system(.caption, design: .monospaced, weight: .bold))
+                            .font(.system(.caption, weight: .bold).monospacedDigit())
                         Spacer()
+                        if !reduceMotion { TreatButton { treats += 1 } }
                         Button {
                             celebrate = true
                             Task {
@@ -508,8 +425,8 @@ private struct FullScreenStageView: View {
                     }
                     Slider(value: $skyHour, in: 0...23.95, step: 0.25)
                         .tint(Theme.amber)
-                    Text("Kéo ngang xoay 360° · Chụm 2 ngón phóng to · Chạm linh thú khóa mục tiêu")
-                        .font(.system(.caption2, design: .monospaced))
+                    Text(locked.map { b in b.name + (b.score(in: report).map { ": \(b.stat) \(Int($0.rounded()))" } ?? "") } ?? String(localized: "Kéo ngang để xoay, chụm để phóng to, chạm một linh thú để nó nhảy."))
+                        .font(.footnote)
                         .foregroundStyle(Theme.muted)
                 }
                 .padding(14)

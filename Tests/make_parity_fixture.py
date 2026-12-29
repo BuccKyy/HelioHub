@@ -1,5 +1,5 @@
-"""Sinh kết quả chuẩn từ Tests/scoring.py để ScoringTests đối chiếu bản Swift.
-Chạy từ gốc repo: python3 Tests/make_parity_fixture.py"""
+"""Sinh kết quả chuẩn từ backend/scoring.py để ScoringTests đối chiếu bản Swift.
+Chạy từ gốc repo: .venv/bin/python ios/Tests/make_parity_fixture.py"""
 
 import json
 import random
@@ -7,9 +7,9 @@ import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-import scoring as s  # noqa: E402
+from backend import scoring as s  # noqa: E402
 
 T0 = datetime(2026, 1, 1)
 rng = random.Random(42)

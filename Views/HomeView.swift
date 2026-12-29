@@ -1,11 +1,12 @@
 import SwiftUI
 
 struct HomeView: View {
-    var onOpenJournal: () -> Void = {}
-    var onOpenTraining: () -> Void = {}
+    var onOpen: (Tab) -> Void = { _ in }
     @Environment(DashboardViewModel.self) private var model
     @Environment(\.showsBeasts) private var showsBeasts
+    @Environment(\.openURL) private var openURL
     @AppStorage("wearableDevice") private var wearableDevice = WearableDevice.helioStrap
+    @AppStorage(Onboarding.key) private var needsOnboarding = false
     @State private var isSharing = false
     @State private var isBreathing = false
     @State private var court: WorkoutEntry?
@@ -18,8 +19,11 @@ struct HomeView: View {
 
     private var content: some View {
         ScrollView {
-            VStack(spacing: 22) {
-                if Season.isOn { ChristmasScene().padding(.horizontal, -16).padding(.bottom, -6) }
+            VStack(spacing: 16) {
+                Group {
+                    if Season.isOn { ChristmasScene() } else { CherryGarden() }
+                }
+                .padding(.horizontal, -16).padding(.bottom, -6)
                 PlayerHeader(report: model.report, level: model.level, isMock: model.source == .mock, isToday: model.isToday, maxHR: model.maxHR)
                 DayStrip()
                 if Reminders.isExpiringSoon(expiry: Reminders.expiry), let expiry = Reminders.expiry {
@@ -29,9 +33,27 @@ struct HomeView: View {
                     )
                 }
                 if let message = model.errorMessage {
-                    Notice(icon: "lock.fill", text: message)
+                    Notice(
+                        icon: "lock.fill",
+                        text: message,
+                        actions: [
+                            NoticeAction(title: String(localized: "Mở Cài đặt")) {
+                                if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                            },
+                            NoticeAction(title: String(localized: "Thử lại")) {
+                                Task { await model.refresh() }
+                            },
+                        ]
+                    )
                 } else if model.source == .live && model.hasNoData {
-                    Notice(icon: "heart.text.square.fill", text: wearableDevice.syncHint)
+                    Notice(
+                        icon: "heart.text.square.fill",
+                        text: wearableDevice.syncHint,
+                        actions: [
+                            NoticeAction(title: String(localized: "Dùng dữ liệu mẫu")) { model.source = .mock },
+                            NoticeAction(title: String(localized: "Xem lại hướng dẫn")) { needsOnboarding = true },
+                        ]
+                    )
                 }
                 if let report = model.report {
                     cards(report)
@@ -45,7 +67,7 @@ struct HomeView: View {
         .scrollIndicators(.hidden)
         .coversStatusBar()
         .refreshable { await model.refresh() }
-        .overlay(alignment: .bottom) { ZStack(alignment: .bottom) { NewWorkoutToast(onOpen: onOpenTraining); RecordToast() }.padding(.bottom, 14) }
+        .overlay(alignment: .bottom) { ZStack(alignment: .bottom) { NewWorkoutToast(onOpen: { onOpen(.training) }); RecordToast() }.padding(.bottom, 14) }
         .background { Theme.background }
     }
 
@@ -83,84 +105,38 @@ struct HomeView: View {
     @ViewBuilder
     private func cards(_ report: DayReport) -> some View {
         Group {
-            let text = report.statement(isToday: model.isToday)
-            Statement(head: text.head, rest: text.rest)
-            if model.isToday, let target = model.plan?.strain {
-                strainBudgetBar(strain: report.scores.strain, target: target)
+            let text = report.statement(isToday: model.isToday), note = model.isToday ? model.morningNote : nil
+            NavigationLink { ScoreDetailView(beast: .phoenix) } label: {
+                Statement(head: note?.why ?? text.head, rest: note != nil ? "" : report.scores.recovery == nil ? text.rest : PlayerStats.status(recovery: report.scores.recovery) + ".")
+                    .multilineTextAlignment(.leading)
             }
+            .buttonStyle(.plain)
+            .accessibilityHint("Mở cách tính Hồi phục")
+            if let note { MorningCard(note: note) }
+            HStack(alignment: .top, spacing: 10) {
+                TopicTile(title: String(localized: "Ngủ"), icon: "moon.stars.fill", color: Theme.sleep, value: report.sleep.map { Format.hoursMinutes($0.asleepMinutes) }, unit: String(localized: "giờ"), word: report.sleepVerdict ?? String(localized: "Chưa có đêm này")) { onOpen(.sleep) }
+                TopicTile(title: String(localized: "Tim"), icon: "heart.fill", color: Theme.heart, value: Format.number(report.daily.restingHR), unit: "bpm", word: report.restingVerdict) { onOpen(.heart) }
+                TopicTile(title: String(localized: "Tập"), icon: "figure.run", color: Theme.strain, value: Format.number(report.scores.strain), unit: "/100", word: report.workouts.isEmpty ? String(localized: "Chưa có buổi tập") : String(localized: "\(report.workouts.count) buổi tập")) { onOpen(.training) }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            if model.isToday {
+                if let plan = model.plan { TodayPlanRow(plan: plan, strain: report.scores.strain) }
+                QuickLog(onOpenJournal: { onOpen(.journal) })
+                if let insight = model.topJournalInsight, let diff = insight.effect.difference {
+                    JournalInsightRow(label: insight.label, outcome: insight.outcome, difference: diff, withCount: insight.effect.with.count, withoutCount: insight.effect.without.count) { onOpen(.journal) }
+                }
+            }
+            actions(report)
             if let warmup = warmupProgress {
                 warmupBanner(warmup)
             }
-            actions(report)
-            if shouldNudgeJournal {
-                Button(action: onOpenJournal) {
-                    TapedNote(tone: .rose, tilt: 0.6) {
-                        HStack(spacing: 12) {
-                            HandSketch(kind: .journalPen, size: 38, tint: Color(hex: 0x181613))
-                            Text("Chưa ghi nhật ký tối nay — chạm để ghi").font(.subheadline.weight(.semibold))
-                            Spacer()
-                            Image(systemName: "chevron.right").font(.caption).opacity(0.65)
-                        }
-                    }
-                }
-                .buttonStyle(.plain)
-            }
-            HStack(spacing: 14) {
-                NavigationLink { ScoreDetailView(beast: .phoenix) } label: { RecoveryCard(report: report) }
-                    .accessibilityHint("Mở cách tính Recovery")
-                NavigationLink { ScoreDetailView(beast: .dragon) } label: { StrainCard(report: report) }
-                    .accessibilityHint("Mở cách tính Strain")
-            }
-            .buttonStyle(.plain)
-            .fixedSize(horizontal: false, vertical: true)
-            .flips(on: report.id, order: 0)
-            .depthScroll()
-            NavigationLink { ScoreDetailView(beast: .qilin) } label: { EnergyCard(report: report, isToday: model.isToday) }
-                .buttonStyle(.plain)
-                .accessibilityHint("Mở cách tính Energy")
-                .flips(on: report.id, order: 1)
-                .depthScroll()
-            NavigationLink { SleepDetailView() } label: { SleepCard(report: report) }
-                .buttonStyle(.plain)
-                .accessibilityHint("Mở chi tiết giấc ngủ")
-                .flips(on: report.id, order: 2)
-                .depthScroll()
-            if model.isToday, let plan = model.plan { PlanCard(plan: plan, strain: report.scores.strain) }
-            BodySignalsCard(signals: model.bodySignals)
-            HeartCard(report: report, isToday: model.isToday, maxHR: model.maxHR)
             if showsBeasts {
                 NavigationLink { EvolutionView() } label: { EvolutionCard() }
                     .buttonStyle(.plain)
                     .accessibilityHint("Mở trang tiến hóa")
-                    .depthScroll()
             }
         }
         .animation(Motion.buff, value: report.id)
-    }
-
-    /// Thanh cân bằng nhanh giữa Strain hiện tại và ngân sách mục tiêu trong ngày.
-    private func strainBudgetBar(strain: Double?, target: ClosedRange<Double>) -> some View {
-        HStack(spacing: 10) {
-            Text("Ngân sách Strain")
-                .font(.caption.weight(.semibold)).foregroundStyle(Theme.muted)
-            GeometryReader { geo in
-                let w = geo.size.width / 100
-                Rectangle().fill(Theme.track).frame(height: 6).offset(y: 4)
-                Rectangle().fill(Theme.strain.opacity(0.65))
-                    .frame(width: max(2, (target.upperBound - target.lowerBound) * w), height: 6)
-                    .offset(x: target.lowerBound * w, y: 4)
-                if let strain {
-                    Rectangle().fill(Theme.ink)
-                        .frame(width: 2.5, height: 14)
-                        .offset(x: min(max(0, strain * w - 1.25), geo.size.width - 2.5))
-                }
-            }
-            .frame(height: 14)
-            Text("\(Int(target.lowerBound))–\(Int(target.upperBound))")
-                .font(.system(.caption, design: .monospaced, weight: .semibold)).monospacedDigit()
-        }
-        .padding(.horizontal, 12).padding(.vertical, 10)
-        .overlay { Rectangle().strokeBorder(Theme.line) }
     }
 
     /// Thanh tiến độ gom gọn trạng thái "đang gom dữ liệu" trong 14 đêm đầu đeo vòng.
@@ -179,7 +155,7 @@ struct HomeView: View {
                     HStack {
                         Text("Đang học mức nền của bạn").font(.caption.weight(.bold))
                         Spacer()
-                        Text("\(w.nights)/\(w.bodyNeed) đêm").font(.system(.caption, design: .monospaced, weight: .bold))
+                        Text("\(w.nights)/\(w.bodyNeed) đêm").font(.system(.caption, weight: .bold).monospacedDigit())
                     }
                     GeometryReader { geo in
                         Rectangle().fill(ink.opacity(0.16))
@@ -187,20 +163,16 @@ struct HomeView: View {
                     }
                     .frame(height: 5)
                     HStack(spacing: 8) {
-                        Text("Recovery \(min(w.nights, w.recoveryNeed))/\(w.recoveryNeed)")
+                        Text("Hồi phục \(min(w.nights, w.recoveryNeed))/\(w.recoveryNeed)")
                         Text("·").opacity(0.55)
                         Text("SRI \(min(w.nights, w.sriNeed))/\(w.sriNeed)")
                         Text("·").opacity(0.55)
                         Text("Nền \(w.nights)/\(w.bodyNeed)")
                     }
-                    .font(.system(.caption2, design: .monospaced)).monospacedDigit().opacity(0.8)
+                    .font(.caption2.monospacedDigit()).opacity(0.8)
                 }
             }
         }
-    }
-
-    private var shouldNudgeJournal: Bool {
-        model.isToday && model.habits(on: model.today) == nil && Calendar.current.component(.hour, from: Date()) >= 20
     }
 }
 
@@ -218,11 +190,11 @@ private struct NewWorkoutToast: View {
                     onOpen()
                 } label: {
                 HStack(spacing: 12) {
-                    Image(systemName: workout.kind.icon).font(.title3).foregroundStyle(Theme.amber)
+                    Image(systemName: workout.kind.icon).font(.heading(.title3)).foregroundStyle(Theme.amber)
                         .symbolEffect(.bounce, value: workout.id)
                     Text(workout.kind.label).fontWeight(.semibold)
                     Text("+\(workout.exp) EXP")
-                        .font(.system(.title3, design: .monospaced, weight: .heavy))
+                        .font(.heading(.title3, weight: .heavy).monospacedDigit())
                         .foregroundStyle(Theme.amber)
                     Text("Xem lại").font(.footnote).underline()
                 }
@@ -246,14 +218,32 @@ private struct NewWorkoutToast: View {
     }
 }
 
+private struct NoticeAction {
+    let title: String
+    let run: () -> Void
+}
+
 private struct Notice: View {
     let icon: String
     let text: String
+    var actions: [NoticeAction] = []
 
     var body: some View {
-        HStack(alignment: .top, spacing: 10) {
-            Image(systemName: icon).foregroundStyle(Theme.amber)
-            Text(text).fixedSize(horizontal: false, vertical: true)
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .top, spacing: 10) {
+                Image(systemName: icon).foregroundStyle(Theme.amber)
+                Text(text).fixedSize(horizontal: false, vertical: true)
+            }
+            if !actions.isEmpty {
+                HStack(spacing: 8) {
+                    ForEach(Array(actions.enumerated()), id: \.offset) { _, action in
+                        Button(action: action.run) {
+                            Text(action.title).frame(maxWidth: .infinity).boxed()
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
         }
         .font(.footnote)
         .padding(14)
@@ -262,7 +252,48 @@ private struct Notice: View {
     }
 }
 
-private struct DayStrip: View {
+/// Một phát hiện rõ ràng nhất từ Nhật ký (tính hoàn toàn trên máy, ngưỡng 3 SE Welch).
+private struct JournalInsightRow: View {
+    let label: String
+    let outcome: Outcome
+    let difference: Double
+    let withCount: Int
+    let withoutCount: Int
+    let onOpen: () -> Void
+
+    var body: some View {
+        Button(action: onOpen) {
+            HStack(alignment: .center, spacing: 12) {
+                Image(systemName: "waveform.path.ecg.text")
+                    .font(.body)
+                    .foregroundStyle(Theme.amber)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("\(label) → \(outcome.name)")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Theme.ink)
+                    Text("\(withCount) đêm có · \(withoutCount) đêm không · chỉ đi kèm")
+                        .font(.caption)
+                        .foregroundStyle(Theme.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 6)
+                Text(outcome.formatDelta(difference))
+                    .font(.system(.subheadline, weight: .bold).monospacedDigit())
+                    .foregroundStyle(Theme.ink)
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .overlay { Rectangle().strokeBorder(Theme.line) }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint("Mở tab Nhật ký")
+    }
+}
+
+struct DayStrip: View {
     @Environment(DashboardViewModel.self) private var model
     private static let locale = Language.locale
 
@@ -276,9 +307,9 @@ private struct DayStrip: View {
                     } label: {
                         VStack(spacing: 3) {
                             Text(day.formatted(.dateTime.weekday(.narrow).locale(Self.locale))).font(.caption2.weight(.medium))
-                            Text(day.formatted(.dateTime.day())).font(.system(.callout, design: .monospaced, weight: .bold))
+                            Text(day.formatted(.dateTime.day())).font(.system(.callout, weight: .bold).monospacedDigit())
                         }
-                        .frame(width: 46, height: 52)
+                        .frame(minWidth: 46, minHeight: 52)
                         .foregroundStyle(selected ? Theme.paper : Theme.ink)
                         .background(selected ? Theme.ink : .clear)
                         .overlay { Rectangle().strokeBorder(selected ? Theme.ink : Theme.line) }
@@ -293,6 +324,7 @@ private struct DayStrip: View {
         }
         .scrollIndicators(.hidden)
         .defaultScrollAnchor(.trailing)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .sensoryFeedback(.selection, trigger: model.selectedDay)
         .padding(.horizontal, -16)
     }

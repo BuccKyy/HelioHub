@@ -29,13 +29,13 @@ struct ShareCard: View {
             .environment(\.colorScheme, .dark)
             .frame(height: 236)
             .doubleFrame()
-            Text(headline).font(.system(size: 27, weight: .bold, design: .serif)).tracking(-0.4).lineLimit(2).minimumScaleFactor(0.8)
+            Text(headline).font(.heading(size: 27, weight: .bold)).tracking(-0.4).lineLimit(2).minimumScaleFactor(0.8)
             HStack(spacing: 0) {
                 ForEach(Beast.allCases) { beast in
                     VStack(alignment: .leading, spacing: 1) {
                         Text(beast.stat).font(.system(size: 12)).foregroundStyle(Theme.muted)
                         Text(beast.score(in: report).map { "\(Int($0.rounded()))" } ?? "–")
-                            .font(.system(size: 27, weight: .semibold, design: .monospaced)).foregroundStyle(beast.body)
+                            .font(.heading(size: 27, weight: .semibold).monospacedDigit()).foregroundStyle(beast.body)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -44,7 +44,7 @@ struct ShareCard: View {
             HStack {
                 fact(String(localized: "Ngủ"), report.sleep.map { Format.duration($0.asleepMinutes) })
                 Spacer()
-                fact("HRV", Format.number(report.daily.hrvAvgMs).map { "\($0) ms" })
+                fact("HRV", Format.number(report.hrv.value).map { "\($0) ms" })
                 Spacer()
                 fact(String(localized: "Nhịp nghỉ"), Format.number(report.daily.restingHR).map { "\($0) bpm" })
             }
@@ -124,9 +124,9 @@ struct ReceiptCard: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("HELIO HUB // PHIẾU ĐO").font(.system(size: 13, weight: .bold, design: .monospaced))
+                    Text("HELIO HUB // PHIẾU ĐO").font(.system(size: 13, weight: .bold).monospacedDigit())
                     Text(report.day.formatted(.dateTime.weekday(.wide).day().month(.defaultDigits).year().locale(Language.locale)))
-                        .font(.system(size: 11, design: .monospaced)).foregroundStyle(Theme.muted)
+                        .font(.system(size: 11).monospacedDigit()).foregroundStyle(Theme.muted)
                 }
                 Spacer()
                 Canvas { context, size in
@@ -144,7 +144,7 @@ struct ReceiptCard: View {
                         Text(b.score(in: report).map { "\(Int($0.rounded())) / 100" } ?? "CHƯA CÓ")
                             .fontWeight(.bold).foregroundStyle(b.body)
                     }
-                    .font(.system(size: 14, design: .monospaced))
+                    .font(.system(size: 14).monospacedDigit())
                 }
             }
             dashedLine
@@ -157,13 +157,13 @@ struct ReceiptCard: View {
             }
             dashedLine
             VStack(alignment: .leading, spacing: 6) {
-                Text("MÃ VẠCH NHỊP TIM 24 GIỜ").font(.system(size: 11, weight: .bold, design: .monospaced)).foregroundStyle(Theme.muted)
+                Text("MÃ VẠCH NHỊP TIM 24 GIỜ").font(.system(size: 11, weight: .bold).monospacedDigit()).foregroundStyle(Theme.muted)
                 barcode
                     .frame(height: 110)
                 HStack {
                     Text("00:00"); Spacer(); Text("06:00"); Spacer(); Text("12:00"); Spacer(); Text("18:00"); Spacer(); Text("24:00")
                 }
-                .font(.system(size: 10, design: .monospaced)).foregroundStyle(Theme.muted)
+                .font(.system(size: 10).monospacedDigit()).foregroundStyle(Theme.muted)
             }
             Spacer(minLength: 0)
             dashedLine
@@ -174,7 +174,7 @@ struct ReceiptCard: View {
                     .padding(.horizontal, 5).padding(.vertical, 2)
                     .overlay { Rectangle().strokeBorder(Theme.ink.opacity(0.6), lineWidth: 0.8) }
             }
-            .font(.system(size: 10, design: .monospaced)).foregroundStyle(Theme.muted)
+            .font(.system(size: 10).monospacedDigit()).foregroundStyle(Theme.muted)
         }
         .padding(24)
         .foregroundStyle(Theme.ink)
@@ -205,7 +205,7 @@ struct ReceiptCard: View {
             Spacer()
             Text(v).fontWeight(.semibold)
         }
-        .font(.system(size: 12, design: .monospaced))
+        .font(.system(size: 12).monospacedDigit())
     }
 
     private var barcode: some View {
@@ -249,9 +249,9 @@ struct WeeklyDigestCard: View {
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 6) {
                         HandSketch(kind: .cherry, size: 20)
-                        Text("HELIO HUB // TỔNG KẾT 7 NGÀY").font(.system(size: 13, weight: .bold, design: .monospaced))
+                        Text("HELIO HUB // TỔNG KẾT 7 NGÀY").font(.system(size: 13, weight: .bold).monospacedDigit())
                     }
-                    Text(spanLabel).font(.system(size: 11, design: .monospaced)).foregroundStyle(Theme.muted)
+                    Text(spanLabel).font(.system(size: 11).monospacedDigit()).foregroundStyle(Theme.muted)
                 }
                 Spacer()
                 Canvas { context, size in
@@ -260,7 +260,7 @@ struct WeeklyDigestCard: View {
                 .frame(width: 52, height: 46)
                 .overlay { Rectangle().strokeBorder(Theme.ink, lineWidth: 1) }
             }
-            Text(headline).font(.system(size: 24, weight: .bold, design: .serif)).tracking(-0.3).lineLimit(2).minimumScaleFactor(0.8)
+            Text(headline).font(.heading(size: 24, weight: .bold)).tracking(-0.3).lineLimit(2).minimumScaleFactor(0.8)
             sleepBars
             HStack(spacing: 0) {
                 metric(String(localized: "HRV TB"), Format.number(avgHRV).map { "\($0) ms" }, Theme.recovery)
@@ -280,7 +280,7 @@ struct WeeklyDigestCard: View {
                     .padding(.horizontal, 5).padding(.vertical, 2)
                     .overlay { Rectangle().strokeBorder(Theme.ink.opacity(0.6), lineWidth: 0.8) }
             }
-            .font(.system(size: 10, design: .monospaced)).foregroundStyle(Theme.muted)
+            .font(.system(size: 10).monospacedDigit()).foregroundStyle(Theme.muted)
         }
         .padding(24)
         .foregroundStyle(Theme.ink)
@@ -314,7 +314,7 @@ struct WeeklyDigestCard: View {
         let nights = week.map { ($0.day, $0.sleep?.asleepMinutes ?? 0) }
         let maxMin = max(540.0, nights.map(\.1).max() ?? 480)
         return VStack(alignment: .leading, spacing: 6) {
-            Text("GIẤC NGỦ 7 ĐÊM (MỐC 7G30)").font(.system(size: 10, weight: .bold, design: .monospaced)).foregroundStyle(Theme.muted)
+            Text("GIẤC NGỦ 7 ĐÊM (MỐC 7G30)").font(.system(size: 10, weight: .bold).monospacedDigit()).foregroundStyle(Theme.muted)
             ZStack(alignment: .bottomLeading) {
                 GeometryReader { geo in
                     let yGoal = geo.size.height * (1 - 450.0 / maxMin)
@@ -332,7 +332,7 @@ struct WeeklyDigestCard: View {
                                 .fill(item.1 > 0 ? Theme.sleep : Theme.line)
                                 .frame(height: max(3, CGFloat(item.1 / maxMin) * 110))
                             Text(item.0.formatted(.dateTime.weekday(.narrow).locale(Language.locale)))
-                                .font(.system(size: 10, design: .monospaced)).foregroundStyle(Theme.muted)
+                                .font(.system(size: 10).monospacedDigit()).foregroundStyle(Theme.muted)
                         }
                         .frame(maxWidth: .infinity)
                     }
@@ -346,8 +346,8 @@ struct WeeklyDigestCard: View {
 
     private func metric(_ label: String, _ value: String?, _ color: Color) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(label).font(.system(size: 10, design: .monospaced)).foregroundStyle(Theme.muted)
-            Text(value ?? "–").font(.system(size: 18, weight: .bold, design: .monospaced)).foregroundStyle(value == nil ? Theme.muted : color)
+            Text(label).font(.system(size: 10).monospacedDigit()).foregroundStyle(Theme.muted)
+            Text(value ?? "–").font(.system(size: 18, weight: .bold).monospacedDigit()).foregroundStyle(value == nil ? Theme.muted : color)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -358,7 +358,7 @@ struct WeeklyDigestCard: View {
             Spacer()
             Text(v).fontWeight(.semibold)
         }
-        .font(.system(size: 11, design: .monospaced))
+        .font(.system(size: 11).monospacedDigit())
     }
 }
 
@@ -384,7 +384,7 @@ struct ShareSheet: View {
         }
         VStack(spacing: 12) {
             HStack {
-                Text("Chia sẻ").font(.title3.bold())
+                Text("Chia sẻ").font(.heading(.title3, weight: .bold))
                 Spacer()
                 Button { dismiss() } label: { Image(systemName: "xmark").boxed() }.buttonStyle(.plain).accessibilityLabel("Đóng")
             }

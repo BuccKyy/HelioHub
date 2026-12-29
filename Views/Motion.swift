@@ -57,9 +57,6 @@ struct CoreLoop: UIViewRepresentable {
     let key: String
     /// Nhanh chậm so với lúc dựng; đổi giữa chừng không làm hình nhảy cóc, 0 là đứng lại.
     var speed = 1.0
-    /// Đổi số thì gọi `poke`.
-    var pokes = 0
-    var poke: (CALayer) -> Void = { _ in }
     let build: (CALayer, CGSize, UITraitCollection) -> Void
 
     func makeUIView(context: Context) -> Host {
@@ -72,16 +69,11 @@ struct CoreLoop: UIViewRepresentable {
         view.build = build
         view.key = key
         view.pace(speed)
-        if view.pokes != pokes {
-            view.pokes = pokes
-            poke(view.layer)
-        }
     }
 
     final class Host: UIView {
         var build: ((CALayer, CGSize, UITraitCollection) -> Void)?
         var key = "" { didSet { if key != oldValue { setNeedsLayout() } } }
-        var pokes = 0
         private var built: (key: String, size: CGSize, style: UIUserInterfaceStyle)?
 
         private var speed = 1.0

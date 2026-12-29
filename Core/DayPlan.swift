@@ -41,7 +41,7 @@ struct DayPlan: Equatable, Sendable {
         if let recovery = report.scores.recovery {
             // Cùng mốc 34 và 67 với trạng thái nhân vật.
             var target = recovery >= 67 ? 55.0...75 : recovery >= 34 ? 35.0...55 : 10.0...30
-            why.append("Recovery \(Int(recovery.rounded()))")
+            why.append(String(localized: "Hồi phục \(Int(recovery.rounded()))"))
             var isEased = false
             if let debt, debt.minutes >= Self.highDebt {
                 why.append(String(localized: "nợ ngủ \(Int((debt.minutes / 60).rounded())) giờ"))

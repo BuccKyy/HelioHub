@@ -8,7 +8,7 @@ struct RecoveryCard: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        StatCard(title: "Recovery", subtitle: "HP", icon: "heart.fill", color: Theme.recovery, beast: .phoenix, score: report.scores.recovery) {
+        StatCard(title: Beast.phoenix.stat, icon: "heart.fill", color: Theme.recovery, beast: .phoenix, score: report.scores.recovery) {
             VStack(spacing: 8) {
                 PixelHeart(level: shown / 100, sloshing: sloshing, color: Theme.recovery)
                 HStack(spacing: 4) {
@@ -29,7 +29,7 @@ struct RecoveryCard: View {
             }
             VStack(spacing: 6) {
                 metric("HRV", report.hrv.value, "ms", base: report.hrv.base)
-                metric("RHR", report.daily.restingHR, "bpm", base: report.rhrBaseline)
+                metric(String(localized: "Nhịp nghỉ"), report.daily.restingHR, "", base: report.rhrBaseline)
             }
         }
         .onVisible($visible)

@@ -24,7 +24,7 @@ private struct Score: View {
 
     var body: some View {
         if let value {
-            Text("\(Int(value.rounded()))").font(.system(size: size, weight: .semibold, design: .monospaced))
+            Text("\(Int(value.rounded()))").font(.heading(size: size, weight: .semibold).monospacedDigit())
                 .contentTransition(.numericText(value: value))
         } else {
             Text("Chưa có").font(.system(size: min(13, size))).foregroundStyle(quiet)
@@ -74,9 +74,10 @@ struct TeamView: View {
                     VStack(spacing: 0) {
                         Critter(beast: beast, entry: entry, pixel: 1.65)
                         Text(beast.score(in: entry.snapshot).map { "\(Int($0.rounded()))" } ?? "–")
-                            .font(.system(size: 14, weight: .bold, design: .monospaced))
+                            .font(.system(size: 14, weight: .bold).monospacedDigit())
                         Text(shortCode(beast))
-                            .font(.system(size: 8, weight: .semibold, design: .monospaced))
+                            .font(.system(size: 11, weight: .semibold).monospacedDigit())
+                            .lineLimit(1).minimumScaleFactor(0.85)
                             .opacity(0.72)
                     }
                     .frame(maxWidth: .infinity)
@@ -175,7 +176,7 @@ struct TeamView: View {
 private struct SampleTag: View {
     var body: some View {
         Text("MẪU")
-            .font(.system(size: 9, weight: .bold, design: .monospaced))
+            .font(.system(size: 11, weight: .bold).monospacedDigit())
             .foregroundStyle(Color(hex: 0x181613))
             .padding(.horizontal, 5).padding(.vertical, 1.5)
             .background(Color(hex: 0xFCEB78))
@@ -246,7 +247,7 @@ struct StatView: View {
             Circle().inset(by: 2.5).trim(from: 0, to: (score ?? 0) / 100).stroke(.white, lineWidth: 5).rotationEffect(.degrees(-90))
             VStack(spacing: 0) {
                 Critter(beast: entry.beast, entry: entry, pixel: 1.7)
-                Text(score.map { "\(Int($0.rounded()))" } ?? "–").font(.system(size: 16, weight: .semibold, design: .monospaced))
+                Text(score.map { "\(Int($0.rounded()))" } ?? "–").font(.system(size: 16, weight: .semibold).monospacedDigit())
             }
             .offset(y: -2)
         }
@@ -269,7 +270,7 @@ struct StatView: View {
                         if snapshot.isSample {
                             SampleTag()
                         } else {
-                            Text(Format.clock(snapshot.updated)).font(.system(.caption2, design: .monospaced)).foregroundStyle(quiet)
+                            Text(Format.clock(snapshot.updated)).font(.caption2.monospacedDigit()).foregroundStyle(quiet)
                         }
                     }
                 }

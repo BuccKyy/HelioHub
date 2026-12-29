@@ -9,7 +9,7 @@ struct BodySignalsCard: View {
             if signals.state == .alert {
                 TapedNote(tone: .rose, tilt: -0.5) {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text(head).font(.system(.headline, design: .serif, weight: .bold)).fixedSize(horizontal: false, vertical: true)
+                        Text(head).font(.system(.headline, weight: .bold)).fixedSize(horizontal: false, vertical: true)
                         if let note {
                             Text(note).font(.footnote).opacity(0.85).fixedSize(horizontal: false, vertical: true)
                         }

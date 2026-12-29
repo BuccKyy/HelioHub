@@ -20,11 +20,13 @@ struct BeastGreetingView: View {
     }
 
     private var timeGreeting: String {
-        let h = Calendar.current.component(.hour, from: startedAt)
         let name = playerName.trimmingCharacters(in: .whitespacesAndNewlines)
         let who = name.isEmpty ? String(localized: "bạn") : name
-        if Season.isOn { return Season.greeting(startedAt, name: who) }
-        switch h {
+        return Season.isOn ? Season.greeting(startedAt, name: who) : Self.hello(startedAt, name: who)
+    }
+
+    static func hello(_ date: Date, name who: String) -> String {
+        switch Calendar.current.component(.hour, from: date) {
         case 5..<11: return String(localized: "Chào buổi sáng, \(who).")
         case 11..<14: return String(localized: "Chào buổi trưa, \(who).")
         case 14..<18: return String(localized: "Chào buổi chiều, \(who).")
@@ -50,7 +52,7 @@ struct BeastGreetingView: View {
             String(localized: "Tôi đã sẵn sàng đọc nhịp tim nghỉ và mức nền sáng nay cùng bạn."),
         ]
         case .dragon: [
-            String(localized: "Sẵn sàng ra sân chưa? Vào kiểm tra ngân sách Strain hôm nay nhé."),
+            String(localized: "Sẵn sàng ra sân chưa? Vào kiểm tra ngân sách Vận động hôm nay nhé."),
             String(localized: "Giữ cường độ thông minh — mạnh mẽ nhưng không để quá tải bất ngờ."),
             String(localized: "Mỗi buổi tập đều ghi dấu nhịp tim. Hôm nay ta nhắm mức nào đây?"),
         ]
@@ -76,11 +78,11 @@ struct BeastGreetingView: View {
                 HStack(spacing: 8) {
                     CherryArt(form: cherryForm, size: 32)
                     GlyphScrambleText("GREET // \(beast.name.uppercased()) · \(Format.clock(startedAt))")
-                        .font(.system(size: 11, weight: .semibold, design: .monospaced))
+                        .font(.system(size: 11, weight: .semibold).monospacedDigit())
                         .foregroundStyle(Theme.muted)
                     Spacer()
                     Text(beast.stat.uppercased())
-                        .font(.system(size: 10, weight: .bold, design: .monospaced))
+                        .font(.system(size: 11, weight: .bold).monospacedDigit())
                         .foregroundStyle(beast.body)
                         .padding(.horizontal, 6).padding(.vertical, 2)
                         .overlay { Rectangle().strokeBorder(beast.body.opacity(0.7), lineWidth: 1) }
@@ -97,7 +99,7 @@ struct BeastGreetingView: View {
 
                 VStack(alignment: .leading, spacing: 8) {
                     Text(timeGreeting)
-                        .font(.system(.title2, design: .serif, weight: .bold))
+                        .font(.heading(.title2, weight: .bold))
                         .foregroundStyle(Theme.ink)
                     Text(message)
                         .font(.subheadline)
@@ -118,11 +120,11 @@ struct BeastGreetingView: View {
                     .frame(height: 3)
                     HStack {
                         Text("Chạm bất kỳ đâu để vào")
-                            .font(.system(.caption2, design: .monospaced))
+                            .font(.caption2.monospacedDigit())
                             .foregroundStyle(Theme.muted)
                         Spacer()
                         Text("Vào ngay →")
-                            .font(.system(.caption, design: .monospaced, weight: .bold))
+                            .font(.system(.caption, weight: .bold).monospacedDigit())
                             .foregroundStyle(Theme.ink)
                     }
                 }

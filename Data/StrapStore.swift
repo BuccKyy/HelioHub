@@ -201,7 +201,7 @@ extension StrapData {
 /// Khóa của vòng, chỉ nằm trong Keychain của iPhone này.
 enum StrapKey {
     private static let query: [CFString: Any] = [
-        kSecClass: kSecClassGenericPassword, kSecAttrService: "HelioHub.strap", kSecAttrAccount: "authKey",
+        kSecClass: kSecClassGenericPassword, kSecAttrService: "com.duc.HelioHub.strap", kSecAttrAccount: "authKey",
     ]
 
     /// Nhận 32 ký tự hex, có hoặc không có `0x` ở đầu.

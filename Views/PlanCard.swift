@@ -1,5 +1,58 @@
 import SwiftUI
 
+/// Một dòng trên Home: hôm nay nên tập tới đâu và lên giường lúc nào. Chạm để xem đủ kế hoạch.
+struct TodayPlanRow: View {
+    let plan: DayPlan
+    let strain: Double?
+    @AppStorage("sleepMode") private var sleepMode = SleepMode.peak
+    @State private var isOpen = false
+
+    var body: some View {
+        let bed = plan.usualWake == nil ? nil : plan.schedule(for: sleepMode, strain: strain)?.bed
+        if plan.strain != nil || bed != nil {
+            Button { isOpen = true } label: {
+                HStack(alignment: .top, spacing: 12) {
+                    if let target = plan.strain {
+                        item(String(localized: "Vận động nên nhắm"), "\(Int(target.lowerBound))–\(Int(target.upperBound))", status(target))
+                    }
+                    if let bed { item(String(localized: "Lên giường lúc"), PlanCard.clock(bed), sleepMode.label) }
+                    Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(Theme.muted).frame(maxHeight: .infinity)
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(14)
+                .foregroundStyle(Theme.ink)
+                .overlay { Rectangle().strokeBorder(Theme.ink) }
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .combine)
+            .accessibilityHint("Mở kế hoạch hôm nay")
+            .sheet(isPresented: $isOpen) {
+                ScrollView { PlanCard(plan: plan, strain: strain).padding(20) }
+                    .background { Theme.background }
+                    .presentationDetents([.medium, .large])
+                    .presentationDragIndicator(.visible)
+            }
+        }
+    }
+
+    private func item(_ name: String, _ value: String, _ note: String?) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(name).font(.footnote).foregroundStyle(Theme.muted)
+            Text(value).font(.heading(.title2, weight: .semibold).monospacedDigit())
+            if let note { Text(note).font(.footnote) }
+        }
+        .multilineTextAlignment(.leading)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func status(_ target: ClosedRange<Double>) -> String? {
+        guard let strain else { return nil }
+        let now = Int(strain.rounded())
+        return strain > target.upperBound ? String(localized: "Đang \(now), nên nghỉ") : strain >= target.lowerBound ? String(localized: "Đang \(now), đã đủ") : String(localized: "Đang \(now), còn tập được")
+    }
+}
+
 struct PlanCard: View {
     let plan: DayPlan
     let strain: Double?
@@ -10,14 +63,14 @@ struct PlanCard: View {
             if let target = plan.strain {
                 HStack(alignment: .center, spacing: 10) {
                     HandSketch(kind: .courtBall, size: 48)
-                    Text("Strain nên nhắm").font(.subheadline)
+                    Text("Vận động nên nhắm").font(.subheadline)
                     Spacer(minLength: 8)
-                    Text("\(Int(target.lowerBound))–\(Int(target.upperBound))").font(.system(.title2, design: .monospaced, weight: .semibold))
+                    Text("\(Int(target.lowerBound))–\(Int(target.upperBound))").font(.heading(.title2, weight: .semibold).monospacedDigit())
                 }
                 bar(target)
                 Text(progress(target)).font(.footnote).foregroundStyle(Theme.muted)
             } else {
-                EmptyHint(text: String(localized: "Chưa có Recovery hôm nay nên app chưa gợi ý mức Strain."))
+                EmptyHint(text: String(localized: "Chưa có Hồi phục hôm nay nên app chưa gợi ý mức Vận động."))
             }
             Divider().overlay(Theme.line)
             if let scheduled = plan.schedule(for: sleepMode, strain: strain), let wake = plan.usualWake {
@@ -26,12 +79,12 @@ struct PlanCard: View {
                     HandSketch(kind: .sleepMoon, size: 48)
                     Text("Lên giường lúc").font(.subheadline)
                     Spacer(minLength: 8)
-                    Text(clock(scheduled.bed)).font(.system(.title2, design: .monospaced, weight: .semibold))
+                    Text(Self.clock(scheduled.bed)).font(.heading(.title2, weight: .semibold).monospacedDigit())
                 }
-                Text("Chế độ \(sleepMode.label): ngủ \(Format.duration(scheduled.need)) (có tính phụ tải Strain) để dậy khoảng \(clock(wake)).").font(.footnote).foregroundStyle(Theme.muted)
+                Text("Chế độ \(sleepMode.label): ngủ \(Format.duration(scheduled.need)) (có tính phụ tải Vận động) để dậy khoảng \(Self.clock(wake)).").font(.footnote).foregroundStyle(Theme.muted)
                 if let countdown = bedtimeCountdown(scheduled.bed) {
                     Text(countdown)
-                        .font(.system(.caption, design: .monospaced, weight: .semibold))
+                        .font(.system(.caption, weight: .semibold).monospacedDigit())
                         .foregroundStyle(Theme.sleep)
                 }
             } else {
@@ -51,7 +104,7 @@ struct PlanCard: View {
         return String(localized: "Còn \(Format.duration(minutes)) tới giờ lên giường")
     }
 
-    private func clock(_ minutes: Double) -> String { Format.clock(hour: (minutes / 60 + 24).truncatingRemainder(dividingBy: 24)) }
+    static func clock(_ minutes: Double) -> String { Format.clock(hour: (minutes / 60 + 24).truncatingRemainder(dividingBy: 24)) }
 
     private func progress(_ target: ClosedRange<Double>) -> String {
         let why = String(localized: "Dựa trên \(plan.reasons.joined(separator: ", ")).")

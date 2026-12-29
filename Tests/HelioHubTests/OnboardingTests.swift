@@ -33,6 +33,7 @@ final class OnboardingTests: XCTestCase {
             d.set("x", forKey: key)
             Onboarding.prepare(d)
             XCTAssertFalse(d.bool(forKey: Onboarding.key), key)
+            XCTAssertEqual(d.string(forKey: "playerName"), "DUC")
         }
     }
 }

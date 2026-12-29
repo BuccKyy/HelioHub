@@ -15,7 +15,7 @@ struct HelioWidgets: WidgetBundle {
 extension Beast: AppEnum {
     static let typeDisplayRepresentation: TypeDisplayRepresentation = "Linh thú"
     static let caseDisplayRepresentations: [Beast: DisplayRepresentation] = [
-        .phoenix: "Phụng, Recovery", .dragon: "Rồng, Strain", .qilin: "Lân, Energy", .turtle: "Quy, Sleep",
+        .phoenix: "Phụng, Hồi phục", .dragon: "Rồng, Vận động", .qilin: "Lân, Năng lượng", .turtle: "Quy, Giấc ngủ",
     ]
 }
 

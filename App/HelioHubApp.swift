@@ -100,11 +100,11 @@ struct RootView: View {
     private var tabs: some View {
         VStack(spacing: 0) {
             TabView(selection: $tab) {
-                HomeView(onOpenJournal: { tab = .journal }, onOpenTraining: { tab = .training }).tag(Tab.home).toolbar(.hidden, for: .tabBar)
+                HomeView { tab = $0 }.tag(Tab.home).toolbar(.hidden, for: .tabBar)
+                SleepTab().tag(Tab.sleep).toolbar(.hidden, for: .tabBar)
+                HeartTab().tag(Tab.heart).toolbar(.hidden, for: .tabBar)
                 TrainingView().tag(Tab.training).toolbar(.hidden, for: .tabBar)
-                TrendsView().tag(Tab.trends).toolbar(.hidden, for: .tabBar)
                 JournalView().tag(Tab.journal).toolbar(.hidden, for: .tabBar)
-                SettingsView().tag(Tab.settings).toolbar(.hidden, for: .tabBar)
             }
             TabBar(selection: $tab)
         }
@@ -168,7 +168,7 @@ struct RootView: View {
             Theme.background
             VStack(spacing: 10) {
                 HandSketch(kind: .lockBook, size: 74)
-                Text("HELIO HUB").font(.system(.title3, design: .monospaced, weight: .bold))
+                Text("HELIO HUB").font(.heading(.title3, weight: .bold).monospacedDigit())
                 Text("Dữ liệu được che khi rời app").font(.caption).foregroundStyle(Theme.muted)
             }
             .padding(24)
@@ -182,7 +182,7 @@ struct RootView: View {
             Theme.background
             VStack(spacing: 16) {
                 HandSketch(kind: .lockBook, size: 74)
-                Text("Helio Hub đang khóa").font(.system(.headline, design: .serif, weight: .bold))
+                Text("Helio Hub đang khóa").font(.system(.headline, weight: .bold))
                 if let lockError {
                     Text(lockError).font(.footnote).foregroundStyle(Theme.strain).multilineTextAlignment(.center)
                 }
@@ -229,23 +229,23 @@ struct RootView: View {
 }
 
 enum Tab: CaseIterable {
-    case home, training, trends, journal, settings
+    case home, sleep, heart, training, journal
     var label: String {
         switch self {
-        case .home: "Home"
+        case .home: String(localized: "Hôm nay")
+        case .sleep: String(localized: "Ngủ")
+        case .heart: String(localized: "Tim")
         case .training: String(localized: "Tập")
-        case .trends: String(localized: "Xu hướng")
         case .journal: String(localized: "Nhật ký")
-        case .settings: String(localized: "Cài đặt")
         }
     }
     var icon: String {
         switch self {
         case .home: "house"
+        case .sleep: "moon"
+        case .heart: "heart"
         case .training: "figure.run"
-        case .trends: "chart.xyaxis.line"
         case .journal: "square.and.pencil"
-        case .settings: "gearshape"
         }
     }
 }
@@ -255,30 +255,33 @@ private struct TabBar: View {
     @Binding var selection: Tab
 
     var body: some View {
-        HStack(spacing: 0) {
-            ForEach(Tab.allCases, id: \.self) { tab in
-                let isOn = tab == selection
-                Button { selection = tab } label: {
-                    VStack(spacing: 3) {
-                        Image(systemName: tab.icon).font(.body.weight(isOn ? .bold : .regular)).frame(height: 22)
-                        Text(tab.label).font(.caption.weight(isOn ? .bold : .regular))
-                    }
-                        .foregroundStyle(isOn ? Theme.ink : Theme.muted)
-                        .frame(maxWidth: .infinity, minHeight: 54)
-                        .overlay(alignment: .top) {
-                            if isOn {
-                                VStack(spacing: 2) { ForEach(0..<2, id: \.self) { _ in Rectangle().frame(height: 1) } }.foregroundStyle(Theme.ink)
-                            }
+        VStack(spacing: 0) {
+            if Season.isOn { LightString() }
+            HStack(spacing: 0) {
+                ForEach(Tab.allCases, id: \.self) { tab in
+                    let isOn = tab == selection
+                    Button { selection = tab } label: {
+                        VStack(spacing: 3) {
+                            Image(systemName: tab.icon).font(.body.weight(isOn ? .bold : .regular)).frame(height: 22)
+                            Text(tab.label).font(.caption.weight(isOn ? .bold : .regular)).lineLimit(1).minimumScaleFactor(0.7)
                         }
-                        .contentShape(.rect)
+                            .foregroundStyle(isOn ? Theme.ink : Theme.muted)
+                            .frame(maxWidth: .infinity, minHeight: 54)
+                            .overlay(alignment: .top) {
+                                if isOn {
+                                    VStack(spacing: 2) { ForEach(0..<2, id: \.self) { _ in Rectangle().frame(height: 1) } }.foregroundStyle(Theme.ink)
+                                }
+                            }
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(isOn ? .isSelected : [])
                 }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(isOn ? .isSelected : [])
             }
         }
-        .overlay(alignment: .top) { if Season.isOn { LightString().offset(y: -13) } }
         .background(alignment: .top) { Rectangle().fill(Theme.line).frame(height: 1) }
         .background { Theme.paper.padding(.bottom, -100) }  // phủ cả vùng vuốt về màn hình chính
         .sensoryFeedback(.selection, trigger: selection)
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)  // như thanh tab của iOS, không phình theo cỡ chữ lớn
     }
 }

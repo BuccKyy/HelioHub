@@ -53,7 +53,7 @@ enum Outcome: String, CaseIterable, Identifiable, Sendable {
         case .sleepHR: String(localized: "Nhịp tim khi ngủ")
         case .asleep: String(localized: "Thời gian ngủ")
         case .waso: String(localized: "Thức giữa giấc")
-        case .deep: "Deep"
+        case .deep: String(localized: "Ngủ sâu")
         }
     }
     var unit: String {
@@ -73,6 +73,10 @@ enum Outcome: String, CaseIterable, Identifiable, Sendable {
         case .deep: p.deep
         }
     }
+    func formatDelta(_ d: Double) -> String {
+        let n = Int(d.rounded())
+        return n == 0 ? String(localized: "Như nhau") : "\(n > 0 ? "+" : "−")\(abs(n)) \(unit)"
+    }
 }
 
 /// So các đêm có và không có một thói quen. Chỉ nói hai thứ đi kèm nhau, không nói cái nào gây ra cái nào.
@@ -87,11 +91,17 @@ struct Effect: Equatable, Sendable {
         guard isReady, let a = Stats.mean(with), let b = Stats.mean(without) else { return nil }
         return a - b
     }
+    /// Độ lệch tính theo sai số chuẩn (Welch); ≥ 3 thì coi là khác rõ.
+    var zScore: Double? {
+        guard let difference, let a = Stats.variance(with), let b = Stats.variance(without) else { return nil }
+        let error = (a / Double(with.count) + b / Double(without.count)).squareRoot()
+        guard error > 0 else { return nil }
+        return abs(difference) / error
+    }
     /// Khác biệt lớn gấp 3 lần sai số chuẩn (Welch). Ngưỡng cao vì app so 20 cặp cùng lúc, ngưỡng thấp sẽ hay báo nhầm.
     var isClear: Bool {
-        guard let difference, let a = Stats.variance(with), let b = Stats.variance(without) else { return false }
-        let error = (a / Double(with.count) + b / Double(without.count)).squareRoot()
-        return difference != 0 && abs(difference) >= 3 * error
+        guard let zScore else { return false }
+        return zScore >= 3
     }
 }
 
@@ -117,6 +127,14 @@ struct Journal: Codable, Equatable, Sendable {
         set { days[DayKey.text(day, calendar)] = newValue }
     }
     var count: Int { days.count }
+
+    /// Các thói quen hay ghi nhất. Không tính `day`, để nút trên Home không đổi chỗ ngay khi vừa chạm.
+    func frequent(_ n: Int, before day: Date, _ calendar: Calendar) -> [Habit] {
+        let key = DayKey.text(day, calendar), usual: [Habit] = [.coffee, .alcohol, .stress]
+        let all = usual + Habit.allCases.filter { !usual.contains($0) }
+        let counts = all.map { h in days.count { $0.key != key && $0.value.contains(h) } }
+        return all.indices.sorted { (counts[$1], $0) < (counts[$0], $1) }.prefix(n).map { all[$0] }
+    }
 
     mutating func addCustom(_ raw: String) {
         let clean = raw.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -165,11 +183,40 @@ struct Journal: Codable, Equatable, Sendable {
         return Effect(with: with, without: without)
     }
 
-    var csv: String {
-        let rows = days.sorted { $0.key < $1.key }.map { day, habits in
-            ([day] + Habit.allCases.map { habits.contains($0) ? "1" : "0" }).joined(separator: ",")
+    /// Cặp thói quen → chỉ số rõ nhất trong 90 ngày (chỉ trả về khi vượt ngưỡng 3 SE).
+    func topClearInsight(history: History, today: Date, calendar: Calendar) -> (label: String, outcome: Outcome, effect: Effect)? {
+        var best: (label: String, outcome: Outcome, effect: Effect, score: Double)?
+        let consider: (String, Outcome, Effect) -> Void = { label, outcome, eff in
+            guard eff.isClear, let z = eff.zScore, (eff.difference.map { Int($0.rounded()) != 0 } ?? false) else { return }
+            if best == nil || z > best!.score { best = (label, outcome, eff, z) }
         }
-        return (([String(localized: "Ngày")] + Habit.allCases.map(\.name)).joined(separator: ",") + "\n" + rows.joined(separator: "\n") + "\n")
+        for h in Habit.allCases {
+            for o in Outcome.allCases {
+                consider(h.name, o, effect(of: h, on: o, history: history, today: today, calendar: calendar))
+            }
+        }
+        for name in customNames {
+            for o in Outcome.allCases {
+                consider(name, o, effect(ofCustom: name, on: o, history: history, today: today, calendar: calendar))
+            }
+        }
+        return best.map { ($0.label, $0.outcome, $0.effect) }
+    }
+
+    private static func csvField(_ text: String) -> String {
+        guard text.contains(where: { $0 == "," || $0 == "\"" || $0 == "\n" || $0 == "\r" }) else { return text }
+        return "\"" + text.replacingOccurrences(of: "\"", with: "\"\"") + "\""
+    }
+
+    var csv: String {
+        let allKeys = Set(days.keys).union(customDays.keys).sorted()
+        let header = ([String(localized: "Ngày")] + Habit.allCases.map(\.name) + customNames).map(Self.csvField).joined(separator: ",")
+        let rows = allKeys.map { day in
+            let builtIn = days[day] ?? []
+            let custom = customDays[day] ?? []
+            return ([day] + Habit.allCases.map { builtIn.contains($0) ? "1" : "0" } + customNames.map { custom.contains($0) ? "1" : "0" }).joined(separator: ",")
+        }
+        return header + "\n" + rows.joined(separator: "\n") + (rows.isEmpty ? "" : "\n")
     }
 
     /// Nhật ký cho dữ liệu mẫu: cà phê muộn hay rơi vào trước đêm ngủ ít.

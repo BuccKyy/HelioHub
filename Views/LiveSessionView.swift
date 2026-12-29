@@ -79,9 +79,9 @@ struct LiveSessionView: View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
                 GlyphScrambleText(bpm != nil ? "LIVE HUD // BLE 1HZ" : "LIVE HUD // WAITING")
-                    .font(.system(size: 11, weight: .bold, design: .monospaced))
+                    .font(.system(size: 11, weight: .bold).monospacedDigit())
                     .foregroundStyle(bpm != nil ? Theme.recovery : Theme.amber)
-                Text("Tập trực tiếp · Bicep Telemetry").font(.system(.title3, design: .serif, weight: .bold))
+                Text("Tập trực tiếp · Bicep Telemetry").font(.heading(.title3, weight: .bold))
             }
             Spacer()
             Button { dismiss() } label: { Image(systemName: "xmark").boxed() }
@@ -97,22 +97,22 @@ struct LiveSessionView: View {
         return VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
                 Text(bpm.map { "\(Int($0.rounded()))" } ?? "––")
-                    .font(.system(size: 72, weight: .bold, design: .monospaced))
+                    .font(.heading(size: 72, weight: .bold).monospacedDigit())
                     .foregroundStyle(color)
                     .monospacedDigit()
                 Text("BPM")
-                    .font(.system(.headline, design: .monospaced, weight: .semibold))
+                    .font(.system(.headline, weight: .semibold).monospacedDigit())
                     .foregroundStyle(Theme.muted)
                 Spacer()
                 VStack(alignment: .trailing, spacing: 4) {
                     Text(zone.uppercased())
-                        .font(.system(.caption, design: .monospaced, weight: .bold))
+                        .font(.system(.caption, weight: .bold).monospacedDigit())
                         .foregroundStyle(color)
                         .padding(.horizontal, 7).padding(.vertical, 3)
                         .overlay { Rectangle().strokeBorder(color, lineWidth: 1) }
                     if let pct, let hz {
                         Text("\(pct)% MAX · \(hz)")
-                            .font(.system(.caption2, design: .monospaced))
+                            .font(.caption2.monospacedDigit())
                             .foregroundStyle(Theme.muted)
                     }
                 }
@@ -142,9 +142,9 @@ struct LiveSessionView: View {
         let recent = live.samples.filter { $0.date >= cutoff }
         return VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("SÓNG 60 GIÂY GẦN NHẤT").font(.system(size: 11, weight: .bold, design: .monospaced)).foregroundStyle(Theme.muted)
+                Text("SÓNG 60 GIÂY GẦN NHẤT").font(.system(size: 11, weight: .bold).monospacedDigit()).foregroundStyle(Theme.muted)
                 Spacer()
-                Text("\(recent.count) mẫu").font(.system(size: 11, design: .monospaced)).foregroundStyle(Theme.muted)
+                Text("\(recent.count) mẫu").font(.system(size: 11).monospacedDigit()).foregroundStyle(Theme.muted)
             }
             if recent.count >= 2 {
                 let bpms = recent.map(\.bpm)
@@ -184,10 +184,10 @@ struct LiveSessionView: View {
     private func hrrCard(bpm: Double?, elapsed: Double, remain: Double) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text("ĐO HẠ NHỊP 1 PHÚT (HRR-1M)").font(.system(size: 11, weight: .bold, design: .monospaced)).foregroundStyle(Theme.amber)
+                Text("ĐO HẠ NHỊP 1 PHÚT (HRR-1M)").font(.system(size: 11, weight: .bold).monospacedDigit()).foregroundStyle(Theme.amber)
                 Spacer()
                 if hrrStartAt != nil {
-                    Text("\(Int(ceil(remain)))s").font(.system(.subheadline, design: .monospaced, weight: .bold)).foregroundStyle(Theme.amber)
+                    Text("\(Int(ceil(remain)))s").font(.system(.subheadline, weight: .bold).monospacedDigit()).foregroundStyle(Theme.amber)
                 }
             }
             if let startBPM = hrrStartBPM, hrrStartAt != nil {
@@ -198,16 +198,16 @@ struct LiveSessionView: View {
                 .frame(height: 6)
                 let liveDrop = bpm.map { Int((startBPM - $0).rounded()) }
                 Text(String(localized: "Mốc dừng: \(Int(startBPM.rounded())) bpm") + (liveDrop.map { String(localized: " · đang hạ \($0) bpm") } ?? ""))
-                    .font(.system(.footnote, design: .monospaced)).foregroundStyle(Theme.ink)
+                    .font(.footnote.monospacedDigit()).foregroundStyle(Theme.ink)
             } else if let res = hrrResult {
                 let drop = Int((res.start - res.end).rounded())
                 HStack(alignment: .firstTextBaseline) {
                     Text("−\(drop) bpm")
-                        .font(.system(.title, design: .monospaced, weight: .bold))
+                        .font(.heading(.title, weight: .bold).monospacedDigit())
                         .foregroundStyle(drop >= 20 ? Theme.recovery : Theme.amber)
                     Spacer()
                     Text("\(Int(res.start.rounded())) → \(Int(res.end.rounded())) bpm")
-                        .font(.system(.footnote, design: .monospaced)).foregroundStyle(Theme.muted)
+                        .font(.footnote.monospacedDigit()).foregroundStyle(Theme.muted)
                 }
             } else {
                 Text("Bấm ngay khi vừa kết thúc hiệp bóng rổ hoặc set nặng, đứng thả lỏng 60 giây để đo tốc độ hồi tim.")
@@ -238,13 +238,13 @@ struct LiveSessionView: View {
     private var zonesCard: some View {
         let peak = max(10.0, zoneSeconds.max() ?? 10.0)
         return VStack(alignment: .leading, spacing: 10) {
-            Text("TÍCH LŨY 5 VÙNG TRONG PHIÊN").font(.system(size: 11, weight: .bold, design: .monospaced)).foregroundStyle(Theme.muted)
+            Text("TÍCH LŨY 5 VÙNG TRONG PHIÊN").font(.system(size: 11, weight: .bold).monospacedDigit()).foregroundStyle(Theme.muted)
             ForEach(Scoring.zones.indices, id: \.self) { i in
                 let sec = zoneSeconds[i]
                 let color = Motion.zoneColor(Scoring.zones[i].pct * Double(maxHR), maxHR: maxHR)
                 HStack(spacing: 10) {
                     Text("V\(5 - i) · \(Self.zoneNames[i])")
-                        .font(.system(.caption, design: .monospaced))
+                        .font(.caption.monospacedDigit())
                         .frame(width: 84, alignment: .leading)
                     GeometryReader { geo in
                         Rectangle().fill(Theme.track)
@@ -252,13 +252,13 @@ struct LiveSessionView: View {
                     }
                     .frame(height: 8)
                     Text(formatSeconds(sec))
-                        .font(.system(.caption, design: .monospaced, weight: .semibold))
+                        .font(.system(.caption, weight: .semibold).monospacedDigit())
                         .monospacedDigit()
                         .frame(width: 44, alignment: .trailing)
                 }
             }
             Text("Dưới Vùng 1: \(formatSeconds(belowSeconds))")
-                .font(.system(.caption2, design: .monospaced)).foregroundStyle(Theme.muted)
+                .font(.caption2.monospacedDigit()).foregroundStyle(Theme.muted)
         }
         .padding(14)
         .overlay { Rectangle().strokeBorder(Theme.line) }
@@ -267,7 +267,7 @@ struct LiveSessionView: View {
     private func statPill(_ label: String, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 1) {
             Text(label).font(.caption2).foregroundStyle(Theme.muted)
-            Text(value).font(.system(.footnote, design: .monospaced, weight: .semibold)).monospacedDigit()
+            Text(value).font(.system(.footnote, weight: .semibold).monospacedDigit())
         }
     }
 

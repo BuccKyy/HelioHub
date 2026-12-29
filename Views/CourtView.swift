@@ -63,7 +63,7 @@ struct CourtView: View {
                 Spacer(minLength: 0)
                 VStack(alignment: .trailing, spacing: 1) {
                     HStack(alignment: .firstTextBaseline, spacing: 4) {
-                        Text("\(Int(bpm.rounded()))").font(.system(size: 30, weight: .semibold, design: .monospaced)).foregroundStyle(Motion.zoneColor(bpm, maxHR: maxHR))
+                        Text("\(Int(bpm.rounded()))").font(.heading(size: 30, weight: .semibold).monospacedDigit()).foregroundStyle(Motion.zoneColor(bpm, maxHR: maxHR))
                         Text("bpm").font(.footnote).foregroundStyle(Theme.muted)
                     }
                     Text(zone == 0 ? "Dưới vùng 1" : "Vùng \(zone), \(["", String(localized: "khói nhẹ"), String(localized: "lửa nhỏ"), String(localized: "lửa vừa"), String(localized: "lửa lớn"), String(localized: "bão lửa")][zone])").font(.footnote)
@@ -97,7 +97,7 @@ struct CourtView: View {
                 }
                 Spacer(minLength: 0)
             }
-            .font(.system(.caption2, design: .monospaced)).monospacedDigit()
+            .font(.caption2.monospacedDigit())
             Text("Nhịp tim là số thật, chiếu nhanh gấp \(Int((workout.minutes * 60 / Self.seconds).rounded())) lần. \(workout.kind == .basketball ? String(localized: "Cú ném chỉ để minh họa, vòng không đếm bóng.") : String(localized: "Đường chạy chỉ để minh họa."))")
                 .font(.footnote).foregroundStyle(Theme.muted).lineLimit(2).frame(maxWidth: .infinity, alignment: .leading)
         }

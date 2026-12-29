@@ -26,7 +26,7 @@ struct BoxBreathingView: View {
             VStack(spacing: 24) {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Thở khung vuông").font(.title3.bold())
+                        Text("Thở khung vuông").font(.heading(.title3, weight: .bold))
                         Text("4 giây mỗi cạnh · giảm nhịp giao cảm").font(.caption).foregroundStyle(Theme.muted)
                     }
                     Spacer()
@@ -51,9 +51,9 @@ struct BoxBreathingView: View {
                     }
                     VStack(spacing: 10) {
                         GlyphScrambleText(isRunning ? Self.phases[phaseIndex] : String(localized: "Sẵn sàng"))
-                            .font(.system(.title2, design: .serif, weight: .bold))
+                            .font(.heading(.title2, weight: .bold))
                         Text(isRunning ? "\(remain)" : "4–4–4–4")
-                            .font(.system(size: 52, weight: .semibold, design: .monospaced)).monospacedDigit()
+                            .font(.heading(size: 52, weight: .semibold).monospacedDigit())
                         if let bpm = live.bpm {
                             liveReadout(bpm)
                         } else {
@@ -75,11 +75,11 @@ struct BoxBreathingView: View {
                 HStack(spacing: 24) {
                     VStack(spacing: 2) {
                         Text("Chu kỳ").font(.caption).foregroundStyle(Theme.muted)
-                        Text("\(cycle)").font(.system(.title3, design: .monospaced, weight: .bold))
+                        Text("\(cycle)").font(.heading(.title3, weight: .bold).monospacedDigit())
                     }
                     VStack(spacing: 2) {
                         Text("Thời gian").font(.caption).foregroundStyle(Theme.muted)
-                        Text(Format.duration(elapsed / 60)).font(.system(.title3, design: .monospaced, weight: .bold))
+                        Text(Format.duration(elapsed / 60)).font(.heading(.title3, weight: .bold).monospacedDigit())
                     }
                 }
                 .monospacedDigit()
@@ -110,11 +110,11 @@ struct BoxBreathingView: View {
         let delta = startBPM.map { Int(bpm.rounded()) - Int($0.rounded()) }
         return HStack(spacing: 6) {
             Text("\(Int(bpm.rounded())) bpm")
-                .font(.system(.subheadline, design: .monospaced, weight: .bold))
+                .font(.system(.subheadline, weight: .bold).monospacedDigit())
                 .foregroundStyle(Theme.heart)
             if let delta, isRunning {
                 Text(delta == 0 ? "0" : "\(delta > 0 ? "+" : "")\(delta)")
-                    .font(.system(.caption, design: .monospaced))
+                    .font(.caption.monospacedDigit())
                     .foregroundStyle(delta <= 0 ? Theme.recovery : Theme.amber)
             }
         }

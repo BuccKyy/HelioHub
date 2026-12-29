@@ -15,6 +15,8 @@ struct BeastStage: UIViewRepresentable {
     /// Vừa phá kỷ lục thì cả đàn cùng nhảy.
     let celebrates: Bool
     let isPlaying: Bool
+    /// Đổi số thì thả một trái cherry xuống sân.
+    var treats = 0
     let onTap: (Beast) -> Void
 
     func makeCoordinator() -> StageScene { StageScene() }
@@ -37,6 +39,7 @@ struct BeastStage: UIViewRepresentable {
         stage.dress(looks)
         stage.setSky(hour, strain: strain)
         stage.celebrate(celebrates)
+        if isPlaying { stage.serve(treats) }
         // Cuộn khuất thì nghỉ hẳn. Khi Giảm chuyển động, sân vẫn phải nhận vuốt để xoay nên không nghỉ.
         let rests = !isPlaying && !UIAccessibility.isReduceMotionEnabled
         stage.scene.isPaused = rests
@@ -85,6 +88,8 @@ final class StageScene: NSObject, SCNSceneRendererDelegate, UIGestureRecognizerD
     private let embers = SCNParticleSystem()
     private var shownHour: Double?
     private var isCelebrating = false
+    private var treats: [Treat] = []
+    private var served: Int?
     private var runners: [Runner] = []
     private let motion = CMMotionManager()
     private var isResting = false
@@ -563,21 +568,125 @@ final class StageScene: NSObject, SCNSceneRendererDelegate, UIGestureRecognizerD
     }
 
     private func burst(_ runner: Runner) {
+        var at = runner.node.presentation.position
+        at.y += 0.8
+        burst(at: at, color: Self.dark(runner.beast.body), count: 16, reach: 1)
+    }
+
+    private func burst(at position: SCNVector3, color: UIColor, count: Int, reach scale: Double) {
         let box = SCNBox(width: 0.16, height: 0.16, length: 0.16, chamferRadius: 0)
         box.firstMaterial?.lightingModel = .constant
-        box.firstMaterial?.diffuse.contents = Self.dark(runner.beast.body)
-        for _ in 0..<16 {
+        box.firstMaterial?.diffuse.contents = color
+        for _ in 0..<count {
             let bit = SCNNode(geometry: box)
-            bit.position = runner.node.presentation.position
-            bit.position.y += 0.8
+            bit.position = position
             scene.rootNode.addChildNode(bit)
-            let a = Double.random(in: 0..<(2 * .pi)), reach = Double.random(in: 0.8...2)
-            let out = SCNAction.moveBy(x: cos(a) * reach, y: Double.random(in: 0.8...2.4), z: sin(a) * reach, duration: 0.7)
+            let a = Double.random(in: 0..<(2 * .pi)), reach = Double.random(in: 0.8...2) * scale
+            let out = SCNAction.moveBy(x: cos(a) * reach, y: Double.random(in: 0.8...2.4) * scale, z: sin(a) * reach, duration: 0.7)
             out.timingMode = .easeOut
             bit.runAction(.sequence([
                 .group([out, .rotateBy(x: 4, y: 5, z: 3, duration: 0.7), .sequence([.wait(duration: 0.35), .scale(to: 0, duration: 0.35)])]),
                 .removeFromParentNode(),
             ]))
+        }
+    }
+
+    // MARK: Cherry
+
+    private struct Treat {
+        let node: SCNNode, eater: Int, spot: SIMD2<Double>
+        /// Chỗ đứng ăn và hướng nhìn, chốt lúc thả để con vật không xoay khi đang ăn.
+        let stand: SIMD2<Double>, heading: Double
+        /// Bốc thăm lúc thả: ăn dưới đất hay lơ lửng, cắn lúc nào, nhanh chậm, có lộn vòng ăn mừng không.
+        let height = Bool.random() ? 0 : Double.random(in: 1.2...2.4)
+        let pace = Double.random(in: 0.85...1.2)
+        let bites: [Double] = (0..<Int.random(in: 1...3)).map { 1.75 + Double($0) * 0.35 }
+        let flips = Bool.random()
+        var start: TimeInterval?
+        var taken = 0
+        var leaves: Double { bites.last! + 0.25 }
+        var length: Double { leaves + 0.9 }
+    }
+    /// Lúc một trái tự rụng tiếp theo.
+    private var nextWindfall: TimeInterval?
+
+    /// Trái cherry khối vuông còn lại sau 0, 1 và 2 miếng cắn; phía bị cắn quay về -x.
+    private static let cherryShapes: [SCNGeometry] = (0...2).map { eaten in
+        var cells: [(SIMD3<Int>, Character)] = []
+        for x in -3...3 {
+            for y in -3...3 {
+                for z in -3...3 where x * x + y * y + z * z <= 12 {
+                    let gone = eaten > 0 && (x + 4) * (x + 4) + (y - 1) * (y - 1) + z * z <= (eaten == 1 ? 11 : 27)
+                    if !gone { cells.append((SIMD3(x, y, z), y == 2 && x == 1 && z > 0 ? "W" : "R")) }
+                }
+            }
+        }
+        for y in 4...7 { cells.append((SIMD3(y > 5 ? 1 : 0, y, 0), "S")) }
+        for x in 2...4 { cells.append((SIMD3(x, 7, 0), "S")) }
+        cells.append((SIMD3(3, 8, 0), "S"))
+        return mesh(cells) { c in
+            let m = SCNMaterial()
+            m.lightingModel = .lambert
+            m.diffuse.contents = c == "R" ? UIColor(red: 0.86, green: 0.13, blue: 0.22, alpha: 1) : c == "S" ? UIColor(red: 0.45, green: 0.62, blue: 0.3, alpha: 1) : .white
+            return m
+        }
+    }
+
+    /// Thả một trái ở phía trước sân; một con bất kỳ đang rảnh sẽ rời đội hình ra ăn.
+    func serve(_ count: Int) {
+        defer { served = count }
+        guard let served, count != served else { return }
+        lock.withLock { dropTreat() }
+    }
+
+    private func dropTreat() {
+        guard let eater = runners.indices.filter({ i in !treats.contains { $0.eater == i } }).randomElement() else { return }
+        let a = yaw + Double.random(in: -1...1), spot = SIMD2(sin(a), cos(a)) * Double.random(in: 2.3...3.4)
+        let from = SIMD2(Double(runners[eater].node.position.x), Double(runners[eater].node.position.z)), way = spot - from
+        let toward = way / max(0.01, hypot(way.x, way.y)), size = Double(runners[eater].tilt.scale.x)
+        let node = SCNNode(geometry: Self.cherryShapes[0]), heading = atan2(-toward.y, toward.x)
+        node.scale = SCNVector3(0.13, 0.13, 0.13)
+        node.position = SCNVector3(Float(spot.x), 9, Float(spot.y))
+        node.eulerAngles.y = Float(heading)
+        scene.rootNode.addChildNode(node)
+        treats.append(Treat(node: node, eater: eater, spot: spot, stand: spot - toward * (0.3 + 7 * size), heading: heading))
+    }
+
+    /// Trái rơi, nảy, bị cắn dần; con ăn được kéo khỏi quỹ đạo tới chỗ trái rồi trả về.
+    private func feed(time: TimeInterval) {
+        if time - (nextWindfall ?? time) > 0 { if treats.isEmpty { dropTreat() }; nextWindfall = nil }
+        if nextWindfall == nil, time > 0 { nextWindfall = time + .random(in: 9...22) }
+        for i in treats.indices.reversed() {
+            let start = treats[i].start ?? time
+            treats[i].start = start
+            let treat = treats[i], t = (time - start) * treat.pace, r = runners[treat.eater]
+            let floor = max(0, lift(at: hypot(treat.spot.x, treat.spot.y))) + treat.height, bounce = CherryFeast.linear(t, 0.65, 1.1)
+            let drop = t < 0.65 ? 7.5 * (1 - pow(t / 0.65, 2)) : 1.1 * 4 * bounce * (1 - bounce)
+            treat.node.position.y = Float(0.45 + floor + drop)
+
+            let bites = treat.bites.filter { t >= $0 }.count
+            if bites != treat.taken {
+                treats[i].taken = bites
+                burst(at: treat.node.position, color: UIColor(red: 0.9, green: 0.16, blue: 0.25, alpha: 1), count: 7, reach: 0.5)
+                if bites < treat.bites.count { treat.node.geometry = Self.cherryShapes[bites] } else { treat.node.isHidden = true }
+            }
+
+            let pull = Float(CherryFeast.ease(t, 0.45, 1.5) * (1 - CherryFeast.ease(t, treat.leaves, treat.length)))
+            let turn = CherryFeast.ease(t, 0.35, 0.95) * (1 - CherryFeast.ease(t, treat.leaves, treat.leaves + 0.6))
+            let p = r.node.position
+            r.node.position = SCNVector3(p.x + (Float(treat.stand.x) - p.x) * pull, p.y + (Float(floor) + 0.05 - p.y) * pull, p.z + (Float(treat.stand.y) - p.z) * pull)
+            let off = (treat.heading - Double(r.node.eulerAngles.y)).remainder(dividingBy: 2 * .pi)
+            r.node.eulerAngles.y += Float(off * turn)
+            // Đứng ăn thì thân thẳng lại, mỗi miếng gật đầu một cái.
+            let nod = treat.bites.reduce(0.0) { $0 + 0.3 * exp(-pow((t - $1) / 0.09, 2)) }
+            r.tilt.eulerAngles.x *= 1 - pull
+            r.tilt.eulerAngles.z = r.tilt.eulerAngles.z * (1 - pull) - Float(nod)
+
+            if t >= treat.length {
+                treat.node.removeFromParentNode()
+                treats.remove(at: i)
+                if treat.flips { r.leapStart = time }  // ăn xong lộn một vòng
+            }
         }
     }
 
@@ -618,6 +727,8 @@ final class StageScene: NSObject, SCNSceneRendererDelegate, UIGestureRecognizerD
         heart.eulerAngles.y = Float(yaw + 0.45 * sin(time * 0.6))  // luôn quay mặt về phía người xem
         heart.position.y = 2.7 + 0.12 * Float(sin(time * 1.3))
 
+        // Đang ăn thì khỏi nhào lộn.
+        for treat in treats { runners[treat.eater].leapStart = nil }
         for (i, r) in runners.enumerated() {
             let t = time
             let baseTheta = angle + Double(i) * .pi / 2
@@ -669,6 +780,7 @@ final class StageScene: NSObject, SCNSceneRendererDelegate, UIGestureRecognizerD
                 applyFlight(r, time: t, x: x, y: targetY, z: z, theta: a, vy: verticalVel, bank: bankAmount, isRunning: isRunning, isAerial: false)
             }
         }
+        feed(time: time)
     }
 
     private func applyFlight(

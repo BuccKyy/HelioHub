@@ -43,11 +43,8 @@ struct HeartDetailView: View {
 
     private func summary(_ report: DayReport, _ heart: HeartSummary) -> some View {
         VStack(alignment: .leading, spacing: 16) {
-            if let resting = report.daily.restingHR {
-                Statement(head: String(localized: "Nhịp tim nghỉ \(Int(resting.rounded())) bpm."), rest: restingNote(resting, baseline: report.rhrBaseline))
-            } else {
-                Statement(head: String(localized: "Chưa có nhịp tim nghỉ."))
-            }
+            let text = report.restingStatement
+            Statement(head: text.head, rest: text.rest)
             HStack(alignment: .top, spacing: 12) {
                 Figure(label: String(localized: "Thấp nhất, \(Format.clock(heart.low.date))"), value: Format.number(heart.low.bpm), unit: "bpm")
                 Figure(label: String(localized: "Trung bình"), value: Format.number(heart.mean), unit: "bpm")
@@ -58,13 +55,6 @@ struct HeartDetailView: View {
                     .font(.footnote).monospacedDigit().foregroundStyle(Theme.muted)
             }
         }
-    }
-
-    private func restingNote(_ resting: Double, baseline: Double?) -> String {
-        guard let baseline else { return String(localized: "Cần ít nhất 3 ngày để so với mức nền của bạn.") }
-        let gap = Int(resting.rounded()) - Int(baseline.rounded())
-        let base = Int(baseline.rounded())
-        return gap == 0 ? String(localized: "Bằng mức nền của bạn.") : gap > 0 ? String(localized: "Cao hơn mức nền \(gap) nhịp (\(base) bpm).") : String(localized: "Thấp hơn mức nền \(-gap) nhịp (\(base) bpm).")
     }
 
     private func dayChart(_ report: DayReport, _ heart: HeartSummary) -> some View {
@@ -113,7 +103,7 @@ struct HeartDetailView: View {
         let most = max(1, heart.zoneMinutes.max() ?? 1)
         return Block(
             title: String(localized: "Thời gian trong từng vùng"),
-            note: String(localized: "Theo nhịp tối đa \(model.maxHR) bpm, chỉnh trong Cài đặt. Vùng càng cao, Strain tăng càng nhanh.")
+            note: String(localized: "Theo nhịp tối đa \(model.maxHR) bpm, chỉnh trong Cài đặt. Vùng càng cao, Vận động tăng càng nhanh.")
         ) {
             VStack(spacing: 14) {
                 ForEach(Scoring.zones.indices, id: \.self) { i in
@@ -383,7 +373,7 @@ private struct WorkoutCompareSheet: View {
                             Text("Vùng \(5 - i)").font(.caption.weight(.semibold))
                             Spacer()
                             Text("\(Format.duration(zA[i])) vs \(Format.duration(zB[i]))")
-                                .font(.system(.caption, design: .monospaced)).monospacedDigit().foregroundStyle(Theme.muted)
+                                .font(.caption.monospacedDigit()).foregroundStyle(Theme.muted)
                         }
                         GeometryReader { geo in
                             VStack(alignment: .leading, spacing: 2) {
@@ -402,12 +392,12 @@ private struct WorkoutCompareSheet: View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
             Text(label).font(.footnote).foregroundStyle(Theme.muted)
             Spacer(minLength: 4)
-            Text(a ?? String(localized: "Chưa có")).font(.system(.footnote, design: .monospaced, weight: .bold))
+            Text(a ?? String(localized: "Chưa có")).font(.system(.footnote, weight: .bold).monospacedDigit())
             Text("vs").font(.caption2).foregroundStyle(Theme.muted)
-            Text(b ?? String(localized: "Chưa có")).font(.system(.footnote, design: .monospaced)).foregroundStyle(Theme.muted)
+            Text(b ?? String(localized: "Chưa có")).font(.footnote.monospacedDigit()).foregroundStyle(Theme.muted)
             if let delta {
                 Text(delta)
-                    .font(.system(.caption2, design: .monospaced, weight: .semibold))
+                    .font(.system(.caption2, weight: .semibold).monospacedDigit())
                     .padding(.horizontal, 5).padding(.vertical, 2)
                     .overlay { Rectangle().strokeBorder(Theme.line) }
             }
@@ -471,7 +461,7 @@ struct MuscularRPERow: View {
                 Text("Tải cơ bắp (RPE)").font(.footnote.weight(.semibold))
                 Spacer()
                 Text(band)
-                    .font(.system(.caption, design: .monospaced, weight: .semibold))
+                    .font(.system(.caption, weight: .semibold).monospacedDigit())
                     .foregroundStyle(rpe == nil ? Theme.muted : (rpe! >= 7 ? Theme.strain : Theme.ink))
             }
             HStack(spacing: -1) {
@@ -479,7 +469,7 @@ struct MuscularRPERow: View {
                     let isOn = rpe == level
                     Button { set(isOn ? nil : level) } label: {
                         Text("\(level)")
-                            .font(.system(.caption2, design: .monospaced, weight: isOn ? .bold : .regular))
+                            .font(.caption2.monospacedDigit())
                             .frame(maxWidth: .infinity, minHeight: 36)
                             .foregroundStyle(isOn ? Theme.paper : Theme.ink)
                             .background(isOn ? Theme.ink : .clear)

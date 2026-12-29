@@ -80,7 +80,7 @@ struct StrapSection: View {
             DisclosureGroup("Chi tiết lần đọc") {
                 VStack(alignment: .leading, spacing: 8) {
                     ForEach(Array(strap.log.enumerated()), id: \.offset) {
-                        Text($1).font(.system(.caption, design: .monospaced)).monospacedDigit().foregroundStyle(Theme.muted)
+                        Text($1).font(.caption.monospacedDigit()).foregroundStyle(Theme.muted)
                     }
                     if !strap.log.isEmpty {
                         Button {
@@ -99,7 +99,7 @@ struct StrapSection: View {
                             HStack(spacing: 6) {
                                 ForEach(strap.cursors.keys.sorted(), id: \.self) { type in
                                     Button("Đọc lại \(type)") { strap.resetCursor(type) }
-                                        .font(.system(.caption, design: .monospaced)).boxed()
+                                        .font(.caption.monospacedDigit()).boxed()
                                         .buttonStyle(.plain)
                                 }
                             }

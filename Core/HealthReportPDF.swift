@@ -30,7 +30,8 @@ enum HealthReportPDF {
         let rangeText = "\(startDay.formatted(.dateTime.day().month(.defaultDigits).locale(locale))) – \(today.formatted(.dateTime.day().month(.defaultDigits).year().locale(locale)))"
 
         let days28 = (0..<28).reversed().map { calendar.date(byAdding: .day, value: -$0, to: today)! }
-        let hrvPts: [TrendPoint] = days28.compactMap { d in history[d, calendar]?.hrv.map { TrendPoint(day: d, value: $0) } }
+        let usesRMSSD = reports.contains(where: \.hrv.isRMSSD)
+        let hrvPts: [TrendPoint] = days28.compactMap { d in history[d, calendar].flatMap { TrendMetric.hrv.value($0, rmssd: usesRMSSD) }.map { TrendPoint(day: d, value: $0) } }
         let rhrPts: [TrendPoint] = days28.compactMap { d in history[d, calendar]?.restingHR.map { TrendPoint(day: d, value: $0) } }
         let sleepPts: [TrendPoint] = days28.compactMap { d in history[d, calendar]?.asleep.map { TrendPoint(day: d, value: $0) } }
         let strainPts: [TrendPoint] = days28.compactMap { d in history[d, calendar]?.strain.map { TrendPoint(day: d, value: $0) } }
@@ -63,7 +64,7 @@ enum HealthReportPDF {
             drawKPIRow(ctx.cgContext, items: kpis, y: y)
             y += 72
 
-            let zoneSummary = "Phân bố Recovery (14 ngày): \(green) Xanh (≥67) · \(yellow) Vàng (34–66) · \(red) Đỏ (<34) · Sổ tem: \(stamps.count)/\(ScienceStamp.allCases.count) dấu mộc."
+            let zoneSummary = "Phân bố Hồi phục (14 ngày): \(green) Xanh (≥67) · \(yellow) Vàng (34–66) · \(red) Đỏ (<34) · Sổ tem: \(stamps.count)/\(ScienceStamp.allCases.count) dấu mộc."
             drawBody(zoneSummary, x: 40, y: y, width: 515, color: muted)
             y += 30
 
@@ -258,7 +259,7 @@ enum HealthReportPDF {
         let para = NSMutableParagraphStyle()
         para.alignment = align
         let attrs: [NSAttributedString.Key: Any] = [
-            .font: UIFont.monospacedSystemFont(ofSize: size, weight: bold ? .bold : .regular),
+            .font: UIFont.monospacedDigitSystemFont(ofSize: size, weight: bold ? .bold : .regular),
             .foregroundColor: color,
             .paragraphStyle: para,
         ]

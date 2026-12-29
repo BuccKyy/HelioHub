@@ -59,7 +59,7 @@ targets:
   HelioWidgets:
     type: app-extension
     platform: iOS
-    sources: [Widgets, Models, Core, Data, Views/Theme.swift, Views/Beasts.swift, Views/BeastForms.swift, Views/Motion.swift, Views/ChristmasArt.swift, Resources/Localizable.xcstrings]
+    sources: [Widgets, Models, Core, Data, Views/Theme.swift, Views/Beasts.swift, Views/BeastForms.swift, Views/Motion.swift, Views/ChristmasArt.swift, Resources/Localizable.xcstrings, Resources/PrivacyInfo.xcprivacy]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).Widgets
@@ -78,7 +78,6 @@ targets:
     entitlements:
       path: Widgets/HelioWidgets.entitlements
       properties:
-        com.apple.developer.healthkit: true
         com.apple.security.application-groups: [group.$(APP_BUNDLE_ID)]
   HelioHubTests:
     type: bundle.unit-test

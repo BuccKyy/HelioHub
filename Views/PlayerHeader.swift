@@ -28,8 +28,8 @@ struct PlayerHeader: View {
                 Avatar(level: level, bpm: pulse, maxHR: maxHR, revision: avatarRevision)
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        Text(playerName.isEmpty ? "HELIO" : playerName).font(.system(.title3, design: .serif, weight: .bold))
-                        Text("LV \(level)").fontDesign(.monospaced)
+                        Text(playerName.isEmpty ? "HELIO" : playerName).font(.heading(.title3, weight: .bold))
+                        Text("LV \(level)").monospacedDigit()
                     }
                     Text(playerBuild.isEmpty ? "Basketball Build" : playerBuild).foregroundStyle(Theme.muted)
                 }
@@ -42,7 +42,7 @@ struct PlayerHeader: View {
                     }
                     if isMock {
                         Text("MẪU")
-                            .font(.system(size: 10, weight: .bold, design: .monospaced))
+                            .font(.system(size: 11, weight: .bold).monospacedDigit())
                             .foregroundStyle(Color(hex: 0x181613))
                             .padding(.horizontal, 6).padding(.vertical, 2)
                             .background(Color(hex: 0xFCEB78))
@@ -50,11 +50,16 @@ struct PlayerHeader: View {
                             .rotationEffect(.degrees(-1.5))
                     }
                 }
+                NavigationLink { SettingsView() } label: {
+                    Image(systemName: "gearshape").font(.body).foregroundStyle(Theme.ink).frame(width: 44, height: 44).contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Cài đặt")
+                .padding(.trailing, -10)
             }
             .font(.footnote)
             .lineLimit(1)
             ExpBar(report: report)
-            if isToday { DailyCherryBar() }
         }
         .padding(.top, 8)
     }
@@ -69,8 +74,8 @@ private struct ExpBar: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private static let sources: [(source: PlayerStats.Source, label: String, color: Color)] = [
-        (.recovery, "Recovery", Theme.recovery), (.sleep, "Sleep", Theme.sleep),
-        (.strain, "Strain", Theme.strain), (.workout, String(localized: "Buổi tập"), Theme.amber),
+        (.recovery, Beast.phoenix.stat, Theme.recovery), (.sleep, Beast.turtle.stat, Theme.sleep),
+        (.strain, "Vận động", Theme.strain), (.workout, String(localized: "Buổi tập"), Theme.amber),
     ]
     private var target: [Int] { Self.sources.map { s in report.map { PlayerStats.exp(from: s.source, in: $0) } ?? 0 } }
     private var total: Int { parts.reduce(0, +) }
@@ -104,7 +109,7 @@ private struct ExpBar: View {
                     RollingNumber(value: Double(total))
                     Text(" / \(PlayerStats.dailyGoal)")
                 }
-                .fontDesign(.monospaced)
+                .monospacedDigit()
             }
             .font(.caption)
             .clipped()
@@ -117,7 +122,7 @@ private struct ExpBar: View {
                         }
                     }
                 }
-                .font(.system(.caption2, design: .monospaced)).monospacedDigit().foregroundStyle(Theme.muted)
+                .font(.caption2.monospacedDigit()).foregroundStyle(Theme.muted)
                 .lineLimit(1).minimumScaleFactor(0.75)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .transition(.opacity)
@@ -129,6 +134,7 @@ private struct ExpBar: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("EXP trong ngày \(target.reduce(0, +)) trên \(PlayerStats.dailyGoal)")
         .accessibilityHint("Chạm để xem chi tiết từng nguồn EXP")
+        .accessibilityAddTraits(.isButton)
     }
 
     private func play() async {
@@ -164,7 +170,7 @@ private struct Avatar: View {
             if let photo = customImage {
                 Image(uiImage: photo).resizable().scaledToFill()
             } else {
-                Image(systemName: "figure.basketball").font(.title2.weight(.semibold)).foregroundStyle(Theme.ink)
+                Image(systemName: "figure.basketball").font(.heading(.title2, weight: .semibold)).foregroundStyle(Theme.ink)
             }
         }
         .frame(width: 52, height: 52)

@@ -9,17 +9,30 @@ struct TrainingView: View {
     @State private var path: [String] = []
     @State private var showsStage = false
     @State private var isLive = false
+    @State private var showsAll = false
+    private static let firstFew = 10
     @State private var player = SessionPlayer()
 
     var body: some View {
         NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 28) {
+                    TopicHeader(title: String(localized: "Tập"))
+                    if let report = model.report {
+                        Statement(
+                            head: report.workouts.isEmpty ? String(localized: "Chưa có buổi tập.") : String(localized: "\(report.workouts.count) buổi tập") + ".",
+                            rest: model.isToday ? model.plan?.strain.map { String(localized: "Hôm nay nên vận động tới mức \(Int($0.lowerBound))–\(Int($0.upperBound)).") } ?? "" : "")
+                        NavigationLink { ScoreDetailView(beast: .dragon) } label: { StrainCard(report: report) }
+                            .buttonStyle(.plain)
+                            .accessibilityHint("Mở cách tính Vận động")
+                        NavigationLink { ScoreDetailView(beast: .qilin) } label: { EnergyCard(report: report, isToday: model.isToday) }
+                            .buttonStyle(.plain)
+                            .accessibilityHint("Mở cách tính Năng lượng")
+                    }
                     if let sessions = model.sessions {
                         if let latest = sessions.first {
                             hero(latest)
                             WeekLoad(sessions: sessions, today: model.today, maxHR: model.maxHR)
-                            list(sessions)
                         } else {
                             empty
                         }
@@ -27,8 +40,10 @@ struct TrainingView: View {
                         ProgressView("Đang đọc các buổi tập").tint(Theme.ink).frame(maxWidth: .infinity).padding(.top, 120)
                     }
                     live
+                    TopicTrends(topic: .training)
+                    if let sessions = model.sessions, !sessions.isEmpty { list(sessions) }
                 }
-                .padding(.horizontal, 20).padding(.vertical, 16)
+                .padding(.horizontal, 16).padding(.vertical, 16)
             }
             .scrollIndicators(.hidden)
             .coversStatusBar()
@@ -65,7 +80,7 @@ struct TrainingView: View {
                 .clipped()
                 .onVisible($showsStage)
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(session.entry.kind.label).font(.system(.title, design: .serif, weight: .bold))
+                    Text(session.entry.kind.label).font(.heading(.title, weight: .bold))
                     Text(SessionView.when(session.entry)).font(.subheadline).foregroundStyle(Theme.muted)
                     if let stats = SessionStats(session, maxHR: Double(model.maxHR)) {
                         Text(stats.story).font(.subheadline).fixedSize(horizontal: false, vertical: true).padding(.top, 4)
@@ -88,9 +103,12 @@ struct TrainingView: View {
     private func list(_ sessions: [TrainingSession]) -> some View {
         Block(title: String(localized: "Mọi buổi tập"), note: String(localized: "\(sessions.count) buổi trong 90 ngày. Mỗi vòng là nhịp tim cả buổi, bắt đầu từ đỉnh và đi theo chiều kim đồng hồ.")) {
             LazyVStack(spacing: 0) {
-                ForEach(sessions) { s in
+                ForEach(showsAll ? sessions : Array(sessions.prefix(Self.firstFew))) { s in
                     NavigationLink(value: s.id) { SessionRow(session: s, maxHR: model.maxHR) }.buttonStyle(.plain)
                 }
+            }
+            if !showsAll, sessions.count > Self.firstFew {
+                Button { showsAll = true } label: { Text("Xem thêm \(sessions.count - Self.firstFew) buổi").frame(maxWidth: .infinity).boxed() }.buttonStyle(.plain)
             }
         }
     }

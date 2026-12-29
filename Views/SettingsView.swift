@@ -19,7 +19,7 @@ struct SettingsView: View {
         @Bindable var model = model
         ScrollView {
             VStack(spacing: 24) {
-                Text("Cài đặt").font(.system(.title, weight: .bold))
+                Text("Cài đặt").font(.heading(.title, weight: .bold))
                     .frame(maxWidth: .infinity, alignment: .leading).accessibilityAddTraits(.isHeader)
                 EditorialSection(title: String(localized: "Ủng hộ dự án")) {
                     HStack(alignment: .center, spacing: 14) {
@@ -68,9 +68,9 @@ struct SettingsView: View {
                         .buttonStyle(.plain)
                         .accessibilityHint("Mở Cài đặt của iPhone để đổi ngôn ngữ")
                     }
-                    Text("Áo Giáng sinh").font(.subheadline)
+                    Text("Áo lễ hội").font(.subheadline)
                     Choice(selection: $festive, options: [(true, String(localized: "Mặc")), (false, String(localized: "Cất đi"))])
-                    EmptyHint(text: String(localized: "Tự mặc cho app và widget suốt tháng 12, tự cất từ ngày 1 tháng 1."))
+                    EmptyHint(text: String(localized: "Giáng sinh: app và widget mặc suốt tháng 12. Tết: vườn cherry mặc từ một tuần trước mùng 1 tới hết mùng 7."))
                     Text("Linh thú").font(.subheadline)
                     Choice(selection: $showsBeasts, options: [(true, String(localized: "Hiện")), (false, String(localized: "Ẩn"))])
                     EmptyHint(text: String(localized: "Ẩn linh thú và sân 3D để tiết kiệm pin. Nếu iPhone đang bật Giảm chuyển động thì chúng đứng yên."))
@@ -86,6 +86,7 @@ struct SettingsView: View {
                         EmptyHint(text: String(localized: "Khi rời app, màn hình đa nhiệm luôn được che bằng giấy ngà trống. Bật khóa để đòi Face ID hoặc mật mã mỗi khi quay lại."))
                     }
                 }
+                PDFExport()
                 BackupCard()
                 ReminderCard()
                 EditorialSection(title: String(localized: "Chỉ số của bạn")) {
@@ -94,7 +95,7 @@ struct SettingsView: View {
                         EmptyHint(text: String(localized: "Vòng đã ghi từ \(higher) bpm trở lên ở hai ngày khác nhau, cao hơn mức đang đặt."))
                         Button { model.maxHR = higher } label: { Text("Đổi thành \(higher) bpm").frame(maxWidth: .infinity).boxed() }.buttonStyle(.plain)
                     }
-                    EmptyHint(text: String(localized: "Dùng để chia 5 vùng nhịp tim khi tính Strain. Mặc định \(DashboardViewModel.defaultMaxHR) là ước tính theo tuổi 23 (208 − 0,7 × tuổi); nếu bạn từng đo được số cao hơn thì đặt theo số đó."))
+                    EmptyHint(text: String(localized: "Dùng để chia 5 vùng nhịp tim khi tính Vận động. Mặc định \(DashboardViewModel.defaultMaxHR) là ước tính theo tuổi 23 (208 − 0,7 × tuổi); nếu bạn từng đo được số cao hơn thì đặt theo số đó."))
                     Divider().overlay(Theme.line)
                     CountRow(label: String(localized: "Cấp độ nhân vật"), value: $model.level, range: 1...99)
                 }
@@ -135,6 +136,8 @@ struct SettingsView: View {
         .coversStatusBar()
         .scrollDismissesKeyboard(.interactively)
         .background { Theme.background }
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(.hidden, for: .navigationBar)
         .onChange(of: model.maxHR) { Task { await model.rescore() } }
         .onChange(of: avatarItem) { _, item in
             guard let item else { return }
@@ -332,7 +335,7 @@ private struct CountRow: View {
         HStack(spacing: 0) {
             Text(label).font(.subheadline)
             Spacer(minLength: 8)
-            Text("\(value)").fontWeight(.semibold).fontDesign(.monospaced)
+            Text("\(value)").fontWeight(.semibold).monospacedDigit()
             if !unit.isEmpty { Text(" \(unit)").font(.footnote).foregroundStyle(Theme.muted) }
             HStack(spacing: -1) {
                 step(-1, "minus")

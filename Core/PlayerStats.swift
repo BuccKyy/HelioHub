@@ -26,7 +26,7 @@ enum PlayerStats {
 
     static func status(recovery: Double?) -> String {
         guard let recovery else { return String(localized: "Chờ dữ liệu") }
-        if recovery >= 67 { return "Buffed & Ready" }
-        return recovery >= 34 ? "Recovering" : "Fatigued"
+        if recovery >= 67 { return String(localized: "Sẵn sàng") }
+        return recovery >= 34 ? String(localized: "Vừa sức") : String(localized: "Nên nghỉ")
     }
 }

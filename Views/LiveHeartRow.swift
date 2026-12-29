@@ -10,7 +10,6 @@ struct LiveHeartRow: View {
     let maxHR: Int
     /// Khi thẻ không có số lớn ở trên thì hiện BPM ngay tại đây.
     var showsNumber = false
-    @State private var opensLiveHUD = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -21,11 +20,6 @@ struct LiveHeartRow: View {
                 }
                 .monospacedDigit()
                 Spacer(minLength: 4)
-                Button { opensLiveHUD = true } label: {
-                    Text("HUD").boxed()
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Mở màn hình tập trực tiếp")
                 Button { live.setEnabled(!live.isEnabled) } label: {
                     Text(live.isEnabled ? "Tắt" : "Kết nối")
                         .boxed()
@@ -34,9 +28,6 @@ struct LiveHeartRow: View {
                 .accessibilityLabel(live.isEnabled ? "Tắt nhịp tim trực tiếp" : "Kết nối nhịp tim trực tiếp")
             }
             if live.samples.count >= 2, let last = live.samples.last { trace(last) }
-        }
-        .fullScreenCover(isPresented: $opensLiveHUD) {
-            LiveSessionView(maxHR: maxHR)
         }
     }
 

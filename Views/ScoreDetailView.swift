@@ -29,14 +29,14 @@ struct ScoreDetailView: View {
     }
 
     private func readiness(_ r: StrapReadiness) -> some View {
-        Block(title: String(localized: "Điểm do vòng tự tính"), note: String(localized: "Readiness của vòng, chỉ để so. App không dùng số này trong Recovery.")) {
+        Block(title: String(localized: "Điểm do vòng tự tính"), note: String(localized: "Readiness của vòng, chỉ để so. App không dùng số này trong Hồi phục.")) {
             table([
                 Row(name: "HRV", detail: String(localized: "Trong đêm"), result: f(r.hrv, 0)),
                 Row(name: String(localized: "Nhịp nghỉ"), detail: String(localized: "Trong đêm"), result: f(r.restingHR, 0)),
                 Row(name: String(localized: "Nhiệt độ da"), detail: String(localized: "So với mức thường"), result: f(r.temperature, 0)),
                 Row(name: String(localized: "Nhịp thở"), detail: String(localized: "Ít gián đoạn thì điểm cao"), result: f(r.breathing, 0)),
             ], total: "Readiness", value: f(r.score, 0))
-            EmptyHint(text: String(localized: "Vòng không tính giấc ngủ, nên sau một đêm ngủ ít điểm này vẫn có thể cao hơn Recovery."))
+            EmptyHint(text: String(localized: "Vòng không tính giấc ngủ, nên sau một đêm ngủ ít điểm này vẫn có thể cao hơn Hồi phục."))
         }
     }
 
@@ -70,7 +70,7 @@ struct ScoreDetailView: View {
             String(localized: "Vùng dựa trên nhịp tối đa \(model.maxHR) bpm trong Cài đặt. Công thức 220 − tuổi có thể lệch hơn 10 nhịp ở từng người; mặc định của app theo Tanaka (2001), 208 − 0,7 × tuổi, cũng chỉ là ước tính. Nếu bạn từng đo được nhịp cao hơn khi gắng hết sức thì hãy dùng số đó."),
             String(localized: "Nhịp tim không phản ánh hết bài tập sức mạnh, nên buổi calisthenics có thể nặng hơn con số ở đây."),
         ]
-        default: [String(localized: "Energy là mô hình riêng của app, không phải phép đo sinh học. Hãy dùng để so các ngày của bạn với nhau.")]
+        default: [String(localized: "Năng lượng là mô hình riêng của app, không phải phép đo sinh học. Hãy dùng để so các ngày của bạn với nhau.")]
         }
     }
 
@@ -92,7 +92,7 @@ struct ScoreDetailView: View {
                         Text(row.detail).font(.footnote).foregroundStyle(Theme.muted).fixedSize(horizontal: false, vertical: true)
                     }
                     Spacer(minLength: 4)
-                    Text(row.result).font(.system(.subheadline, design: .monospaced, weight: .semibold))
+                    Text(row.result).font(.system(.subheadline, weight: .semibold).monospacedDigit())
                 }
                 .padding(.vertical, 10)
                 .overlay(alignment: .bottom) { Rectangle().fill(Theme.line).frame(height: 1) }
@@ -101,7 +101,7 @@ struct ScoreDetailView: View {
             HStack {
                 Text(total).font(.subheadline.bold())
                 Spacer()
-                Text(value).font(.system(.title3, design: .monospaced, weight: .bold))
+                Text(value).font(.heading(.title3, weight: .bold).monospacedDigit())
             }
             .padding(.vertical, 12)
             .accessibilityElement(children: .combine)
@@ -125,10 +125,10 @@ struct ScoreDetailView: View {
                     let source = switch p.name {
                     case "HRV": String(localized: "\(report.hrv.isRMSSD ? "RMSSD" : "SDNN") \(f(report.hrv.value)) ms, nền \(f(report.hrv.base)) ms [\(report.sourceBadge(report.hrv.isRMSSD ? "rmssd" : "hrv"))]")
                     case String(localized: "Nhịp nghỉ"): String(localized: "\(f(report.daily.restingHR)) bpm, nền \(f(report.rhrBaseline)) bpm [\(report.sourceBadge("restingHR"))]")
-                    default: String(localized: "Sleep Score của đêm [\(report.sourceBadge("sleep"))]")
+                    default: String(localized: "Điểm giấc ngủ của đêm [\(report.sourceBadge("sleep"))]")
                     }
                     return Row(name: p.name, detail: "\(source). \(f(p.value)) × \(Int((share * 100).rounded()))%", result: f(p.value * share))
-                }, total: "Recovery", value: f(report.scores.recovery))
+                }, total: beast.stat, value: f(report.scores.recovery))
                 if let error = report.recoveryError {
                     EmptyHint(text: String(localized: "Sai số khoảng ± \(f(error.points, 0)) điểm, chỉ tính riêng độ dao động của \(error.samples) mẫu HRV trong đêm. Hai ngày chênh nhau ít hơn mức này thì coi như bằng nhau."))
                 } else {
@@ -158,9 +158,9 @@ struct ScoreDetailView: View {
                             name: String(localized: "Vùng \(5 - i)"), detail: String(localized: "Từ \(Int((zone.pct * Double(model.maxHR)).rounded(.up))) bpm. \(f(minutes[i])) phút × \(Int(zone.weight))"),
                             result: f(minutes[i] * zone.weight))
                     } + [Row(name: String(localized: "Bù từ calo"), detail: String(localized: "Chỉ khi nhịp tim thiếu nhiều"), result: f(load.calories))],
-                    total: String(localized: "Tải \(f(load.zones + load.calories)) → Strain"), value: f(report.scores.strain))
+                    total: String(localized: "Tải \(f(load.zones + load.calories)) → Vận động"), value: f(report.scores.strain))
                 if let coverage = report.heartCoverage {
-                    EmptyHint(text: String(localized: "Nhịp tim phủ \(Int((coverage * 100).rounded()))% thời gian đã qua [\(report.sourceBadge("heart"))]. Phần thiếu không được đoán, nên phủ càng thấp thì Strain càng dễ thấp hơn thật."))
+                    EmptyHint(text: String(localized: "Nhịp tim phủ \(Int((coverage * 100).rounded()))% thời gian đã qua [\(report.sourceBadge("heart"))]. Phần thiếu không được đoán, nên phủ càng thấp thì Vận động càng dễ thấp hơn thật."))
                 }
             }
         }
@@ -170,14 +170,14 @@ struct ScoreDetailView: View {
         let drain = report.energyDrain
         return Block(title: String(localized: "Cách tính"), note: String(localized: "Mức lúc dậy trừ dần theo thời gian, nhịp tim và buổi tập. Giữ trong khoảng 5–100."), lab: .energy) {
             if report.scores.energyCurrent == nil {
-                EmptyHint(text: String(localized: "Chưa có nhịp tim hoặc Recovery cho ngày này."))
+                EmptyHint(text: String(localized: "Chưa có nhịp tim hoặc Hồi phục cho ngày này."))
             } else {
                 table([
-                    Row(name: String(localized: "Lúc thức dậy"), detail: report.scores.recovery == nil ? String(localized: "Chưa có Recovery nên tạm lấy \(Int(Scoring.energyFallback))") : String(localized: "Bằng Recovery"), result: f(report.energyStart)),
+                    Row(name: String(localized: "Lúc thức dậy"), detail: report.scores.recovery == nil ? String(localized: "Chưa có Hồi phục nên tạm lấy \(Int(Scoring.energyFallback))") : String(localized: "Bằng Hồi phục"), result: f(report.energyStart)),
                     Row(name: String(localized: "Thời gian thức"), detail: String(localized: "1 điểm mỗi giờ"), result: "−" + f(drain.time)),
                     Row(name: String(localized: "Nhịp tim cao hơn lúc nghỉ"), detail: String(localized: "0,07 điểm cho mỗi nhịp, mỗi giờ"), result: "−" + f(drain.heart)),
                     Row(name: String(localized: "Buổi tập"), detail: String(localized: "0,05 điểm mỗi phút"), result: "−" + f(drain.workout)),
-                ], total: "Energy", value: f(report.scores.energyCurrent))
+                ], total: beast.stat, value: f(report.scores.energyCurrent))
             }
         }
     }

@@ -19,59 +19,78 @@ extension TrendMetric {
         case .regularity, .strain: Format.number(value) ?? ""
         }
     }
+    var meaning: String? {
+        switch self {
+        case .hrv: String(localized: "Khoảng cách giữa các nhịp tim lúc ngủ co giãn nhiều hay ít. Thấp hơn mức thường của bạn vài ngày liền thường là cơ thể đang mệt.")
+        case .regularity: String(localized: "Bạn ngủ và thức có đều giờ không, tính trên tám đêm. 100 là giờ giấc y hệt mỗi ngày.")
+        default: nil
+        }
+    }
     /// Mỗi điểm đã gộp sẵn 7 đêm, nên đường nối thẳng các điểm thay vì làm mượt thêm lần nữa.
     var isWeekly: Bool { self == .regularity }
 }
 
 private let spans = [7, 28, 90]
 
-struct TrendsView: View {
+/// Chủ đề của một tab số đo, và những xu hướng thuộc về nó.
+enum Topic {
+    case sleep, heart, training
+    var metrics: [TrendMetric] {
+        switch self {
+        case .sleep: [.asleep, .regularity]
+        case .heart: [.restingHR, .hrv]
+        case .training: [.strain]
+        }
+    }
+}
+
+/// Phần "Xu hướng" ở cuối mỗi tab chủ đề.
+struct TopicTrends: View {
+    let topic: Topic
     @Environment(DashboardViewModel.self) private var model
-    @AppStorage("playerName") private var playerName = "DUC"
-    @AppStorage("wearableDevice") private var wearableDevice = WearableDevice.helioStrap
     @State private var span = 28
     @State private var opened: TrendMetric?
+    @State private var showsAll = false
     @State private var picked: [TrendMetric: Date] = [:]
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 28) {
-                HStack(alignment: .top, spacing: 12) {
-                    statement
-                    HandSketch(kind: .labChart, size: 64)
-                        .padding(.top, 2)
-                }
-                .padding(.top, 8)
+        VStack(alignment: .leading, spacing: 28) {
+            Block(title: String(localized: "Xu hướng"), note: week) {
                 Choice(selection: $span, options: spans.map { ($0, String(localized: "\($0) ngày")) })
                 if model.isFillingHistory {
                     ProgressView("Đang đọc các ngày cũ").font(.footnote).tint(Theme.ink)
                 }
-                weeklyReview
-                recoveryZones
-                sleepHeatmap
-                ForEach(TrendMetric.allCases) { block($0) }
-                debt
-                load
-                pdfExportBlock
             }
-            .padding(.horizontal, 20).padding(.vertical, 16)
+            // Mở ra chỉ thấy một biểu đồ; phần còn lại dành cho ai muốn xem sâu.
+            ForEach(showsAll ? topic.metrics : Array(topic.metrics.prefix(1))) { block($0) }
+            if topic == .training {
+                load
+            } else if showsAll {
+                if topic == .sleep { sleepHeatmap; debt } else { recoveryZones }
+            } else {
+                Button { showsAll = true } label: { Label("Xem thêm biểu đồ", systemImage: "chevron.down").frame(maxWidth: .infinity).boxed() }
+                    .buttonStyle(.plain)
+            }
         }
-        .scrollIndicators(.hidden)
-        .coversStatusBar()
-        .background { Theme.background }
         .onChange(of: span) { picked = [:] }
         .fullScreenCover(item: $opened) { TrendLab(metric: $0, span: span) }
     }
 
-    private var statement: some View {
-        let week = Stats.mean(model.trend(.hrv, last: 7).map(\.value)), month = model.trend(.hrv, last: 28).map(\.value)
-        guard let week, month.count >= 14, let base = Stats.mean(month), base > 0 else {
-            return Statement(head: String(localized: "Đang gom số."), rest: String(localized: "Cần 14 đêm có HRV trong 28 ngày để so tuần này với tháng."))
+    /// So trung bình 7 ngày gần nhất với 7 ngày liền trước. Tab Tập đã có khối so tuần riêng.
+    private var week: String? {
+        let w = model.weeklySummary
+        switch topic {
+        case .sleep:
+            guard let mean = w.sleepAvg else { return nil }
+            guard let gap = w.sleepDelta.map({ Int($0.rounded()) }), gap != 0 else { return String(localized: "Tuần này trung bình \(Format.duration(mean)) mỗi đêm.") }
+            let text = Format.duration(Double(abs(gap)))
+            return gap > 0 ? String(localized: "Tuần này trung bình \(Format.duration(mean)) mỗi đêm, nhiều hơn tuần trước \(text).") : String(localized: "Tuần này trung bình \(Format.duration(mean)) mỗi đêm, ít hơn tuần trước \(text).")
+        case .heart:
+            guard let mean = w.hrvAvg, let gap = w.hrvDelta.map({ Int($0.rounded()) }) else { return nil }
+            let now = Int(mean.rounded())
+            return gap == 0 ? String(localized: "HRV tuần này trung bình \(now) ms, bằng tuần trước.") : gap > 0 ? String(localized: "HRV tuần này trung bình \(now) ms, cao hơn tuần trước \(gap) ms.") : String(localized: "HRV tuần này trung bình \(now) ms, thấp hơn tuần trước \(-gap) ms.")
+        case .training: return nil
         }
-        let percent = Int(((week / base - 1) * 100).rounded())
-        return Statement(
-            head: percent == 0 ? String(localized: "HRV tuần này đi ngang.") : percent > 0 ? String(localized: "HRV tuần này cao hơn \(percent)%.") : String(localized: "HRV tuần này thấp hơn \(-percent)%."),
-            rest: String(localized: "So với trung bình 28 ngày của chính bạn."))
     }
 
     /// Nói rõ còn thiếu bao nhiêu đêm, để khối trống không trông như hỏng.
@@ -91,10 +110,10 @@ struct TrendsView: View {
             Divider().overlay(Theme.ink)
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(metric.name).font(.title3.bold()).accessibilityAddTraits(.isHeader)
+                    Text(metric.name).font(.heading(.title3, weight: .bold)).accessibilityAddTraits(.isHeader)
                     if let focused {
                         Text("\(focused.day.formatted(.dateTime.day().month(.defaultDigits).locale(Language.locale))): \(metric.text(focused.value))")
-                            .font(.system(.caption, design: .monospaced)).monospacedDigit().foregroundStyle(Theme.ink)
+                            .font(.caption.monospacedDigit()).foregroundStyle(Theme.ink)
                     }
                 }
                 Spacer(minLength: 8)
@@ -129,28 +148,7 @@ struct TrendsView: View {
             } else {
                 EmptyHint(text: metric.isWeekly ? regularityWait : String(localized: "Chưa có số đo trong \(span) ngày này."))
             }
-            if metric.isWeekly {
-                EmptyHint(text: String(localized: "Mỗi điểm là SRI của tám đêm tính tới hôm đó: khả năng bạn cùng ngủ hoặc cùng thức ở cùng một phút của hai ngày liền nhau. 100 là giờ giấc y hệt mỗi ngày. Sleep Score cho trọn điểm độ đều từ \(Int(Scoring.regularityRange.hi))."))
-            }
-        }
-    }
-
-    private var weeklyReview: some View {
-        let w = model.weeklySummary
-        func deltaText(_ d: Double?, _ unit: String, _ digits: Int = 0) -> String? {
-            guard let d else { return nil }
-            let sign = d >= 0 ? "+" : ""
-            return "\(sign)\(Format.number(d, digits: digits) ?? "0")\(unit)"
-        }
-        return Block(title: String(localized: "Tóm tắt tuần này"), note: String(localized: "So trung bình 7 ngày gần nhất với 7 ngày liền trước (Strain bỏ hôm nay).")) {
-            HStack(alignment: .top) {
-                Figure(label: String(localized: "Giấc ngủ"), value: w.sleepAvg.map(Format.hoursMinutes), unit: deltaText(w.sleepDelta.map { $0 / 60 }, "h", 1) ?? String(localized: "giờ"))
-                Figure(label: "HRV", value: w.hrvAvg.flatMap { Format.number($0) }, unit: deltaText(w.hrvDelta, " ms") ?? "ms")
-                Figure(label: "Strain", value: w.strainAvg.flatMap { Format.number($0) }, unit: deltaText(w.strainDelta, "") ?? String(localized: "điểm"))
-            }
-            if w.nightsCount == 0 {
-                EmptyHint(text: String(localized: "Chưa có đêm ngủ nào trong 7 ngày gần nhất."))
-            }
+            if let meaning = metric.meaning { EmptyHint(text: meaning) }
         }
     }
 
@@ -224,7 +222,7 @@ struct TrendsView: View {
                     Spacer()
                     Text("12:00")
                 }
-                .font(.system(.caption2, design: .monospaced)).foregroundStyle(Theme.muted)
+                .font(.caption2.monospacedDigit()).foregroundStyle(Theme.muted)
             } else {
                 HStack(spacing: 12) {
                     HandSketch(kind: .sleepMoon, size: 42)
@@ -251,19 +249,26 @@ struct TrendsView: View {
     }
 
     private var load: some View {
-        Block(title: String(localized: "Tải tập"), note: String(localized: "Strain trung bình 7 ngày so với 28 ngày, không tính hôm nay. Con số này để biết tuần này nặng hay nhẹ hơn thường lệ, không dùng để đoán chấn thương.")) {
+        Block(title: String(localized: "Tải tập"), note: String(localized: "Vận động trung bình 7 ngày so với 28 ngày, không tính hôm nay. Con số này để biết tuần này nặng hay nhẹ hơn thường lệ, không dùng để đoán chấn thương.")) {
             HStack(alignment: .top) {
                 Figure(label: String(localized: "7 ngày"), value: model.trainingLoad.flatMap { Format.number($0.week) })
                 Figure(label: String(localized: "28 ngày"), value: model.trainingLoad.flatMap { Format.number($0.month) })
                 Figure(label: String(localized: "Chênh lệch"), value: model.trainingLoad.map { "\(($0.week / $0.month - 1).formatted(.percent.precision(.fractionLength(0)).sign(strategy: .always(includingZero: false)).locale(Language.locale)))" })
             }
-            if model.trainingLoad == nil { EmptyHint(text: String(localized: "Cần ít nhất 14 ngày có Strain trong 28 ngày, trong đó 4 ngày thuộc tuần này.")) }
+            if model.trainingLoad == nil { EmptyHint(text: String(localized: "Cần ít nhất 14 ngày có Vận động trong 28 ngày, trong đó 4 ngày thuộc tuần này.")) }
         }
     }
+}
 
-    private var pdfExportBlock: some View {
+/// Xuất PDF 28 ngày, nằm trong Cài đặt.
+struct PDFExport: View {
+    @Environment(DashboardViewModel.self) private var model
+    @AppStorage("playerName") private var playerName = ""
+    @AppStorage("wearableDevice") private var wearableDevice = WearableDevice.helioStrap
+
+    var body: some View {
         let pdf = PDFReportFile(data: HealthReportPDF.render(
-            playerName: playerName.isEmpty ? "DUC" : playerName,
+            playerName: playerName.isEmpty ? "HELIO" : playerName,
             deviceLabel: wearableDevice.label,
             reports: model.reports,
             history: model.history,
@@ -272,7 +277,8 @@ struct TrendsView: View {
             today: model.today,
             maxHR: model.maxHR
         ))
-        return Block(title: String(localized: "Hồ sơ sức khỏe PDF (2 trang)"), note: String(localized: "Tổng hợp 28 ngày gồm HRV, bản đồ giờ ngủ, buổi tập, lệch mức quen và tác động thói quen. Xuất hoàn toàn cục bộ.")) {
+        return EditorialSection(title: String(localized: "Hồ sơ sức khỏe PDF (2 trang)")) {
+            EmptyHint(text: String(localized: "Tổng hợp 28 ngày gồm HRV, bản đồ giờ ngủ, buổi tập, lệch mức quen và tác động thói quen. Xuất hoàn toàn cục bộ."))
             ShareLink(item: pdf, preview: SharePreview("Hồ sơ sức khỏe Helio Hub 28 ngày")) {
                 Label("Xuất báo cáo PDF 28 ngày", systemImage: "doc.richtext").frame(maxWidth: .infinity).boxed(true)
             }
@@ -400,7 +406,7 @@ struct TrendLab: View {
             layout {
                 VStack(alignment: .leading, spacing: 0) {
                     Text((picked ?? points.last).map { metric.text($0.value) } ?? String(localized: "Chưa có"))
-                        .font(.system(size: isWide ? 28 : 40, weight: .semibold, design: .monospaced)).lineLimit(1).minimumScaleFactor(0.7)
+                        .font(.heading(size: isWide ? 28 : 40, weight: .semibold).monospacedDigit()).lineLimit(1).minimumScaleFactor(0.7)
                     Text((picked ?? points.last).map(caption) ?? "").font(.footnote).foregroundStyle(Theme.muted)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Port 1:1 từ `Tests/scoring.py`. Hàm thuần; thiếu dữ liệu thì trả nil.
+/// Port 1:1 từ `backend/scoring.py`. Hàm thuần; thiếu dữ liệu thì trả nil.
 /// Đổi hằng số ở đây thì đổi cả bên Python rồi chạy lại `Tests/make_parity_fixture.py`.
 enum Scoring {
     static let sleepTargetHours = (lo: 7.5, hi: 8.5)
@@ -162,7 +162,7 @@ enum Scoring {
     }
 
     /// Thang 0–21 để tham khảo; cùng đường cong bão hòa với thang 0–100.
-    static func strain21(_ strain: Double) -> Double { strain * 21 / 100 }
+
 
     // MARK: Energy
 

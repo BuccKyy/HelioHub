@@ -79,7 +79,7 @@ final class TrendTests: XCTestCase {
     func testPlanBedtime() throws {
         let reports = (0..<14).map { report($0, asleep: 390) }
         let plan = DayPlan(report: reports[0], history: history(reports), today: today, calendar: calendar)
-        XCTAssertNil(plan.strain, "Chưa có Recovery thì không gợi ý Strain")
+        XCTAssertNil(plan.strain, "Chưa có Hồi phục thì không gợi ý Vận động")
         XCTAssertEqual(plan.sleepGoal, 495, "7 giờ 30 cộng tối đa 45 phút trả nợ")
         XCTAssertEqual(try XCTUnwrap(plan.bed), 360 - 495, accuracy: 5)
         XCTAssertNil(DayPlan(report: reports[0], history: history(Array(reports.prefix(5))), today: today, calendar: calendar).bed)
@@ -123,5 +123,15 @@ final class TrendTests: XCTestCase {
         XCTAssertGreaterThan(again.trend(.asleep, last: 90).count, 80)
         again.log(nil, on: again.today)
         XCTAssertNil(again.habits(on: again.today))
+    }
+
+    /// Biểu đồ HRV phải cùng cách đo với điểm Hồi phục, và không trộn hai cách đo.
+    func testHRVTrendCanUseRMSSD() throws {
+        var p = try JSONDecoder().decode(DayPoint.self, from: Data("{}".utf8))
+        p.hrv = 69; p.rmssd = 55
+        XCTAssertEqual(TrendMetric.hrv.value(p), 69)
+        XCTAssertEqual(TrendMetric.hrv.value(p, rmssd: true), 55)
+        p.rmssd = nil
+        XCTAssertNil(TrendMetric.hrv.value(p, rmssd: true))
     }
 }

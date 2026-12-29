@@ -21,7 +21,7 @@ struct PulseCheckView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 HStack {
-                    Text("Đo HRV").font(.system(.title2, design: .serif, weight: .bold)).accessibilityAddTraits(.isHeader)
+                    Text("Đo HRV").font(.heading(.title2, weight: .bold)).accessibilityAddTraits(.isHeader)
                     Spacer()
                     Button { dismiss() } label: { Image(systemName: "xmark").boxed() }.buttonStyle(.plain).accessibilityLabel("Đóng")
                 }
@@ -95,7 +95,7 @@ struct PulseCheckView: View {
                 TimelineView(.periodic(from: start, by: 1)) { context in
                     let left = max(0, Self.length - context.date.timeIntervalSince(start))
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Còn \(Int(left.rounded(.up))) giây").font(.system(.subheadline, design: .monospaced)).monospacedDigit()
+                        Text("Còn \(Int(left.rounded(.up))) giây").font(.subheadline.monospacedDigit())
                         GeometryReader { box in
                             Rectangle().fill(Theme.track)
                             Rectangle().fill(Theme.heart).frame(width: box.size.width * (1 - left / Self.length))
@@ -127,7 +127,7 @@ struct PulseCheckView: View {
 
     private func number(_ value: String, unit: String) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Text(value).font(.system(size: 72, weight: .bold, design: .monospaced)).foregroundStyle(Theme.heart)
+            Text(value).font(.heading(size: 72, weight: .bold).monospacedDigit()).foregroundStyle(Theme.heart)
             Text(unit).font(.headline).foregroundStyle(Theme.muted)
         }
         .accessibilityElement(children: .combine)
@@ -206,6 +206,6 @@ struct PulseCheckView: View {
         default: EmptyView()
         }
         if isSample { EmptyHint(text: String(localized: "Đang dùng dữ liệu mẫu, không phải nhịp tim của bạn.")) }
-        EmptyHint(text: String(localized: "Tính năng thử nghiệm, chưa so với ECG. Số đo lúc thức khác với HRV trong đêm nên đừng so hai số với nhau. Kết quả không được lưu và không vào Recovery."))
+        EmptyHint(text: String(localized: "Tính năng thử nghiệm, chưa so với ECG. Số đo lúc thức khác với HRV trong đêm nên đừng so hai số với nhau. Kết quả không được lưu và không vào Hồi phục."))
     }
 }

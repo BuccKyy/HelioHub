@@ -38,10 +38,11 @@ final class BeastTests: XCTestCase {
         growth.add(nights, today: today, calendar: calendar)
         XCTAssertEqual(growth.total(.turtle), 3)
         XCTAssertEqual(growth.form(.turtle), 1)
-        XCTAssertEqual(growth.total(.phoenix), 0, "Không có Recovery thì không được cộng")
-        XCTAssertTrue(growth.look(.turtle, today: today).hasAura, "Hôm nay chưa có số thì chuỗi chưa đứt")
-        // Bỏ một ngày: chuỗi đứt nhưng dạng giữ nguyên.
-        let later = calendar.date(byAdding: .day, value: 2, to: today)!
+        XCTAssertEqual(growth.total(.phoenix), 0, "Không có Hồi phục thì không được cộng")
+        XCTAssertTrue(growth.look(.turtle, today: today).hasAura, "3 ngày tốt trong 7 ngày")
+        // Bỏ một hai ngày: hào quang vẫn sáng. Nghỉ cả tuần thì tắt nhưng dạng giữ nguyên.
+        XCTAssertTrue(growth.look(.turtle, today: calendar.date(byAdding: .day, value: 2, to: today)!).hasAura)
+        let later = calendar.date(byAdding: .day, value: 7, to: today)!
         XCTAssertEqual(growth.look(.turtle, today: later), Look(form: 1, hasAura: false))
     }
 

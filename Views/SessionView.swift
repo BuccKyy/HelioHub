@@ -34,7 +34,7 @@ struct SessionView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text(Self.when(session.entry)).font(.subheadline).foregroundStyle(Theme.muted)
                         Text(stats?.story ?? String(localized: "Zepp không ghi nhịp tim cho buổi này, nên chỉ có thời gian và calo."))
-                            .font(.system(.title3, design: .serif, weight: .semibold)).fixedSize(horizontal: false, vertical: true)
+                            .font(.heading(.title3, weight: .semibold)).fixedSize(horizontal: false, vertical: true)
                     }
                     figures(session.entry, stats)
                     if let stats {

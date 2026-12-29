@@ -1,5 +1,11 @@
 import SwiftUI
 
+/// Cả app dùng hai font, đều không chân: `heading` cho chữ và số cỡ lớn, font hệ thống mặc định cho mọi thứ còn lại.
+extension Font {
+    static func heading(_ style: TextStyle, weight: Weight = .regular) -> Font { .system(style, design: .rounded, weight: weight) }
+    static func heading(size: CGFloat, weight: Weight = .regular) -> Font { .system(size: size, weight: weight, design: .rounded) }
+}
+
 /// Bố cục biên tập giấy ngà ấm (sáng, anarlog.so) + espresso tối (reverseapi.dev).
 /// Khung hai nét góc vuông như ký tự ╔═╗ trong terminal là dấu riêng của app. Không bo góc, không chuyển màu.
 enum Theme {
@@ -27,11 +33,11 @@ enum Theme {
     static var frame: Color { outfit.frame }
 
     static let recovery = Color(light: 0x4E6D35, dark: 0x9DBB73)
-    static let strain = Color(light: 0xB8532F, dark: 0xE08A6A)  // cũng là màu báo lỗi
+    static let strain = Color(light: 0xAE4D2B, dark: 0xE08A6A)  // cũng là màu báo lỗi
     static let sleep = Color(light: 0x5B56A6, dark: 0xA5A0E6)
     static let energy = Color(light: 0x2F6FA8, dark: 0x74ACDE)
     static let heart = Color(light: 0xB03A66, dark: 0xF47BA8)
-    static let amber = Color(light: 0x9A6410, dark: 0xE5B254)   // buổi tập, cảnh báo
+    static let amber = Color(light: 0x8F5B0D, dark: 0xE5B254)   // buổi tập, cảnh báo
 }
 
 enum Appearance: String, CaseIterable {
@@ -102,7 +108,7 @@ struct Statement: View {
     let head: String
     var rest = ""
     var body: some View {
-        (Text(head).font(.system(.title, design: .serif, weight: .bold)) + Text(rest.isEmpty ? "" : " " + rest).font(.system(.title, design: .serif)))
+        (Text(head).font(.heading(.title, weight: .bold)) + Text(rest.isEmpty ? "" : " " + rest).font(.heading(.title)))
             .tracking(-0.4)
             .lineSpacing(3)
             .foregroundStyle(Theme.ink)
@@ -121,7 +127,7 @@ extension DayReport {
             let percent = Int(((value / base - 1) * 100).rounded())
             parts.append(percent == 0 ? String(localized: "HRV ngang mức nền.") : percent > 0 ? String(localized: "HRV cao hơn mức nền \(percent)%.") : String(localized: "HRV thấp hơn mức nền \(-percent)%."))
         }
-        if let strain = scores.strain { parts.append(isToday ? String(localized: "Strain đang ở \(Int(strain.rounded())).") : String(localized: "Strain đạt \(Int(strain.rounded())).")) }
+        if let strain = scores.strain { parts.append(isToday ? String(localized: "Vận động đang ở \(Int(strain.rounded())).") : String(localized: "Vận động đạt \(Int(strain.rounded())).")) }
         let head = scores.recovery.map { String(localized: "Hồi phục \(Int($0.rounded())) trên 100.") } ?? String(localized: "Chưa có điểm hồi phục.")
         return (head, parts.isEmpty ? String(localized: "Đeo vòng khi ngủ rồi đồng bộ để có kết quả sáng hôm sau.") : parts.joined(separator: " "))
     }
@@ -130,10 +136,10 @@ extension DayReport {
 extension SleepStage {
     var label: String {
         switch self {
-        case .deep: "Deep"
+        case .deep: String(localized: "Sâu")
         case .rem: "REM"
-        case .core: "Core"
-        case .awake: "Awake"
+        case .core: String(localized: "Nông")
+        case .awake: String(localized: "Thức")
         case .inBed: String(localized: "Trên giường")
         }
     }
@@ -235,12 +241,12 @@ struct StatCard<Content: View>: View {
             .overlay(alignment: .top) {
                 HStack(spacing: 0) {
                     onBorder {
-                        if let icon { Image(systemName: icon).foregroundStyle(color) }
+                        if let icon { Image(systemName: icon).accessibilityHidden(true).foregroundStyle(color) }
                         Text(title).fontWeight(.bold)
                     }
                     .accessibilityAddTraits(.isHeader)
                     Spacer(minLength: 8)
-                    if !subtitle.isEmpty { onBorder { Text(subtitle).font(.footnote).fontDesign(.monospaced).foregroundStyle(Theme.muted) } }
+                    if !subtitle.isEmpty { onBorder { Text(subtitle).font(.footnote).monospacedDigit().foregroundStyle(Theme.muted) } }
                 }
                 .padding(.horizontal, 12)
                 .alignmentGuide(.top) { $0[VerticalAlignment.center] - 2 }
@@ -271,7 +277,7 @@ struct MetricRow: View {
             Text(label).foregroundStyle(Theme.muted)
             Spacer(minLength: 4)
             if let value {
-                Text(value).fontWeight(.semibold).fontDesign(.monospaced)
+                Text(value).fontWeight(.semibold).monospacedDigit()
                 if !unit.isEmpty { Text(unit).foregroundStyle(Theme.muted) }
             } else {
                 Text("Chưa có").foregroundStyle(Theme.muted)
@@ -291,7 +297,7 @@ struct BigNumber: View {
         Group {
             if let value { RollingNumber(value: value) } else { Text("–") }
         }
-            .font(.system(size: size, weight: .semibold, design: .monospaced))
+            .font(.heading(size: size, weight: .semibold).monospacedDigit())
             .foregroundStyle(value == nil ? Theme.muted : Theme.ink)
             .accessibilityLabel(value.map { String(Int($0.rounded())) } ?? String(localized: "Chưa có"))
     }
@@ -320,11 +326,11 @@ struct EditorialSection<Content: View>: View {
         VStack(alignment: .leading, spacing: 12) {
             if Season.isOn { KnitBand(pattern: .trim, stitch: 3) } else { Rectangle().fill(Theme.ink).frame(height: 1) }
             HStack(spacing: 6) {
-                if let icon { Image(systemName: icon).foregroundStyle(color) }
+                if let icon { Image(systemName: icon).accessibilityHidden(true).foregroundStyle(color) }
                 Text(title).font(.subheadline.weight(.bold))
                 Spacer(minLength: 8)
                 if !subtitle.isEmpty {
-                    Text(subtitle).font(.caption).fontDesign(.monospaced).foregroundStyle(Theme.muted)
+                    Text(subtitle).font(.caption).monospacedDigit().foregroundStyle(Theme.muted)
                 }
             }
             .accessibilityAddTraits(.isHeader)

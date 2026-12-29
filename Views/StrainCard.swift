@@ -12,7 +12,7 @@ struct StrainCard: View {
     private var gained: Int { Int((strain ?? 0).rounded()) - Int(base.rounded()) }
 
     var body: some View {
-        StatCard(title: "Strain", subtitle: "Stamina", icon: "flame.fill", color: Theme.strain, beast: .dragon, score: strain) {
+        StatCard(title: Beast.dragon.stat, icon: "flame.fill", color: Theme.strain, beast: .dragon, score: strain) {
             ZStack {
                 Gauge(fraction: 1).stroke(Theme.track, style: stroke)
                 Gauge(fraction: shown / 100)
@@ -21,10 +21,7 @@ struct StrainCard: View {
                 SurgeRing(trigger: surges)
                 VStack(spacing: 0) {
                     BigNumber(value: strain.map { _ in shown }, size: 34)
-                    if strain != nil {
-                        Text("\(Format.number(Scoring.strain21(shown), digits: 1) ?? "") / 21")
-                            .font(.caption).fontDesign(.monospaced).foregroundStyle(Theme.muted)
-                    }
+                    if strain != nil { Text("/100").font(.caption).foregroundStyle(Theme.muted) }
                 }
             }
             .padding(6)
@@ -37,7 +34,7 @@ struct StrainCard: View {
                 MetricRow(
                     label: report.workouts.isEmpty ? String(localized: "Buổi tập") : String(localized: "\(report.workouts.count) buổi tập"),
                     value: report.workouts.isEmpty ? "0" : "+\(gained)")
-                MetricRow(label: String(localized: "Vận động"), value: Format.number(report.daily.activeCalories), unit: "kcal")
+                MetricRow(label: String(localized: "Đã đốt"), value: Format.number(report.daily.activeCalories), unit: "kcal")
                 MetricRow(label: String(localized: "Bước"), value: Format.number(report.daily.steps))
             }
         }

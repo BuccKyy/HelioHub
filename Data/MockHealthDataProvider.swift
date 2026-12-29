@@ -1,6 +1,6 @@
 import Foundation
 
-/// Tất định theo ngày và không sinh gì vượt quá `now`.
+/// Cùng quy luật với `backend/mock_data.py`; tất định theo ngày và không sinh gì vượt quá `now`.
 struct MockHealthDataProvider: HealthDataProvider {
     func snapshot(days: Int, now: Date, calendar: Calendar) async throws -> HealthSnapshot {
         var out = HealthSnapshot()
@@ -67,7 +67,7 @@ struct MockHealthDataProvider: HealthDataProvider {
         out.heartRate += hr.filter { $0.date <= limit }.sorted { $0.date < $1.date }
         out.sleep += night.filter { $0.end <= limit }
         if woke, let bed = night.first?.start {
-            // Dao động đối xứng quanh trung bình đêm; không dùng `rng` để các số khác không đổi.
+            // Dao động đối xứng quanh trung bình đêm; không dùng `rng` để các số khác vẫn khớp với backend.
             func wave(_ vital: Vital, _ mean: Double, every minutes: Double, swing: Double) {
                 let count = Int(wake.timeIntervalSince(bed) / 60 / minutes)
                 out.vitals[vital, default: []] += (0..<count).map { i in

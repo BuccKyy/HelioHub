@@ -65,6 +65,19 @@ The *Tứ linh* are the four sacred beasts carved on Vietnamese temples. Here, e
 
 They start as hatchlings and evolve after **3, 10 and 21 good days**. Miss a day and nothing is lost. Growth never goes backwards, and resting when you need it counts as progress.
 
+## What's new (Dec 2026)
+
+- **Five focused tabs:** Today, Sleep, Heart, Training and Journal, with plain metric names and one HRV measure.
+- **Morning card & cherry garden:** One small daily prompt from your guardians, a cherry garden year-round (plus a December snow village & Tet look), and a no-guilt aura rule (**3 good days in the last 7** — missed days never reset growth).
+- **On-device habit insights:** Quick-log habits right on Home, and see your strongest statistically clear correlation (Welch 3 SE, 100% offline) when enough nights are logged — plus custom-habit CSV export with escaping and delete confirmation.
+- **Accessibility & App Store readiness:** WCAG AA light-mode contrast, ≥11 pt interactive & widget text, VoiceOver button/adjustable traits, non-overlapping holiday tab lights, tighter above-the-fold Home layout, actionable HealthKit empty/error buttons, `PrivacyInfo.xcprivacy`, and least-privilege widget entitlements.
+
+<p align="center">
+<img src="docs/images/vi/home.jpg" width="30%" alt="Updated Home with cherry garden, morning prompt and all three topic tiles visible above the fold">
+<img src="docs/images/home-dark.jpg" width="30%" alt="December snow village in dark English mode with non-overlapping tab lights">
+<img src="docs/images/vi/journal-insight.jpg" width="30%" alt="Quick log and on-device journal correlation card on Home">
+</p>
+
 ## A look inside
 
 - **A sentence before the charts.** Every day opens with what happened, in plain words.

@@ -9,5 +9,7 @@ enum Onboarding {
         guard defaults.object(forKey: key) == nil else { return }
         let used = ["source", "history.live", "history.mock"].contains { defaults.object(forKey: $0) != nil }
         defaults.set(!used, forKey: key)
+        // Tên mặc định cũ là "DUC" và không được lưu, nên ghi lại cho máy đã dùng app trước khi mặc định thành trống.
+        if used, defaults.object(forKey: "playerName") == nil { defaults.set("DUC", forKey: "playerName") }
     }
 }

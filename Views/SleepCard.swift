@@ -9,11 +9,11 @@ struct SleepCard: View {
     static let shown: [SleepStage] = [.deep, .rem, .core, .awake]
 
     var body: some View {
-        StatCard(title: "Sleep Regen", subtitle: String(localized: "Hồi phục"), icon: "moon.stars.fill", color: Theme.sleep, beast: .turtle, score: report.scores.sleep) {
+        StatCard(title: String(localized: "Giấc ngủ"), icon: "moon.stars.fill", color: Theme.sleep, beast: .turtle, score: report.scores.sleep) {
             if let sleep = report.sleep {
                 HStack(alignment: .lastTextBaseline) {
                     HStack(alignment: .firstTextBaseline, spacing: 4) {
-                        RollingNumber(value: number).font(.system(size: 44, weight: .semibold, design: .monospaced))
+                        RollingNumber(value: number).font(.heading(size: 44, weight: .semibold).monospacedDigit())
                         Text("/100").font(.subheadline).foregroundStyle(Theme.muted)
                     }
                     .accessibilityElement()
@@ -32,6 +32,7 @@ struct SleepCard: View {
                     .monospacedDigit()
                 }
                 Hypnogram(sleep: sleep, compact: true)
+                    .dynamicTypeSize(...DynamicTypeSize.large)  // nhãn trục không chồng nhau
                     .frame(height: 116)
                     .mask(alignment: .leading) {
                         Rectangle()
@@ -73,7 +74,7 @@ struct SleepCard: View {
 
     /// Bảng kết quả kèm khoảng tham chiếu, như phiếu xét nghiệm.
     private var labTable: some View {
-        let metrics = (report.sleep?.continuity.filter { !$0.reference.isAppTarget && $0.value != nil } ?? []) + report.daily.breathing
+        let metrics = (report.sleep?.continuity.filter { !$0.reference.isAppTarget && $0.value != nil } ?? [])
         return Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 8) {
             GridRow {
                 Text("Chỉ số").frame(maxWidth: .infinity, alignment: .leading)
@@ -95,6 +96,5 @@ struct SleepCard: View {
         }
         .font(.footnote)
         .monospacedDigit()
-        .lineLimit(1)
     }
 }

@@ -77,9 +77,9 @@ extension SleepSummary {
     /// Phần trăm trên thời gian ngủ thực.
     var architecture: [LabMetric] {
         [
-            LabMetric(name: "Deep (N3)", value: share(.deep), unit: "%", reference: .deep, stage: .deep),
+            LabMetric(name: String(localized: "Sâu (N3)"), value: share(.deep), unit: "%", reference: .deep, stage: .deep),
             LabMetric(name: "REM", value: share(.rem), unit: "%", reference: .rem, stage: .rem),
-            LabMetric(name: "Core (N1 + N2)", value: share(.core), unit: "%", reference: .core, stage: .core),
+            LabMetric(name: String(localized: "Nông (N1 + N2)"), value: share(.core), unit: "%", reference: .core, stage: .core),
         ]
     }
 }

@@ -9,10 +9,12 @@ struct Look: Hashable, Sendable {
     static let names = [String(localized: "Con non"), String(localized: "Trưởng thành"), String(localized: "Chiến giáp"), String(localized: "Thần thú")]
     /// Số ngày tốt cần có cho từng dạng.
     static let needs = [0, 3, 10, 21]
-    static let auraStreak = 3
+    /// Hào quang sáng khi có ít nhất 3 ngày tốt trong 7 ngày gần nhất, không cần liền nhau.
+    static let auraDays = 3
+    static let auraWindow = 7
 }
 
-/// Những ngày tốt đã tích được. Chỉ tăng, không mất; hào quang mới phụ thuộc vào chuỗi ngày liên tiếp.
+/// Những ngày tốt đã tích được. Chỉ tăng, không mất vì ngủ dở hay bỏ một ngày. Làm việc nhỏ linh thú rủ cũng là một ngày tốt.
 struct Growth: Codable, Equatable, Sendable {
     private var days: [String: Set<String>] = [:]
 
@@ -29,10 +31,10 @@ struct Growth: Codable, Equatable, Sendable {
 
     static func rule(_ beast: Beast) -> String {
         switch beast {
-        case .phoenix: String(localized: "Ngày có Recovery từ 65.")
-        case .turtle: String(localized: "Đêm có Sleep Score từ 75.")
-        case .dragon: String(localized: "Ngày có Strain từ 45. Khi Recovery dưới 50 thì ngày nghỉ cũng được tính, vì lúc đó nghỉ mới là đúng.")
-        case .qilin: String(localized: "Ngày kết thúc mà Energy còn từ 25.")
+        case .phoenix: String(localized: "Ngày có Hồi phục từ 65.")
+        case .turtle: String(localized: "Đêm có điểm giấc ngủ từ 75.")
+        case .dragon: String(localized: "Ngày có Vận động từ 45. Khi Hồi phục dưới 50 thì ngày nghỉ cũng được tính, vì lúc đó nghỉ mới là đúng.")
+        case .qilin: String(localized: "Ngày kết thúc mà Năng lượng còn từ 25.")
         }
     }
 
@@ -50,17 +52,18 @@ struct Growth: Codable, Equatable, Sendable {
         days[beast.rawValue]?.contains(Self.key(day, calendar)) ?? false
     }
 
-    /// Hôm nay chưa đạt thì chuỗi vẫn còn, tính tới hôm qua.
-    func streak(_ beast: Beast, today: Date, calendar: Calendar = .current) -> Int {
-        func back(_ n: Int) -> Date { calendar.date(byAdding: .day, value: -n, to: today)! }
-        let first = has(beast, on: today, calendar: calendar) ? 0 : 1
-        var n = first
-        while has(beast, on: back(n), calendar: calendar) { n += 1 }
-        return n - first
+    /// Đánh dấu hoặc bỏ đánh dấu ngày đã làm việc nhỏ.
+    mutating func care(_ beast: Beast, on day: Date, isDone: Bool, calendar: Calendar) {
+        if isDone { days[beast.rawValue, default: []].insert(Self.key(day, calendar)) } else { days[beast.rawValue]?.remove(Self.key(day, calendar)) }
+    }
+
+    /// Số ngày tốt trong 7 ngày gần nhất, tính cả hôm nay.
+    func recent(_ beast: Beast, today: Date, calendar: Calendar = .current) -> Int {
+        (0..<Look.auraWindow).filter { has(beast, on: calendar.date(byAdding: .day, value: -$0, to: today)!, calendar: calendar) }.count
     }
 
     func look(_ beast: Beast, today: Date, calendar: Calendar = .current) -> Look {
-        Look(form: form(beast), hasAura: streak(beast, today: today, calendar: calendar) >= Look.auraStreak)
+        Look(form: form(beast), hasAura: recent(beast, today: today, calendar: calendar) >= Look.auraDays)
     }
 
     private static func key(_ day: Date, _ calendar: Calendar) -> String {

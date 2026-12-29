@@ -1,40 +1,64 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "NSBluetoothAlwaysUsageDescription": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The widget doesn’t use Bluetooth; only the Helio Hub app connects to the strap."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Widget không dùng Bluetooth; chỉ app Helio Hub nối với vòng."
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Helio Hub"
           }
         }
       }
     },
-    "NSHealthShareUsageDescription": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The Helio Hub widget reads Apple Health to update your scores and heart rate on the Home Screen and Lock Screen."
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "HelioWidgets"
+          }
+        }
+      }
+    },
+    "NSBluetoothAlwaysUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The widget doesn’t use Bluetooth; only the Helio Hub app connects to the strap."
           }
         },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Widget của Helio Hub đọc Apple Health để cập nhật điểm và nhịp tim ngoài màn hình chính và màn hình khóa."
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widget không dùng Bluetooth; chỉ app Helio Hub nối với vòng."
+          }
+        }
+      }
+    },
+    "NSHealthShareUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Helio Hub widget reads Apple Health to update your scores and heart rate on the Home Screen and Lock Screen."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widget của Helio Hub đọc Apple Health để cập nhật điểm và nhịp tim ngoài màn hình chính và màn hình khóa."
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

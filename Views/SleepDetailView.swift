@@ -49,7 +49,7 @@ struct SleepDetailView: View {
             }
             if let report = model.report {
                 Text("Nguồn: Giấc ngủ [\(report.sourceBadge("sleep"))], HRV [\(report.sourceBadge(report.hrv.isRMSSD ? "rmssd" : "hrv"))], Nhịp thở [\(report.sourceBadge("breath"))]")
-                    .font(.system(.caption, design: .monospaced)).foregroundStyle(Theme.muted)
+                    .font(.caption.monospacedDigit()).foregroundStyle(Theme.muted)
             }
         }
     }
@@ -117,7 +117,7 @@ struct SleepDetailView: View {
                 Rectangle().fill(color).frame(width: 7, height: 7)
                 Text(label).font(.caption).foregroundStyle(Theme.muted)
             }
-            Text(value).font(.system(.caption, design: .monospaced, weight: .semibold)).monospacedDigit()
+            Text(value).font(.system(.caption, weight: .semibold).monospacedDigit())
         }
     }
 
@@ -227,7 +227,7 @@ struct SleepDetailView: View {
                     detail: String(localized: "Thức \(Format.duration(sleep.minutes[.awake, default: 0])), trọn điểm khi không quá 30 phút. ")
                         + (Format.number(regularity).map { String(localized: "Độ đều 7 đêm \($0), trọn điểm từ 87. Hai phần tính ngang nhau.") }
                             ?? String(localized: "Chưa đủ đêm liền nhau để tính độ đều nên tạm chỉ xét phần thức.")))
-                EmptyHint(text: String(localized: "Tỷ lệ Deep và REM không tính vào điểm: khi so với máy đo ở phòng ngủ, sáu thiết bị đeo chỉ khớp ở mức trung bình (Schyvens 2025). Thiết bị đeo cũng hay bỏ sót lúc thức, nên hãy nhìn xu hướng hơn là một đêm."))
+                EmptyHint(text: String(localized: "Tỷ lệ ngủ sâu và REM không tính vào điểm: khi so với máy đo ở phòng ngủ, sáu thiết bị đeo chỉ khớp ở mức trung bình (Schyvens 2025). Thiết bị đeo cũng hay bỏ sót lúc thức, nên hãy nhìn xu hướng hơn là một đêm."))
             }
         }
     }
@@ -332,7 +332,7 @@ private struct ScoreBar: View {
                 Text(label).fontWeight(.semibold)
                 Text("chiếm \(Int(weight * 100))% điểm").font(.footnote).foregroundStyle(Theme.muted)
                 Spacer()
-                RollingNumber(value: value).font(.system(.headline, design: .monospaced)).monospacedDigit()
+                RollingNumber(value: value).font(.headline.monospacedDigit())
             }
             .font(.subheadline)
             GeometryReader { geo in
@@ -410,9 +410,9 @@ private struct CircadianDialCanvas: View {
             // Nhãn 4 mốc 00, 06, 12, 18
             for (h, label) in [(0.0, "00"), (6.0, "06"), (12.0, "12"), (18.0, "18")] {
                 let pt = point(center: center, radius: outer + 10, hour: h)
-                ctx.draw(Text(label).font(.system(size: 9, weight: .semibold, design: .monospaced)).foregroundStyle(Theme.muted), at: pt)
+                ctx.draw(Text(label).font(.system(size: 11, weight: .semibold).monospacedDigit()).foregroundStyle(Theme.muted), at: pt)
             }
-            ctx.draw(Text("24H").font(.system(size: 11, weight: .bold, design: .monospaced)).foregroundStyle(Theme.muted), at: center)
+            ctx.draw(Text("24H").font(.system(size: 11, weight: .bold).monospacedDigit()).foregroundStyle(Theme.muted), at: center)
         }
         .accessibilityLabel("Đồng hồ nhịp sinh học 24 giờ")
     }

@@ -7,11 +7,11 @@ enum RecordKind: String, CaseIterable, Identifiable, Sendable {
     var name: String {
         switch self {
         case .restingHR: String(localized: "Nhịp nghỉ thấp nhất")
-        case .hrv: String(localized: "HRV cao nhất")
-        case .recovery: String(localized: "Recovery cao nhất")
-        case .deep: String(localized: "Đêm Deep dài nhất")
-        case .sleepScore: String(localized: "Sleep Score cao nhất")
-        case .strain: String(localized: "Strain cao nhất")
+        case .hrv: String(localized: "HRV cao nhất (SDNN)")
+        case .recovery: String(localized: "Hồi phục cao nhất")
+        case .deep: String(localized: "Đêm ngủ sâu dài nhất")
+        case .sleepScore: String(localized: "Điểm giấc ngủ cao nhất")
+        case .strain: String(localized: "Vận động cao nhất")
         case .heartDrop: String(localized: "Hạ nhịp 1 phút nhanh nhất")
         case .steps: String(localized: "Nhiều bước nhất")
         }

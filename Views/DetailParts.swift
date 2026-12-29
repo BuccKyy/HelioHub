@@ -15,7 +15,7 @@ struct Block<Content: View>: View {
             Divider().overlay(Theme.ink)
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
-                    Text(title).font(.title3.bold()).accessibilityAddTraits(.isHeader)
+                    Text(title).font(.heading(.title3, weight: .bold)).accessibilityAddTraits(.isHeader)
                     Spacer(minLength: 8)
                     if let lab { LabButton(signal: lab) }
                 }
@@ -55,7 +55,7 @@ struct Figure: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(label).font(.footnote).foregroundStyle(Theme.muted)
             HStack(alignment: .firstTextBaseline, spacing: 3) {
-                Text(value ?? String(localized: "Chưa có")).font(value == nil ? .subheadline : .title3.weight(.semibold))
+                Text(value ?? String(localized: "Chưa có")).font(value == nil ? .subheadline : .heading(.title3, weight: .semibold))
                     .foregroundStyle(value == nil ? Theme.muted : Theme.ink)
                 if value != nil, !unit.isEmpty { Text(unit).font(.footnote).foregroundStyle(Theme.muted) }
             }

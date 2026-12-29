@@ -9,7 +9,7 @@ private extension Growth {
 }
 
 /// Linh thú đứng tại chỗ. Có `tint` thì chỉ còn cái bóng.
-private struct BeastPortrait: View {
+struct BeastPortrait: View {
     let beast: Beast
     let look: Look
     let pixel: Double
@@ -89,7 +89,7 @@ struct EvolutionCard: View {
                 Text("·").foregroundStyle(Theme.muted)
                 Text("\(min(challenge.hardWorkouts, 2))/2 buổi V4–5")
             }
-            .font(.system(.caption, design: .monospaced)).monospacedDigit()
+            .font(.caption.monospacedDigit())
             DetailLink(text: String(localized: "Xem tiến hóa"))
         }
     }
@@ -107,7 +107,7 @@ struct EvolutionCard: View {
             guard let e = report.scores.energyCurrent else { return String(localized: "Chờ số") }
             return e >= 65 ? String(localized: "Sung sức") : e >= 35 ? String(localized: "Bền bỉ") : String(localized: "Tiết kiệm")
         case .turtle:
-            if (model.sleepDebt?.minutes ?? 0) >= 300 { return String(localized: "Thiếu ngủ") }
+            if (model.sleepDebt?.minutes ?? 0) >= 300 { return String(localized: "Nợ ngủ 2 tuần") }
             guard let s = report.sleep?.asleepMinutes else { return String(localized: "Chưa ngủ") }
             return s >= 480 ? String(localized: "Lặn sâu") : s >= 450 ? String(localized: "Đủ giấc") : String(localized: "Ngủ ngắn")
         }
@@ -185,8 +185,8 @@ struct EvolutionView: View {
     }
 
     private func food(_ growth: Growth) -> some View {
-        let streak = growth.streak(beast, today: model.today)
-        return Block(title: String(localized: "Thế nào là ngày tốt"), note: Growth.rule(beast)) {
+        let recent = growth.recent(beast, today: model.today)
+        return Block(title: String(localized: "Thế nào là ngày tốt"), note: Growth.rule(beast) + " " + String(localized: "Làm việc nhỏ linh thú rủ cũng được tính.")) {
             HStack(spacing: 4) {
                 ForEach(model.days, id: \.self) { day in
                     let isGood = growth.has(beast, on: day)
@@ -199,10 +199,10 @@ struct EvolutionView: View {
             .accessibilityElement()
             .accessibilityLabel("\(model.days.filter { growth.has(beast, on: $0) }.count) ngày tốt trong 14 ngày qua")
             MetricRow(label: String(localized: "Tổng ngày tốt"), value: "\(growth.total(beast))")
-            MetricRow(label: String(localized: "Chuỗi hiện tại"), value: String(localized: "\(streak) ngày"))
-            EmptyHint(text: streak >= Look.auraStreak
-                ? String(localized: "Hào quang đang sáng. Nó tắt khi chuỗi đứt và sáng lại sau \(Look.auraStreak) ngày tốt liền nhau.")
-                : String(localized: "Đủ \(Look.auraStreak) ngày tốt liền nhau thì có hào quang."))
+            MetricRow(label: String(localized: "7 ngày gần nhất"), value: "\(recent)/\(Look.auraWindow)")
+            EmptyHint(text: recent >= Look.auraDays
+                ? String(localized: "Hào quang đang sáng. Nghỉ một hai ngày cũng không sao.")
+                : String(localized: "Có \(Look.auraDays) ngày tốt trong 7 ngày là hào quang sáng, không cần liền nhau."))
         }
     }
 }
@@ -229,7 +229,7 @@ struct EvolutionScene: View {
             .frame(height: 360)
             .accessibilityHidden(true)
             VStack(spacing: 6) {
-                Text(isRevealed ? "\(beast.name) đã lên dạng \(name)" : "\(beast.name) đang tiến hóa").font(.title.bold())
+                Text(isRevealed ? "\(beast.name) đã lên dạng \(name)" : "\(beast.name) đang tiến hóa").font(.heading(.title, weight: .bold))
                 Text("Nhờ \(Look.needs[evolution.form]) ngày \(beast.stat) tốt.").foregroundStyle(Theme.muted).opacity(isRevealed ? 1 : 0)
             }
             .multilineTextAlignment(.center)

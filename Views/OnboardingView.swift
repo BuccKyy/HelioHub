@@ -17,7 +17,7 @@ struct OnboardingView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 Text("Bước \(step.rawValue)/3")
-                    .font(.system(.caption, design: .monospaced)).foregroundStyle(Theme.muted)
+                    .font(.caption.monospacedDigit()).foregroundStyle(Theme.muted)
                 switch step {
                 case .device: deviceStep
                 case .health: healthStep
@@ -104,7 +104,7 @@ struct OnboardingView: View {
                         Text(metric.name)
                         Spacer()
                         Text(days > 0 ? String(localized: "\(days) ngày") : String(localized: "Chưa có"))
-                            .fontDesign(.monospaced).fontWeight(.semibold)
+                            .monospacedDigit().fontWeight(.semibold)
                             .foregroundStyle(days > 0 ? Theme.ink : Theme.muted)
                     }
                     .font(.subheadline)
@@ -114,7 +114,7 @@ struct OnboardingView: View {
             .padding(18)
             .doubleFrame()
             if isPartial { text(device.setupHint) }
-            text("Recovery cần \(Scoring.minBaselineDays) ngày HRV hoặc nhịp nghỉ để có mốc so sánh. Điểm nào thiếu số thì ghi Chưa có, app không đoán.")
+            text("Hồi phục cần \(Scoring.minBaselineDays) ngày HRV hoặc nhịp nghỉ để có mốc so sánh. Điểm nào thiếu số thì ghi Chưa có, app không đoán.")
         }
     }
 
@@ -170,7 +170,7 @@ struct OnboardingView: View {
     // MARK: Mảnh dùng chung
 
     private func title(_ key: LocalizedStringKey) -> some View {
-        Text(key).font(.system(.title, design: .serif, weight: .bold))
+        Text(key).font(.heading(.title, weight: .bold))
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityAddTraits(.isHeader)
             .accessibilityFocused($isTitleFocused)

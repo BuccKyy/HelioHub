@@ -14,7 +14,7 @@ struct SleepSummary: Sendable {
     var awakenings: Int { timeline.filter { $0.stage == .awake }.count }
 }
 
-/// Mọi thứ màn hình cần cho một ngày.
+/// Mọi thứ màn hình cần cho một ngày. Cùng quy tắc với `build_day` trong `backend/dashboard.py`.
 struct DayReport: Identifiable, Sendable {
     static let baselineDays = 14
     /// Số đêm RMSSD tối thiểu trước khi Recovery chuyển từ SDNN sang RMSSD. Hai cách tính không bao giờ trộn trong một nền.

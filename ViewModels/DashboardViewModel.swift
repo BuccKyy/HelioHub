@@ -63,6 +63,7 @@ final class DashboardViewModel {
             evolutions = []
             newRecords = []
             growth = loadGrowth() ?? Growth()
+            careMark = defaults.string(forKey: careKey) ?? ""
             records = loadRecords()
             (history, journal) = (load("history") ?? History(), load("journal") ?? Journal())
         }
@@ -93,6 +94,7 @@ final class DashboardViewModel {
         maxHR = defaults.object(forKey: "maxHR") as? Int ?? Self.defaultMaxHR
         level = defaults.object(forKey: "level") as? Int ?? 1
         growth = loadGrowth() ?? Growth()
+        careMark = defaults.string(forKey: careKey) ?? ""
         records = loadRecords()
         (history, journal) = (load("history") ?? History(), load("journal") ?? Journal())
     }
@@ -162,10 +164,12 @@ final class DashboardViewModel {
         }
     }
 
-    func trend(_ metric: TrendMetric, last count: Int) -> [TrendPoint] { history.points(metric, last: count, today: today, calendar: calendar) }
+    /// Mọi biểu đồ HRV dùng cùng cách đo với điểm Hồi phục.
+    private var usesRMSSD: Bool { reports.contains(where: \.hrv.isRMSSD) }
+    func trend(_ metric: TrendMetric, last count: Int) -> [TrendPoint] { history.points(metric, last: count, today: today, calendar: calendar, rmssd: usesRMSSD) }
     var sleepDebt: (minutes: Double, nights: Int)? { history.sleepDebt(today: today, calendar: calendar) }
     var trainingLoad: (week: Double, month: Double)? { history.load(today: today, calendar: calendar) }
-    var weeklySummary: History.WeeklySummary { history.weeklySummary(today: today, calendar: calendar) }
+    var weeklySummary: History.WeeklySummary { history.weeklySummary(today: today, calendar: calendar, rmssd: usesRMSSD) }
     func sleepSpans(last count: Int) -> [History.SleepSpan] { history.sleepSpans(last: count, today: today, calendar: calendar) }
 
     /// Thử thách tuần nhẹ dựa trên dữ liệu thật: số đêm ngủ ≥ 7,5 giờ và số buổi có vùng tim cao (V4–V5).
@@ -183,12 +187,14 @@ final class DashboardViewModel {
         maxHR = defaults.object(forKey: "maxHR") as? Int ?? Self.defaultMaxHR
         level = defaults.object(forKey: "level") as? Int ?? 1
         growth = loadGrowth() ?? Growth()
+        careMark = defaults.string(forKey: careKey) ?? ""
         records = loadRecords()
         (history, journal) = (load("history") ?? History(), load("journal") ?? Journal())
         await refresh()
     }
 
     func habits(on day: Date) -> Set<Habit>? { journal[day, calendar] }
+    var frequentHabits: [Habit] { journal.frequent(3, before: today, calendar) }
     /// nil là xóa ngày đó khỏi nhật ký.
     func log(_ habits: Set<Habit>?, on day: Date) {
         journal[day, calendar] = habits
@@ -212,6 +218,9 @@ final class DashboardViewModel {
     }
     func effect(ofCustom name: String, on outcome: Outcome) -> Effect {
         journal.effect(ofCustom: name, on: outcome, history: history, today: today, calendar: calendar)
+    }
+    var topJournalInsight: (label: String, outcome: Outcome, effect: Effect)? {
+        journal.topClearInsight(history: history, today: today, calendar: calendar)
     }
 
     private var recordsKey: String { "records.\(source.rawValue)" }
@@ -238,9 +247,34 @@ final class DashboardViewModel {
         defaults.data(forKey: growthKey).flatMap { try? JSONDecoder().decode(Growth.self, from: $0) }
     }
 
-    private func feedBeasts() {
+    /// Câu cho hôm nay, so giấc ngủ với trung bình tối đa 14 đêm trước.
+    var morningNote: MorningNote? {
+        guard let r = reports.last, r.day == today else { return nil }
+        let before = trend(.asleep, last: 15).filter { $0.day < today }.map(\.value)
+        return MorningNote(recovery: r.scores.recovery, asleep: r.sleep?.asleepMinutes, usualSleep: before.count >= 3 ? before.reduce(0, +) / Double(before.count) : nil,
+                           resting: r.daily.restingHR, restingBase: r.rhrBaseline)
+    }
+
+    /// Việc nhỏ đã làm hôm nay, lưu dạng "2026-12-29|steady". Sang ngày mới tự hết hiệu lực.
+    private var careMark = ""
+    private var careKey: String { "care.\(source.rawValue)" }
+    var careDone: MorningNote.Reason? {
+        let parts = careMark.split(separator: "|")
+        return parts.count == 2 && parts[0] == DayKey.text(today, calendar) ? MorningNote.Reason(rawValue: String(parts[1])) : nil
+    }
+
+    func toggleCare(_ reason: MorningNote.Reason) {
+        let isDone = careDone == nil
+        careMark = isDone ? "\(DayKey.text(today, calendar))|\(reason.rawValue)" : ""
+        defaults.set(careMark, forKey: careKey)
+        feedBeasts { $0.care(reason.beast, on: today, isDone: isDone, calendar: calendar) }
+    }
+
+    /// Bỏ đánh dấu xong vẫn chấm lại từ số đo, nên ngày vốn đã tốt không bị mất.
+    private func feedBeasts(_ change: (inout Growth) -> Void = { _ in }) {
         let saved = loadGrowth()
         var grown = saved ?? Growth()
+        change(&grown)
         grown.add(reports, today: today, calendar: calendar)
         guard grown != saved else { return }
         defaults.set(try? JSONEncoder().encode(grown), forKey: growthKey)

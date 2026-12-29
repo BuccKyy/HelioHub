@@ -70,18 +70,18 @@ struct LightString: View {
     }
 }
 
-/// Làng tuyết ở đầu trang Home: trời theo giờ thật, tứ linh dạo quanh cây thông, xe trượt bay ngang. Chạm thì cả đàn nhảy và đèn đổi màu.
+/// Làng tuyết ở đầu trang Home: trời theo giờ thật, tứ linh dạo quanh cây thông, xe trượt bay ngang. Chạm thì cherry rơi xuống cho chúng ăn và đèn đổi màu.
 struct ChristmasScene: View {
     @AppStorage("playerName") private var playerName = ""
     @Environment(\.showsBeasts) private var showsBeasts
-    @Environment(\.looks) private var looks
-    @Environment(\.colorScheme) private var scheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var visible = false
     @State private var taps = 0
     @State private var isFast = false
+    @State private var story: String?
+    @AppStorage("cherryDays.v1") private var rawDays = ""
 
-    static let height = 236.0
+    static let height = 196.0
 
     private var hour: Double {
         let parts = Calendar.current.dateComponents([.hour, .minute], from: Date())
@@ -94,37 +94,53 @@ struct ChristmasScene: View {
             ZStack(alignment: .topLeading) {
                 SkyView(hour: hour, arc: 0.14)
                 sleigh
-                // Phong cảnh đứng yên chỉ vẽ một lần; cây thông vẽ lại khi đèn đổi; khói và linh thú do Core Animation chạy.
+                // Phong cảnh đứng yên chỉ vẽ một lần; cây thông vẽ lại khi đèn đổi; khói do Core Animation chạy.
                 Canvas { context, size in drawLand(context, size, isDark) }
                 TimelineView(.animation(minimumInterval: isFast ? 0.12 : 0.7, paused: !visible || reduceMotion)) { timeline in
                     let lights = Int(timeline.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 100_000) * (isFast ? 8 : 1.4)) + taps
                     Canvas { context, size in drawTree(context, size, lights, isDark) }
                 }
-                life
+                smoke
+                if showsBeasts {
+                    CherryMeadow(form: nil, setting: .snow) { line in
+                        story = line
+                        // Cho ăn cũng là hái cherry của hôm nay.
+                        rawDays = CherryDays.markingToday(rawDays)
+                    }
+                }
                 Snowfall(color: .white.withAlphaComponent(0.92), count: 60, side: 2.5)
                 let name = playerName.trimmingCharacters(in: .whitespacesAndNewlines)
-                Text(Season.greeting(Date(), name: name.isEmpty ? String(localized: "bạn") : name))
-                    .font(.system(.title2, design: .serif, weight: .bold))
-                    .foregroundStyle(.white)
-                    .shadow(color: Color(hex: 0x10243F).opacity(0.55), radius: 5, y: 2)
-                    .padding(.horizontal, 18).padding(.top, 14)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(Season.greeting(Date(), name: name.isEmpty ? String(localized: "bạn") : name))
+                        .font(.heading(.title2, weight: .bold))
+                    if showsBeasts, let line = story ?? (CherryDays.hasToday(rawDays) ? nil : String(localized: "Chạm vào tuyết để thả cherry cho tứ linh.")) {
+                        Text(line).font(.footnote.weight(.semibold)).transition(.opacity)
+                    }
+                }
+                .foregroundStyle(.white)
+                .shadow(color: Color(hex: 0x10243F).opacity(0.55), radius: 5, y: 2)
+                .padding(.horizontal, 18).padding(.top, 14)
+                .allowsHitTesting(false)
+                .animation(.easeOut(duration: 0.25), value: story)
             }
             .frame(height: Self.height)
             .clipped()
             .contentShape(.rect)
-            .onTapGesture {
+            .simultaneousGesture(TapGesture().onEnded {
                 taps += 1
                 isFast = true
-            }
+            })
             .sensoryFeedback(.impact(weight: .light), trigger: taps)
             .accessibilityAddTraits(.isButton)
-            .accessibilityHint("Chạm để linh thú nhảy lên và đổi đèn cây thông")
+            .accessibilityHint("Chạm để đổi đèn cây thông")
             KnitBand(pattern: .hem)
         }
         .onVisible($visible)
         .task(id: taps) {
             guard taps > 0, (try? await Task.sleep(for: .seconds(2.5))) != nil else { return }
             isFast = false
+            guard (try? await Task.sleep(for: .seconds(2.5))) != nil else { return }
+            story = nil
         }
     }
 
@@ -135,7 +151,7 @@ struct ChristmasScene: View {
                 let sprite = CALayer(), fly = CABasicAnimation(keyPath: "position.x")
                 sprite.contents = Self.sleighImage?.cgImage
                 sprite.magnificationFilter = .nearest
-                sprite.frame = CGRect(x: -100, y: 56, width: 31 * 2.4, height: 10 * 2.4)
+                sprite.frame = CGRect(x: -100, y: 74, width: 31 * 2.4, height: 10 * 2.4)
                 fly.fromValue = -60
                 fly.toValue = size.width + 260
                 sprite.loop(fly, every: 34)
@@ -187,13 +203,9 @@ struct ChristmasScene: View {
         ChristmasArt.draw(ChristmasArt.snowman, in: context, foot: CGPoint(x: size.width * 0.05, y: ground + 12), cell: 3)
     }
 
-    /// Khói bếp và tứ linh đi dạo.
-    private var life: some View {
-        let isDark = scheme == .dark, beasts = showsBeasts ? Beast.allCases : [], looks = beasts.map { self.looks[$0] ?? Look() }
-        return CoreLoop(
-            key: "\(looks.map { "\($0.form)\($0.hasAura)" }) \(isDark)", speed: visible && !reduceMotion ? 1 : 0, pokes: taps,
-            poke: { BeastSprite.leap(in: $0, height: 46) }
-        ) { layer, size, _ in
+    /// Khói bếp.
+    private var smoke: some View {
+        CoreLoop(key: "smoke", speed: visible && !reduceMotion ? 1 : 0) { layer, size, _ in
             let ground = Self.ground(size)
             for (x, y) in Self.chimneys {
                 for i in 0..<4 {
@@ -206,14 +218,6 @@ struct ChristmasScene: View {
                     puff.loop(fade, every: 5.5, offset: 5.5 * Double(i) / 4)
                     layer.addSublayer(puff)
                 }
-            }
-            let hour = Date().timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 3600)
-            for (i, beast) in beasts.enumerated() {
-                let speed = [17.0, 21, 19, 9][i]
-                let body = BeastSprite.layer(beast, looks[i], isDark: isDark, pixel: 2.5, stepsPerSecond: speed / 15) { abs(sin($0 * 2 * .pi)) * 1.5 }
-                layer.addSublayer(BeastSprite.roam(
-                    body, from: 30, to: size.width - 30, y: ground + 14 + Double(i) * 5, speed: speed, start: hour * speed + Double(i) * 190,
-                    shadow: UIColor(Color(hex: 0x6E93B5).opacity(0.45))))
             }
         }
     }

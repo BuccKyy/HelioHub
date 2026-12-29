@@ -7,6 +7,7 @@ struct JournalView: View {
     @State private var picked: Date?
     @State private var habit = Habit.coffee
     @State private var selectedCustom: String?
+    @State private var pendingDeleteCustom: String?
     @State private var newHabitText = ""
 
     private var day: Date { picked.flatMap { week.contains($0) ? $0 : nil } ?? model.today }
@@ -63,7 +64,7 @@ struct JournalView: View {
                 Button { picked = d } label: {
                     VStack(spacing: 3) {
                         Text(d.formatted(.dateTime.weekday(.narrow).locale(Language.locale))).font(.caption2.weight(.medium))
-                        Text(d.formatted(.dateTime.day())).font(.system(.callout, design: .monospaced, weight: .bold))
+                        Text(d.formatted(.dateTime.day())).font(.system(.callout, weight: .bold).monospacedDigit())
                         Image(systemName: "checkmark").font(.system(size: 9, weight: .black)).opacity(isLogged ? 1 : 0)
                     }
                     .frame(maxWidth: .infinity, minHeight: 60)
@@ -123,8 +124,7 @@ struct JournalView: View {
                             }
                             .buttonStyle(.plain)
                             Button {
-                                if selectedCustom == name { selectedCustom = nil }
-                                model.removeCustomHabit(name)
+                                pendingDeleteCustom = name
                             } label: {
                                 Image(systemName: "trash").font(.footnote).foregroundStyle(Theme.muted)
                                     .frame(width: 44, height: 50)
@@ -135,6 +135,22 @@ struct JournalView: View {
                             .accessibilityLabel("Xóa thói quen \(name)")
                         }
                     }
+                }
+                .confirmationDialog(
+                    pendingDeleteCustom.map { String(localized: "Xóa \"\($0)\"?") } ?? "",
+                    isPresented: Binding(get: { pendingDeleteCustom != nil }, set: { if !$0 { pendingDeleteCustom = nil } }),
+                    titleVisibility: .visible
+                ) {
+                    Button("Xóa thói quen", role: .destructive) {
+                        if let name = pendingDeleteCustom {
+                            if selectedCustom == name { selectedCustom = nil }
+                            model.removeCustomHabit(name)
+                        }
+                        pendingDeleteCustom = nil
+                    }
+                    Button("Hủy", role: .cancel) { pendingDeleteCustom = nil }
+                } message: {
+                    Text("Các ngày đã ghi thói quen này cũng sẽ bị xóa khỏi lịch sử.")
                 }
             }
             HStack(spacing: 8) {
@@ -212,7 +228,7 @@ struct JournalView: View {
                             Spacer(minLength: 8)
                             if let d = item.effect.difference {
                                 Text(difference(d, item.outcome))
-                                    .font(.system(.footnote, design: .monospaced, weight: .bold))
+                                    .font(.system(.footnote, weight: .bold).monospacedDigit())
                             }
                         }
                     }
@@ -250,7 +266,7 @@ struct JournalView: View {
                 Text(outcome.name).font(.subheadline.weight(.semibold))
                 Spacer(minLength: 8)
                 if let d = e.difference {
-                    Text(difference(d, outcome)).font(.system(.headline, design: .monospaced)).foregroundStyle(e.isClear ? Theme.ink : Theme.muted)
+                    Text(difference(d, outcome)).font(.headline.monospacedDigit()).foregroundStyle(e.isClear ? Theme.ink : Theme.muted)
                 } else {
                     Text("Chưa đủ").font(.subheadline).foregroundStyle(Theme.muted)
                 }
@@ -273,10 +289,7 @@ struct JournalView: View {
     }
 
     private func number(_ x: Double, _ o: Outcome) -> String { o.unit == String(localized: "phút") ? Format.hoursMinutes(x) : Format.number(x) ?? "" }
-    private func difference(_ d: Double, _ o: Outcome) -> String {
-        let n = Int(d.rounded())
-        return n == 0 ? String(localized: "Như nhau") : "\(n > 0 ? "+" : "−")\(abs(n)) \(o.unit)"
-    }
+    private func difference(_ d: Double, _ o: Outcome) -> String { o.formatDelta(d) }
 }
 
 private struct JournalFile: Transferable {

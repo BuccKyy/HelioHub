@@ -65,16 +65,17 @@ enum TrendMetric: String, CaseIterable, Identifiable, Sendable {
     var id: String { rawValue }
     var name: String {
         switch self {
-        case .hrv: "HRV"
+        case .hrv: String(localized: "Độ biến thiên nhịp tim (HRV)")
         case .restingHR: String(localized: "Nhịp nghỉ")
         case .asleep: String(localized: "Giấc ngủ")
         case .regularity: String(localized: "Độ đều giấc ngủ")
-        case .strain: "Strain"
+        case .strain: String(localized: "Vận động")
         }
     }
-    func value(_ p: DayPoint) -> Double? {
+    /// `rmssd`: lấy HRV theo RMSSD, để biểu đồ cùng cách đo với điểm Hồi phục.
+    func value(_ p: DayPoint, rmssd: Bool = false) -> Double? {
         switch self {
-        case .hrv: p.hrv
+        case .hrv: rmssd ? p.rmssd : p.hrv
         case .restingHR: p.restingHR
         case .asleep: p.asleep
         case .regularity: p.regularity
@@ -104,11 +105,11 @@ struct History: Codable, Equatable, Sendable {
 
     /// `count` ngày gần nhất tính cả `today`, từ cũ đến mới; ngày không có số thì vắng mặt.
     /// Strain của hôm nay chưa trọn ngày nên không đưa vào.
-    func points(_ metric: TrendMetric, last count: Int, today: Date, calendar: Calendar) -> [TrendPoint] {
+    func points(_ metric: TrendMetric, last count: Int, today: Date, calendar: Calendar, rmssd: Bool = false) -> [TrendPoint] {
         (0..<count).reversed().compactMap { back in
             if back == 0, metric == .strain { return nil }
             let day = calendar.date(byAdding: .day, value: -back, to: today)!
-            return self[day, calendar].flatMap(metric.value).map { TrendPoint(day: day, value: $0) }
+            return self[day, calendar].flatMap { metric.value($0, rmssd: rmssd) }.map { TrendPoint(day: day, value: $0) }
         }
     }
 
@@ -172,9 +173,9 @@ struct History: Codable, Equatable, Sendable {
     }
 
     /// So 7 ngày gần nhất với 7 ngày liền trước (Strain bỏ hôm nay).
-    func weeklySummary(today: Date, calendar: Calendar) -> WeeklySummary {
+    func weeklySummary(today: Date, calendar: Calendar, rmssd: Bool = false) -> WeeklySummary {
         func window(_ metric: TrendMetric, _ back: ClosedRange<Int>) -> [Double] {
-            values(back, before: today, calendar: calendar, metric.value)
+            values(back, before: today, calendar: calendar) { metric.value($0, rmssd: rmssd) }
         }
         func delta(_ current: Double?, _ previous: Double?) -> Double? {
             guard let current, let previous else { return nil }

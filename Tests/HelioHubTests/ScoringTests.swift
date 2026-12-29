@@ -64,7 +64,6 @@ final class ScoringTests: XCTestCase {
         XCTAssertGreaterThan(try score(180, 60), try score(125, 60))
         XCTAssertLessThanOrEqual(try score(185, 1400, 3000), 100)
         XCTAssertTrue((0.1..<30).contains(try score(60, 0, 600)))
-        XCTAssertEqual(Scoring.strain21(100), 21)
     }
 
     // MARK: Energy
@@ -99,7 +98,7 @@ final class ScoringTests: XCTestCase {
         XCTAssertEqual(Scoring.clamp(120), 100)
     }
 
-    // MARK: Đối chiếu với Tests/scoring.py
+    // MARK: Đối chiếu với backend/scoring.py
 
     private struct Fixture: Decodable {
         struct Segment: Decodable { let start, end: Double; let stage: String }

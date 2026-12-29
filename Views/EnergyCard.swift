@@ -14,7 +14,7 @@ struct EnergyCard: View {
     private var current: Double? { report.scores.energyCurrent }
 
     var body: some View {
-        StatCard(title: "Energy Bank", subtitle: "MP", icon: "bolt.fill", color: Theme.energy, beast: .qilin, score: current) {
+        StatCard(title: Beast.qilin.stat, icon: "bolt.fill", color: Theme.energy, beast: .qilin, score: current) {
             if current != nil {
                 HStack(spacing: 16) {
                     VStack(alignment: .leading, spacing: 0) {
@@ -33,7 +33,7 @@ struct EnergyCard: View {
                     }
                 }
             } else {
-                EmptyHint(text: String(localized: "Chưa có. Pin xuất hiện khi có nhịp tim hoặc điểm Recovery trong ngày."))
+                EmptyHint(text: String(localized: "Chưa có. Pin xuất hiện khi có nhịp tim hoặc điểm Hồi phục trong ngày."))
             }
         }
         .onVisible($visible)

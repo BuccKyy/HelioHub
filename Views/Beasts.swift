@@ -16,10 +16,10 @@ enum Beast: String, CaseIterable, Identifiable, Sendable {
 
     var stat: String {
         switch self {
-        case .phoenix: "Recovery"
-        case .dragon: "Strain"
-        case .qilin: "Energy"
-        case .turtle: "Sleep"
+        case .phoenix: String(localized: "Hồi phục")
+        case .dragon: String(localized: "Vận động")
+        case .qilin: String(localized: "Năng lượng")
+        case .turtle: String(localized: "Giấc ngủ")
         }
     }
 
@@ -162,7 +162,6 @@ enum BeastSprite {
     /// `hop` là độ cao theo bước (tính bằng số bước), lặp lại sau `cycle` bước.
     static func layer(_ beast: Beast, _ look: Look, isDark: Bool, pixel: Double, stepsPerSecond: Double, cycle: Int = 1, hop: (Double) -> Double = { _ in 0 }) -> CALayer {
         let body = CALayer(), poses = 12
-        body.name = Self.bodyName
         body.anchorPoint = CGPoint(x: 0.5, y: 1)
         body.bounds = CGRect(x: 0, y: 0, width: 20 * pixel, height: 16 * pixel)
         body.magnificationFilter = .nearest
@@ -177,7 +176,6 @@ enum BeastSprite {
         body.loop(bounce, every: Double(cycle) / stepsPerSecond)
         return body
     }
-    private static let bodyName = "beast"
 
     /// Cho con vật đi qua lại từ `from` tới `to`, quay đầu ở hai mép. `start` là quãng đã đi lúc bắt đầu.
     static func roam(_ body: CALayer, from: Double, to: Double, y: Double, speed: Double, start: Double = 0, shadow: UIColor? = nil) -> CALayer {
@@ -197,19 +195,6 @@ enum BeastSprite {
         body.loop(turn, every: lap, offset: start / speed)
         mover.addSublayer(body)
         return mover
-    }
-
-    /// Mọi con trong `layer` nhảy lên một cái, lần lượt cách nhau một chút.
-    static func leap(in layer: CALayer, height: Double) {
-        let bodies = (layer.sublayers ?? []).flatMap { $0.sublayers ?? [] }.filter { $0.name == bodyName }
-        for (i, body) in bodies.enumerated() {
-            let jump = CAKeyframeAnimation(keyPath: "position.y")
-            jump.values = (0...16).map { -height * sin(Double($0) / 16 * .pi) }
-            jump.isAdditive = true
-            jump.duration = 0.8
-            jump.beginTime = body.convertTime(CACurrentMediaTime(), from: nil) + Double(i) * 0.09  // giờ riêng của lớp, do `CoreLoop` đếm
-            body.add(jump, forKey: "leap")
-        }
     }
 
     /// Đủ dáng của một chu kỳ, để `Canvas` chỉ việc dán ảnh.
@@ -282,41 +267,5 @@ struct BeastWalk: View {
         .onVisible($visible)
         .allowsHitTesting(false)
         .accessibilityHidden(true)
-    }
-}
-
-extension View {
-    /// Thẻ ngả ra sau khi trôi qua mép màn hình.
-    func depthScroll() -> some View { modifier(DepthScroll()) }
-    /// Lật thẻ quanh trục dọc khi đổi ngày.
-    func flips(on trigger: some Equatable, order: Int) -> some View { modifier(Flip(trigger: trigger, order: order)) }
-}
-
-private struct DepthScroll: ViewModifier {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    func body(content: Content) -> some View {
-        let strength = reduceMotion ? 0.0 : 1
-        content.scrollTransition(.interactive, axis: .vertical) { view, phase in
-            view
-                .rotation3DEffect(.degrees(-28 * phase.value * strength), axis: (1, 0, 0), anchor: phase.value < 0 ? .bottom : .top, perspective: 0.6)
-                .scaleEffect(1 - 0.06 * abs(phase.value) * strength)
-        }
-    }
-}
-
-private struct Flip<Trigger: Equatable>: ViewModifier {
-    let trigger: Trigger
-    let order: Int
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    func body(content: Content) -> some View {
-        content.keyframeAnimator(initialValue: 0.0, trigger: trigger) { view, angle in
-            view.rotation3DEffect(.degrees(reduceMotion ? 0 : angle), axis: (0, 1, 0), perspective: 0.5)
-        } keyframes: { _ in
-            KeyframeTrack {
-                MoveKeyframe(-82)
-                LinearKeyframe(-82, duration: 0.07 * Double(order) + 0.01)
-                SpringKeyframe(0, duration: 0.8, spring: .init(duration: 0.6, bounce: 0.3))
-            }
-        }
     }
 }

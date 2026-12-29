@@ -19,7 +19,7 @@ struct WidgetSnapshot: Codable, Equatable {
         (recovery, strain) = (report.scores.recovery, report.scores.strain)
         (energy, sleep) = (report.scores.energyCurrent, report.scores.sleep)
         (bpm, bpmDate) = (report.heartRate.last?.bpm, report.heartRate.last?.date)
-        (restingHR, hrv, steps) = (report.daily.restingHR, report.daily.hrvAvgMs, report.daily.steps)
+        (restingHR, hrv, steps) = (report.daily.restingHR, report.hrv.value, report.daily.steps)
         sleepMinutes = report.sleep?.asleepMinutes
         hours = report.hourly
     }

@@ -25,19 +25,24 @@ enum CherryForm: String, CaseIterable, Identifiable, Sendable {
         case .blossom: String(localized: "Chớm nở nhẹ nhàng")
         case .single: String(localized: "Chín mọng đầu ngày")
         case .twin: String(localized: "Nhịp đôi cân bằng")
-        case .cluster: String(localized: "Chuỗi 3 ngày liền")
-        case .golden: String(localized: "Chuỗi 7 ngày / Xanh")
+        case .cluster: String(localized: "Ba trái một cuống")
+        case .golden: String(localized: "Hiếm và óng ánh")
         }
     }
+}
 
-    static func forStreak(_ streak: Int) -> CherryForm {
-        switch streak {
-        case 0: .blossom
-        case 1: .single
-        case 2: .twin
-        case 3...6: .cluster
-        default: .golden
-        }
+/// Những ngày đã hái, lưu ở khóa `cherryDays.v1` dạng "2026-12-28,2026-12-29".
+enum CherryDays {
+    static func total(_ raw: String) -> Int { raw.split(separator: ",").count }
+    /// Số ngày đã hái trong 3 tuần gần nhất. Bỏ một ngày không làm mất những trái còn lại.
+    static func recent(_ raw: String, now: Date = Date(), calendar: Calendar = .current) -> Int {
+        let days = Set(raw.split(separator: ",").map(String.init))
+        return (0..<CherryTree.mostFruits).filter { days.contains(DayKey.text(calendar.date(byAdding: .day, value: -$0, to: now)!, calendar)) }.count
+    }
+    static func hasToday(_ raw: String) -> Bool { raw.split(separator: ",").contains(Substring(DayKey.text(Date(), .current))) }
+    /// Giữ tối đa 180 ngày gần nhất để UserDefaults luôn gọn.
+    static func markingToday(_ raw: String) -> String {
+        Set(raw.split(separator: ",").map(String.init) + [DayKey.text(Date(), .current)]).sorted().suffix(180).joined(separator: ",")
     }
 }
 
@@ -215,15 +220,24 @@ struct CherryCollectionGrid: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var popped: CherryForm?
     @State private var popTick = 0
+    @State private var served = CherryForm.single
+    @State private var story: String?
+    @Environment(\.showsBeasts) private var showsBeasts
 
     private var totalPicked: Int { rawDays.split(separator: ",").count }
 
     var body: some View {
         Block(title: String(localized: "Vườn Cherry Đỏ"), note: String(localized: "Chạm vào từng hình thái trái cherry để tương tác. Đã hái tổng cộng \(totalPicked) ngày.")) {
+            if showsBeasts {
+                CherryMeadow(form: served, serves: popTick) { story = $0 }
+                Text(story ?? String(localized: "Chọn một loại bên dưới để đãi tứ linh."))
+                    .font(.caption).foregroundStyle(Theme.muted)
+            }
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
                 ForEach(CherryForm.allCases) { form in
                     let isPopping = popped == form
                     Button {
+                        served = form
                         popTick += 1
                         guard !reduceMotion else { return }
                         withAnimation(.spring(duration: 0.25, bounce: 0.55)) { popped = form }
@@ -239,7 +253,7 @@ struct CherryCollectionGrid: View {
                                 .scaleEffect(isPopping ? 1.22 : 1.0)
                                 .rotationEffect(.degrees(isPopping ? -10 : 0))
                             Text(form.title)
-                                .font(.system(.subheadline, design: .serif, weight: .bold))
+                                .font(.system(.subheadline, weight: .bold))
                                 .foregroundStyle(Theme.ink)
                             Text(form.caption)
                                 .font(.caption2)

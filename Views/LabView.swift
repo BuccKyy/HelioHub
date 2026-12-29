@@ -15,7 +15,7 @@ enum LabSignal: String, CaseIterable, Identifiable {
         case .hrv: "HRV (SDNN)"
         case .rmssd: "RMSSD"
         case .skinTemp: String(localized: "Nhiệt độ da")
-        case .energy: "Energy"
+        case .energy: String(localized: "Năng lượng")
         }
     }
     var unit: String {
@@ -72,13 +72,13 @@ enum LabSignal: String, CaseIterable, Identifiable {
         switch self {
         case .night: String(localized: "Mọi tín hiệu trong đêm trên cùng một trục giờ, theo lối trình bày của bản ghi giấc ngủ ở phòng khám. Mỗi làn có thang riêng, số nhỏ bên trái là thấp nhất và cao nhất của phần đang xem. Hãy tìm chỗ nhiều làn cùng đổi một lúc: nhịp tim và nhịp thở thường chậm và đều khi Deep, dao động nhiều hơn khi REM, và nhịp tim hay vọt lên khi thức. Phòng khám còn đo sóng não, mắt và cơ; vòng không đo được những thứ đó.")
         case .heart: String(localized: "Từng mẫu nhịp tim gốc, không làm mượt. Vòng đo khoảng mỗi phút một lần, lúc tập dày hơn. Trung bình tính theo thời gian nên lúc đo dày không bị tính nhiều hơn. Vạch Z1–Z5 là 50, 60, 70, 80 và 90% nhịp tối đa trong Cài đặt.")
-        case .sleep: String(localized: "Giai đoạn ngủ do Zepp ước tính từ nhịp tim và chuyển động, không đo sóng não. Core gồm N1 và N2, Deep là N3. App lấy giấc chính của đêm: các đoạn cách nhau dưới 2 giờ được gộp làm một.")
+        case .sleep: String(localized: "Giai đoạn ngủ do Zepp ước tính từ nhịp tim và chuyển động, không đo sóng não. Ngủ nông gồm N1 và N2, ngủ sâu là N3. App lấy giấc chính của đêm: các đoạn cách nhau dưới 2 giờ được gộp làm một.")
         case .breathing: String(localized: "Số lần thở mỗi phút trong lúc ngủ, vòng suy ra từ sóng mạch. Tham chiếu lúc nghỉ của người lớn là 12–20. Đáng chú ý là khi trung bình đêm lệch hẳn so với mức thường của bạn.")
         case .spo2: String(localized: "Độ bão hòa oxy đo bằng ánh sáng ở bắp tay, khoảng 5 phút một lần. Một điểm thấp lẻ loi thường do vòng xê dịch. Chỉ tính các mẫu trong lúc ngủ.")
-        case .hrv: String(localized: "SDNN: độ lệch chuẩn của khoảng cách giữa các nhịp tim. Vòng chỉ ghi vài lần mỗi đêm nên app chấm từng điểm, không nối. Khi vòng đã có đủ RMSSD thì Recovery dùng RMSSD thay cho các số ở đây.")
-        case .rmssd: String(localized: "RMSSD (loại 73 từ vòng): thước đo HRV ngắn hạn ổn định hơn SDNN (Munoz 2015). Recovery tự chuyển sang RMSSD khi có ít nhất 7 đêm nền cùng loại.")
+        case .hrv: String(localized: "SDNN: độ lệch chuẩn của khoảng cách giữa các nhịp tim. Vòng chỉ ghi vài lần mỗi đêm nên app chấm từng điểm, không nối. Khi vòng đã có đủ RMSSD thì Hồi phục dùng RMSSD thay cho các số ở đây.")
+        case .rmssd: String(localized: "RMSSD (loại 73 từ vòng): thước đo HRV ngắn hạn ổn định hơn SDNN (Munoz 2015). Hồi phục tự chuyển sang RMSSD khi có ít nhất 7 đêm nền cùng loại.")
         case .skinTemp: String(localized: "Nhiệt độ da từng phút trong lúc ngủ (loại 46 từ vòng hoặc nhiệt độ cổ tay Apple Health). Hãy nhìn xu hướng lệch so với nền 28 đêm của chính bạn thay vì con số tuyệt đối.")
-        case .energy: String(localized: "Chỉ số riêng của app, không phải phép đo. Bắt đầu bằng Recovery lúc dậy, rồi giảm theo thời gian thức, nhịp tim cao hơn lúc nghỉ và số phút tập.")
+        case .energy: String(localized: "Chỉ số riêng của app, không phải phép đo. Bắt đầu bằng Hồi phục lúc dậy, rồi giảm theo thời gian thức, nhịp tim cao hơn lúc nghỉ và số phút tập.")
         }
     }
 }
@@ -288,7 +288,7 @@ struct LabView: View {
         return layout {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text(value ?? (signal.isStaged ? String(localized: "Kéo để đọc") : String(localized: "Chưa có")))
-                    .font(.system(size: isWide ? 28 : 44, weight: .semibold, design: .monospaced))
+                    .font(.heading(size: isWide ? 28 : 44, weight: .semibold).monospacedDigit())
                 Text(signal.unit).font(.subheadline).foregroundStyle(Theme.muted)
             }
             Text(caption(report, point, last: points.last, stage: stage)).font(.footnote).monospacedDigit().foregroundStyle(Theme.muted)
@@ -359,7 +359,7 @@ struct LabView: View {
                 Text(label).foregroundStyle(Theme.muted)
             }
             .font(.caption)
-            Text(value).font(.system(.subheadline, design: .monospaced, weight: .semibold))
+            Text(value).font(.system(.subheadline, weight: .semibold).monospacedDigit())
         }
         .lineLimit(1)
         .minimumScaleFactor(0.8)
@@ -500,7 +500,7 @@ struct LabView: View {
                             cursor = ev.hour
                         } label: {
                             Text("\(ev.label) \(Format.clock(hour: ev.hour))")
-                                .font(.system(.caption2, design: .monospaced)).monospacedDigit()
+                                .font(.caption2.monospacedDigit())
                                 .boxed(cursor.map { abs($0 - ev.hour) < 0.08 } ?? false)
                         }
                         .buttonStyle(.plain)
@@ -547,12 +547,12 @@ struct LabView: View {
         _ context: GraphicsContext, _ plot: GraphicsContext, _ area: CGRect, _ x: (Double) -> Double, _ report: DayReport, _ shown: ClosedRange<Double>
     ) {
         guard let sleep = report.sleep else { return }
-        let small = Font.system(size: 11, design: .monospaced)
+        let small = Font.system(size: 11).monospacedDigit()
         let lanes = Self.lanes.map { ($0, report.nightPoints($0).filter { shown.contains($0.x) }) }.filter { !$0.1.isEmpty }
         // Giai đoạn ngủ cao gấp rưỡi một làn thường.
         let unit = area.height / (Double(lanes.count) + 1.5), row = unit * 1.5 / 4
         for (i, stage) in Self.stages.enumerated() {
-            context.draw(Text(stage.label).font(.system(size: 10, design: .monospaced)).foregroundStyle(Theme.muted), at: CGPoint(x: 0, y: area.minY + (Double(i) + 0.5) * row), anchor: .leading)
+            context.draw(Text(stage.label).font(.system(size: 11).monospacedDigit()).foregroundStyle(Theme.muted), at: CGPoint(x: 0, y: area.minY + (Double(i) + 0.5) * row), anchor: .leading)
         }
         for s in sleep.timeline {
             guard let i = Self.stages.firstIndex(of: s.stage) else { continue }
@@ -597,7 +597,7 @@ struct LabView: View {
         let area = CGRect(x: Self.left, y: head, width: size.width - Self.left, height: size.height - Self.bottom - head)
         let span = shown.upperBound - shown.lowerBound
         let x = { (h: Double) in area.minX + (h - shown.lowerBound) / span * area.width }
-        let small = Font.system(size: 11, design: .monospaced)
+        let small = Font.system(size: 11).monospacedDigit()
         func label(_ text: String, _ point: CGPoint, _ anchor: UnitPoint, _ color: Color = Theme.muted) {
             context.draw(Text(text).font(small).foregroundStyle(color), at: point, anchor: anchor)
         }
@@ -781,7 +781,7 @@ private struct RawSamplesSheet: View {
                         Text("\(Format.number(p.y, digits: signal.digits) ?? "") \(signal.unit)\(isOutlier ? " *" : "")")
                             .foregroundStyle(isOutlier ? Theme.amber : Theme.ink)
                     }
-                    .font(.system(.subheadline, design: .monospaced)).monospacedDigit()
+                    .font(.subheadline.monospacedDigit())
                     .listRowBackground(Theme.paper)
                 }
                 .listStyle(.plain)
