@@ -3,65 +3,87 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thank you — Feed the Helio Hub Guardians</title>
-  <meta name="description" content="Thank you for supporting Helio Hub toward the $99 Apple Developer Program. Drop a fruit to feed the four pixel guardians.">
+  <title>Thank you — Helio Hub Sanctuary</title>
+  <meta name="description" content="Thank you for supporting Helio Hub toward the $99 Apple Developer Program. Drop a fruit to feed Phoenix, Dragon, Qilin, and Turtle.">
   <meta property="og:title" content="Thank you — Feed the Helio Hub Guardians">
-  <meta property="og:description" content="Pick a fruit and drop it into the sanctuary to feed Phoenix, Dragon, Qilin, and Turtle.">
+  <meta property="og:description" content="Pick a fruit and drop it into the cherry orchard to feed Phoenix, Dragon, Qilin, and Turtle.">
   <style>
-    /* Hallmark · v2.0.0 | theme: editorial-paper (project system) | signature: physics-drop fruit feeding sanctuary */
-    /* critique: keeps zero-server GitHub Pages simplicity while turning a generic Ko-fi receipt into a joyful, tactile fruit-drop moment starring the four real guardians */
     :root {
       color-scheme: light;
       --paper: #F5F0E3;
       --surface: #EDE6D4;
+      --surface-raised: #FAF6EC;
       --ink: #181613;
       --muted: #5A5247;
       --line: #CFC6B2;
       --track: #E3DBCA;
       --cherry: #B91C36;
       --cherry-hover: #99152B;
+      --cherry-soft: #F3DCE0;
       --cherry-ink: #FFFDF8;
-      --peach: #E8965A;
+      --peach: #E58F52;
       --peach-leaf: #4E6D35;
       --apple: #C94038;
       --lychee: #D45D79;
       --lychee-inner: #FAF3E8;
       --stem: #5C4028;
-      --butter: #FCEB78;
-      --sky-top: #E9E2CE;
-      --sky-bottom: #F5EFE0;
-      --hill-far: #DDD4BE;
-      --meadow: #D4DBC4;
-      --meadow-edge: #B6C0A2;
-      --shadow: oklch(0 0 0 / 0.14);
-      --shadow-soft: oklch(0 0 0 / 0.06);
+      --bark: #5B4232;
+      --blossom: #F4C4CC;
+      --blossom-deep: #DF8699;
+      --gold: #D9A12B;
+      --sky-top: #E6E8DC;
+      --sky-mid: #F0ECDD;
+      --sky-bottom: #F6F0E0;
+      --celestial: #FDF3C8;
+      --celestial-glow: rgba(252, 232, 152, 0.42);
+      --cloud: rgba(255, 252, 245, 0.72);
+      --hill-far: #D8D6C2;
+      --hill-near: #CBD2B8;
+      --meadow: #C3CEA9;
+      --meadow-top: #A3B18A;
+      --meadow-tuft: #8E9E75;
+      --shadow: rgba(24, 22, 19, 0.16);
+      --shadow-soft: rgba(24, 22, 19, 0.07);
       --font-serif: "New York", "Iowan Old Style", Georgia, serif;
       --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
     }
+
     :root[data-theme="dark"] {
       color-scheme: dark;
       --paper: #14110E;
-      --surface: #1E1915;
+      --surface: #1D1814;
+      --surface-raised: #241E19;
       --ink: #FAF3E8;
       --muted: #B8AFA4;
       --line: #3D352D;
       --track: #2A241E;
-      --cherry: #D93854;
-      --cherry-hover: #E64E68;
+      --cherry: #DE3E5A;
+      --cherry-hover: #EA5670;
+      --cherry-soft: #361C22;
       --cherry-ink: #FFFDF8;
       --peach: #F0A770;
-      --peach-leaf: #8CB068;
+      --peach-leaf: #86AB63;
       --apple: #E05A52;
       --lychee: #E57A93;
       --lychee-inner: #F7EFE2;
       --stem: #9B7B5C;
-      --sky-top: #181722;
-      --sky-bottom: #26201B;
-      --hill-far: #241F1B;
-      --meadow: #252E22;
-      --meadow-edge: #384434;
-      --shadow: oklch(0 0 0 / 0.42);
-      --shadow-soft: oklch(0 0 0 / 0.24);
+      --bark: #463327;
+      --blossom: #9A5568;
+      --blossom-deep: #D97A90;
+      --gold: #F2C14E;
+      --sky-top: #151621;
+      --sky-mid: #1F1D26;
+      --sky-bottom: #2C231D;
+      --celestial: #F6E9C8;
+      --celestial-glow: rgba(246, 233, 200, 0.22);
+      --cloud: rgba(255, 245, 225, 0.07);
+      --hill-far: #212023;
+      --hill-near: #222820;
+      --meadow: #243020;
+      --meadow-top: #374931;
+      --meadow-tuft: #44583C;
+      --shadow: rgba(0, 0, 0, 0.45);
+      --shadow-soft: rgba(0, 0, 0, 0.28);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -75,118 +97,382 @@
       -webkit-font-smoothing: antialiased;
     }
     body {
-      background-image: radial-gradient(color-mix(in srgb, var(--ink) 5%, transparent) 0.7px, transparent 0.7px);
+      background-image: radial-gradient(color-mix(in srgb, var(--ink) 4.5%, transparent) 0.7px, transparent 0.7px);
       background-size: 22px 22px;
       min-height: 100dvh;
     }
-    :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    :focus-visible { outline: 2px solid var(--cherry); outline-offset: 2px; }
     a { color: inherit; }
     button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
-    .wrap { max-width: 1000px; margin: 0 auto; padding: 20px 24px 64px; }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 22px 56px;
+    }
 
     /* Header */
     .topbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 26px;
+    }
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
     .brand {
-      font-family: var(--font-serif); font-weight: 700; font-size: 22px;
-      letter-spacing: -0.02em; text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 21px;
+      letter-spacing: -0.02em;
+      text-decoration: none;
     }
-    .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .brand svg { width: 20px; height: 20px; flex: 0 0 auto; }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
     .nav-link {
-      display: inline-flex; align-items: center; min-height: 38px; padding: 0 10px;
-      font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      border-radius: 8px;
     }
-    @media (hover: hover) { .nav-link:hover { color: var(--ink); } }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      min-height: 40px; padding: 0 15px; border: 1px solid var(--ink);
-      background: transparent; color: var(--ink); font-size: 14px; font-weight: 600;
-      text-decoration: none; cursor: pointer;
-      transition: background-color 140ms ease, color 140ms ease, transform 120ms ease;
-    }
-    .btn.primary { background: var(--ink); color: var(--paper); }
-    .btn.cherry { background: var(--cherry); color: var(--cherry-ink); border-color: var(--cherry); }
     @media (hover: hover) {
-      .btn:hover { background: var(--ink); color: var(--paper); }
-      .btn.primary:hover { opacity: 0.88; }
-      .btn.cherry:hover { background: var(--cherry-hover); border-color: var(--cherry-hover); color: var(--cherry-ink); }
+      .nav-link:hover { color: var(--ink); background: var(--surface); }
     }
-    .btn:active { transform: scale(0.98); }
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface-raised);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    @media (hover: hover) {
+      .chip-btn:hover { border-color: var(--ink); }
+    }
 
     /* Hero */
-    .hero { display: grid; gap: 10px; margin-bottom: 22px; }
+    .hero {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 22px;
+      max-width: 72ch;
+    }
     .hero h1 {
       font-family: var(--font-serif);
-      font-size: clamp(32px, 5vw, 50px);
-      line-height: 1.06;
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.07;
       letter-spacing: -0.025em;
       overflow-wrap: break-word;
-      min-width: 0;
     }
-    .hero-copy { font-size: 17px; color: var(--muted); max-width: 62ch; }
-    .amount-note {
-      display: inline-block;
+    .hero-copy {
+      font-size: 16.5px;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 60ch;
+    }
+    .keepsake-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      max-width: 100%;
       margin-top: 2px;
-      font-size: 15px;
-      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--cherry-soft);
       color: var(--cherry);
+      font-size: 14px;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
+    .keepsake-note svg { width: 15px; height: 15px; flex: 0 0 auto; }
 
-    /* Interactive Sanctuary Stage */
-    .sanctuary-card {
-      border: 1px solid var(--ink);
-      background: var(--paper);
-      border-radius: 16px;
+    /* Sanctuary Stage Frame (the single bold focal object) */
+    .sanctuary {
+      border: 1.5px solid var(--ink);
+      border-radius: 18px;
+      background: var(--surface-raised);
       padding: 12px;
-      box-shadow: 0 12px 30px var(--shadow-soft);
-      margin-bottom: 24px;
+      box-shadow: 0 14px 36px var(--shadow-soft);
+      margin-bottom: 22px;
     }
     .stage {
       position: relative;
-      height: clamp(270px, 40vw, 350px);
-      border-radius: 4px;
+      height: clamp(310px, 44vw, 390px);
+      border-radius: 10px;
       border: 1px solid var(--line);
-      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 70%);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bottom) 82%);
       overflow: hidden;
-      touch-action: manipulation;
+      touch-action: none;
       user-select: none;
-      cursor: crosshair;
+      cursor: pointer;
     }
-    .stage.drag-over { outline: 2px dashed var(--cherry); outline-offset: -6px; }
-    .hill {
-      position: absolute; left: -5%; right: -5%; bottom: 48px; height: 92px;
+    .stage.aiming {
+      box-shadow: inset 0 0 0 2px var(--cherry);
+    }
+
+    /* Atmospheric orchard layers */
+    .celestial {
+      position: absolute;
+      top: 44px;
+      right: 22%;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--celestial);
+      box-shadow: 0 0 0 14px var(--celestial-glow), 0 0 44px 12px var(--celestial-glow);
+      pointer-events: none;
+      transition: background-color 300ms ease, box-shadow 300ms ease;
+    }
+    :root[data-theme="dark"] .celestial {
+      background: transparent;
+      box-shadow: -13px 6px 0 0 var(--celestial), 0 0 36px 4px var(--celestial-glow);
+      width: 50px;
+      height: 50px;
+    }
+    .stars {
+      position: absolute;
+      inset: 0 0 120px 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 350ms ease;
+    }
+    :root[data-theme="dark"] .stars { opacity: 1; }
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #F6E9C8;
+      opacity: 0.7;
+      animation: twinkle 3.6s ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.9); }
+      50% { opacity: 0.95; transform: scale(1.2); }
+    }
+
+    .cloud {
+      position: absolute;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--cloud);
+      pointer-events: none;
+      animation: drift 38s linear infinite;
+    }
+    .cloud::before, .cloud::after {
+      content: "";
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .cloud.c1 { width: 92px; top: 68px; left: 10%; animation-duration: 46s; }
+    .cloud.c1::before { width: 34px; height: 34px; left: 16px; top: -16px; }
+    .cloud.c1::after { width: 26px; height: 26px; right: 16px; top: -11px; }
+    .cloud.c2 { width: 72px; top: 106px; left: 58%; animation-duration: 58s; animation-delay: -20s; }
+    .cloud.c2::before { width: 26px; height: 26px; left: 14px; top: -12px; }
+    .cloud.c2::after { width: 22px; height: 22px; right: 12px; top: -9px; }
+    @keyframes drift {
+      0% { transform: translateX(-18px); }
+      50% { transform: translateX(26px); }
+      100% { transform: translateX(-18px); }
+    }
+
+    /* Overhanging cherry blossom branches */
+    .branch {
+      position: absolute;
+      top: 0;
+      width: clamp(130px, 24vw, 230px);
+      height: auto;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.95;
+    }
+    .branch.left { left: -6px; }
+    .branch.right { right: -6px; transform: scaleX(-1); }
+
+    /* Hills and meadow */
+    .hill-far {
+      position: absolute;
+      left: -8%;
+      right: -8%;
+      bottom: 62px;
+      height: 112px;
       background: var(--hill-far);
-      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      border-radius: 50% 50% 0 0 / 95% 95% 0 0;
+      pointer-events: none;
+    }
+    .hill-near {
+      position: absolute;
+      left: 20%;
+      right: -12%;
+      bottom: 52px;
+      height: 82px;
+      background: var(--hill-near);
+      border-radius: 55% 45% 0 0 / 100% 100% 0 0;
+      pointer-events: none;
     }
     .meadow {
-      position: absolute; left: 0; right: 0; bottom: 0; height: 68px;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 76px;
       background: var(--meadow);
-      border-top: 2px solid var(--meadow-edge);
+      border-top: 2px solid var(--meadow-top);
+      pointer-events: none;
+      z-index: 2;
     }
-    .stage-hud {
-      position: relative; z-index: 5;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 8px; padding: 12px 14px; pointer-events: none;
+    .meadow-tufts {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 76px;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .tuft {
+      position: absolute;
+      width: 18px;
+      height: 14px;
+    }
+    .flower-dot {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    /* Clean Sanctuary Status Bar (sits above sky — zero collision with cherry branches) */
+    .stage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 4px 10px;
+    }
+    .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .status-line {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 28px;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cherry);
+      flex: 0 0 auto;
     }
     .hud-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 11px; border-radius: 999px;
-      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
       border: 1px solid var(--line);
-      font-size: 13px; font-weight: 500; color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
       font-variant-numeric: tabular-nums;
-      backdrop-filter: blur(4px);
+    }
+    .hud-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .hud-btn svg { width: 14px; height: 14px; }
+    @media (hover: hover) {
+      .hud-btn:hover { border-color: var(--ink); }
+    }
+
+    /* Drop Guide Beam & Landing Ring */
+    .drop-guide {
+      position: absolute;
+      top: 0;
+      bottom: 46px;
+      width: 2px;
+      transform: translateX(-50%);
+      background: repeating-linear-gradient(
+        180deg,
+        var(--cherry) 0 6px,
+        transparent 6px 12px
+      );
+      opacity: 0;
+      pointer-events: none;
+      z-index: 3;
+      transition: opacity 140ms ease;
+    }
+    .drop-ring {
+      position: absolute;
+      bottom: 44px;
+      width: 68px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--cherry);
+      background: color-mix(in srgb, var(--cherry) 14%, transparent);
+      transform: translateX(-50%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 3;
+      transition: opacity 140ms ease;
+    }
+    .stage.aiming .drop-guide,
+    .stage.aiming .drop-ring {
+      opacity: 0.88;
     }
 
     /* Guardians */
     .guardian {
       position: absolute;
-      bottom: 40px;
-      width: 78px;
+      bottom: 36px;
+      width: clamp(78px, 13vw, 108px);
       transform: translateX(-50%);
       background: transparent;
       border: 0;
@@ -195,145 +481,434 @@
       z-index: 4;
       display: grid;
       justify-items: center;
-      gap: 2px;
-      transition: left 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms ease;
+      gap: 4px;
+      transition: left 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .guardian::before {
+      content: "";
+      position: absolute;
+      bottom: 24px;
+      width: 60%;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--shadow);
+      filter: blur(1px);
+      z-index: -1;
+      transition: transform 200ms ease, opacity 200ms ease;
     }
     .guardian img {
-      width: 68px; height: 68px; object-fit: contain;
-      filter: drop-shadow(0 5px 6px var(--shadow));
+      width: clamp(68px, 11vw, 96px);
+      height: clamp(61px, 9.8vw, 86px);
+      object-fit: contain;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
       transform-origin: center bottom;
-      animation: bob 2.8s ease-in-out infinite;
+      animation: bob 2.9s ease-in-out infinite;
       pointer-events: none;
     }
-    .guardian:nth-child(2) img { animation-delay: -0.6s; }
-    .guardian:nth-child(3) img { animation-delay: -1.3s; }
-    .guardian:nth-child(4) img { animation-delay: -2.0s; }
-    .guardian.selected .g-label { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-    .guardian.happy img { animation: chomp 520ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .guardian[data-beast="dragon"] img { animation-delay: -0.7s; }
+    .guardian[data-beast="qilin"] img { animation-delay: -1.4s; }
+    .guardian[data-beast="turtle"] img { animation-delay: -2.1s; }
+
+    .guardian.target .g-label {
+      border-color: var(--cherry);
+      color: var(--cherry);
+    }
+    .guardian.selected .g-label {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    .guardian.happy img {
+      animation: chomp 540ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .guardian.ecstatic img {
+      animation: celebrate 760ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
     .g-label {
-      font-size: 12px; font-weight: 600; color: var(--ink);
-      padding: 2px 7px; border-radius: 999px;
-      background: color-mix(in srgb, var(--paper) 86%, transparent);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink);
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--surface-raised) 92%, transparent);
       border: 1px solid var(--line);
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .speech-pop {
+      position: absolute;
+      bottom: calc(100% + 2px);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-raised);
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 9;
+      box-shadow: 0 4px 12px var(--shadow-soft);
+    }
+    .speech-pop.fav {
+      background: var(--cherry);
+      border-color: var(--cherry);
+      color: var(--cherry-ink);
     }
 
     @keyframes bob {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
+      50% { transform: translateY(-5px); }
     }
     @keyframes chomp {
       0% { transform: translateY(0) scale(1); }
-      28% { transform: translateY(-20px) scale(1.12, 0.94); }
-      52% { transform: translateY(-4px) scale(1.1, 0.9); }
-      74% { transform: translateY(-10px) scale(0.96, 1.06); }
+      28% { transform: translateY(-22px) scale(1.12, 0.92); }
+      56% { transform: translateY(-3px) scale(1.12, 0.88); }
+      78% { transform: translateY(-9px) scale(0.96, 1.05); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    @keyframes celebrate {
+      0% { transform: translateY(0) scale(1); }
+      22% { transform: translateY(-28px) scale(1.15, 0.9) rotate(-4deg); }
+      44% { transform: translateY(-2px) scale(1.1, 0.9); }
+      66% { transform: translateY(-24px) scale(1.14, 0.92) rotate(4deg); }
+      84% { transform: translateY(-4px) scale(1.06, 0.95); }
       100% { transform: translateY(0) scale(1); }
     }
 
-    /* Falling Fruit & Burst Particles */
+    /* Falling fruit, floating drag ghost & burst particles */
     .dropping-fruit {
       position: absolute;
-      width: 44px; height: 44px;
+      width: 46px;
+      height: 46px;
       transform: translate(-50%, -50%);
       pointer-events: none;
-      z-index: 6;
+      z-index: 7;
+      filter: drop-shadow(0 6px 8px var(--shadow-soft));
     }
     .fruit-shadow {
       position: absolute;
-      bottom: 44px;
-      width: 34px; height: 8px;
+      bottom: 48px;
+      width: 36px;
+      height: 9px;
       border-radius: 50%;
       background: var(--shadow);
       transform: translateX(-50%) scale(0.3);
       pointer-events: none;
       z-index: 3;
     }
+    .drag-ghost {
+      position: fixed;
+      width: 56px;
+      height: 56px;
+      transform: translate(-50%, -50%) scale(1.08);
+      pointer-events: none;
+      z-index: 99;
+      filter: drop-shadow(0 12px 18px var(--shadow));
+    }
     .burst {
       position: absolute;
       pointer-events: none;
-      z-index: 7;
+      z-index: 8;
       transform: translate(-50%, -50%);
     }
 
     /* Fruit Tray */
-    .tray-bar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 14px 4px 4px;
+    .tray-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 4px 10px;
     }
-    .tray-prompt { font-size: 14px; color: var(--muted); }
+    .tray-prompt {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .tray-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
     .fruit-tray {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
-      width: 100%;
     }
-    @media (max-width: 560px) {
+    @media (max-width: 620px) {
       .fruit-tray { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     .fruit-btn {
-      display: flex; align-items: center; gap: 10px;
-      min-height: 58px; padding: 8px 12px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 66px;
+      padding: 10px 12px;
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: 12px;
       background: var(--surface);
       color: var(--ink);
       cursor: grab;
       text-align: left;
-      transition: transform 130ms ease, border-color 140ms ease, background-color 140ms ease;
+      touch-action: none;
+      user-select: none;
+      transition: transform 130ms ease, border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
     }
     .fruit-btn:active { cursor: grabbing; transform: scale(0.97); }
-    @media (hover: hover) {
-      .fruit-btn:hover { border-color: var(--ink); transform: translateY(-2px); }
+    .fruit-btn.active {
+      border-color: var(--cherry);
+      background: var(--cherry-soft);
+      box-shadow: inset 0 0 0 1px var(--cherry);
     }
-    .fruit-btn svg { width: 34px; height: 34px; flex: 0 0 auto; }
-    .fruit-btn strong { display: block; font-size: 14px; line-height: 1.2; }
-    .fruit-btn span { display: block; font-size: 12px; color: var(--muted); }
+    @media (hover: hover) {
+      .fruit-btn:hover { border-color: var(--ink); transform: translateY(-1px); }
+      .fruit-btn.active:hover { border-color: var(--cherry); }
+    }
+    .fruit-btn svg { width: 38px; height: 38px; flex: 0 0 auto; }
+    .fruit-meta { min-width: 0; flex: 1; }
+    .fruit-meta strong { display: block; font-size: 14px; line-height: 1.25; }
+    .fruit-meta span { display: block; font-size: 12px; color: var(--muted); }
+    .fruit-count {
+      min-width: 24px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--surface-raised);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fruit-count.nonzero {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
 
-    /* Goal & Actions Grid */
+    /* Balanced Lower Grid (quiet editorial hairline panels) */
     .lower-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-      gap: 18px;
-      margin-bottom: 32px;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: stretch;
+      margin-bottom: 28px;
     }
-    @media (max-width: 760px) {
+    @media (max-width: 740px) {
       .lower-grid { grid-template-columns: minmax(0, 1fr); }
     }
     .panel {
-      border: 1px solid var(--ink);
-      background: var(--paper);
-      padding: 18px;
-      display: grid;
-      gap: 12px;
-      align-content: start;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface-raised);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
-    .panel h2 { font-family: var(--font-serif); font-size: 22px; letter-spacing: -0.015em; }
-    .goal-numbers {
-      display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    .panel h2 {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+    }
+    .goal-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
       font-variant-numeric: tabular-nums;
     }
-    .goal-numbers strong { font-size: 28px; line-height: 1; }
-    .goal-numbers span { font-size: 14px; color: var(--muted); }
+    .goal-head strong {
+      font-size: 32px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .goal-head span {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--cherry);
+    }
+    .meter-wrap { display: grid; gap: 6px; }
     .meter-track {
-      height: 14px; background: var(--track); border: 1px solid var(--line); overflow: hidden;
+      position: relative;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--track);
+      border: 1px solid var(--line);
+      overflow: hidden;
     }
     .meter-fill {
-      height: 100%; width: 0%;
-      background: var(--cherry);
-      transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--cherry), var(--lychee));
+      border-radius: 999px;
+      transform: scaleX(0);
       transform-origin: left center;
+      transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     .milestones {
-      display: flex; justify-content: space-between; font-size: 12px; color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
-    .action-list { display: flex; flex-wrap: wrap; gap: 8px; }
-    .share-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .share-status { font-size: 13px; color: var(--muted); min-height: 18px; }
+    .goal-steps {
+      display: grid;
+      gap: 8px;
+      padding-top: 4px;
+    }
+    .goal-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .goal-step.done {
+      border-color: color-mix(in srgb, var(--cherry) 45%, var(--line));
+      background: var(--cherry-soft);
+    }
+    .goal-step strong {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+    .goal-step.done strong { color: var(--cherry); }
+    .goal-step span { color: var(--muted); }
+    .panel-note {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-top: auto;
+    }
+
+    /* Clean stacked link rows (no awkward button wrapping) */
+    .next-list {
+      display: grid;
+      gap: 8px;
+    }
+    .next-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease;
+    }
+    .next-row.primary {
+      background: var(--cherry);
+      border-color: var(--cherry);
+      color: var(--cherry-ink);
+    }
+    .next-row.primary .next-sub {
+      color: rgba(255, 253, 248, 0.86);
+    }
+    @media (hover: hover) {
+      .next-row:hover { border-color: var(--ink); transform: translateY(-1px); }
+      .next-row.primary:hover { background: var(--cherry-hover); border-color: var(--cherry-hover); }
+    }
+    .next-row:active { transform: scale(0.99); }
+    .next-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .next-icon {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+    }
+    .next-title {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .next-sub {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+    .next-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+    .next-row.primary .next-badge { color: var(--cherry-ink); }
 
     footer {
-      border-top: 1px solid var(--line); padding-top: 16px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
-      font-size: 13px; color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { text-decoration: underline; text-underline-offset: 3px; }
+
+    @media (max-width: 620px) {
+      .wrap { padding: 14px 14px 48px; }
+      .topbar { align-items: center; }
+      .topbar .brand { order: 1; }
+      .topbar-controls { order: 2; }
+      .topbar .nav {
+        order: 3;
+        width: 100%;
+        padding-top: 6px;
+        border-top: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+        justify-content: space-between;
+      }
+      .nav-link { padding: 0 6px; min-height: 32px; font-size: 13.5px; }
+      .sanctuary { padding: 9px; border-radius: 14px; }
+      .stage { height: 280px; }
+      .celestial { width: 42px; height: 42px; top: 38px; right: 18%; }
+      :root[data-theme="dark"] .celestial { width: 38px; height: 38px; }
+      .guardian { bottom: 38px; }
+      .guardian::before { bottom: 23px; }
+      .speech-pop { font-size: 10.5px; padding: 3px 7px; }
+      .guardian[data-beast="phoenix"] .speech-pop { left: 0; transform: none; }
+      .guardian[data-beast="turtle"] .speech-pop { left: auto; right: 0; transform: none; }
+      .fruit-btn { gap: 8px; padding: 12px 10px 10px 9px; min-height: 64px; }
+      .fruit-btn svg { width: 28px; height: 28px; }
+      .fruit-count {
+        position: absolute;
+        top: 5px;
+        right: 6px;
+        min-width: 19px;
+        height: 17px;
+        padding: 0 5px;
+        font-size: 10px;
+      }
+      .fruit-meta strong { font-size: 12.5px; padding-right: 20px; white-space: normal; }
+      .fruit-meta span { font-size: 11px; line-height: 1.25; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -344,256 +919,585 @@
 <body>
   <div class="wrap">
     <header class="topbar">
-      <a class="brand" href="./">Helio Hub</a>
+      <a class="brand" href="./">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.6 4.2C11.9 7.2 9.4 10.6 7.8 13.5" stroke="var(--stem)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <path d="M12.6 4.2C14.3 7.2 16 10.6 16.7 14" stroke="var(--stem)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <path d="M12.6 4.2C15 2.8 17.6 4 18.8 6.4C16.2 7.2 13.8 6.6 12.6 4.2Z" fill="var(--peach-leaf)"/>
+          <circle cx="7.8" cy="16.4" r="4.6" fill="var(--cherry)"/>
+          <circle cx="16.4" cy="16.9" r="4.6" fill="var(--cherry)"/>
+          <circle cx="6.4" cy="14.9" r="1.2" fill="var(--cherry-ink)" opacity="0.55"/>
+          <circle cx="15" cy="15.4" r="1.2" fill="var(--cherry-ink)" opacity="0.55"/>
+        </svg>
+        <span>Helio Hub</span>
+      </a>
       <nav class="nav" aria-label="Primary">
-        <a class="nav-link" href="./#tools">Free tools</a>
+        <a class="nav-link" href="./#tools" data-i18n="navTools">Free tools</a>
         <a class="nav-link" href="https://github.com/BuccKyy/HelioHub" target="_blank" rel="noopener">GitHub</a>
-        <a class="nav-link" href="./privacy.html">Privacy</a>
-        <button class="btn" type="button" id="themeBtn" aria-label="Toggle dark espresso theme">Espresso</button>
+        <a class="nav-link" href="./privacy.html" data-i18n="navPrivacy">Privacy</a>
       </nav>
+      <div class="topbar-controls">
+        <button class="chip-btn" type="button" id="langBtn" aria-label="Switch language">VI</button>
+        <button class="chip-btn" type="button" id="themeBtn" aria-label="Toggle dark espresso theme">Espresso</button>
+      </div>
     </header>
 
     <section class="hero">
       <h1 id="greeting">Thank you for feeding the guardians.</h1>
       <p class="hero-copy" id="heroCopy">
-        Every coffee brings Helio Hub closer to the $99/year Apple Developer Program, TestFlight, and the App Store. Pick a fruit below and drop it into the sanctuary.
+        Every coffee brings Helio Hub closer to the $99/year Apple Developer Program, TestFlight, and the App Store. Pick a fruit and drop it into the cherry orchard below.
       </p>
-      <p class="amount-note" id="amountNote" hidden></p>
+      <p class="keepsake-note" id="amountNote" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s-5.5-3.4-5.5-7.4A3.1 3.1 0 0 1 8 4.6a3.1 3.1 0 0 1 5.5 2C13.5 10.6 8 14 8 14Z" fill="currentColor"/></svg>
+        <span id="amountText"></span>
+      </p>
     </section>
 
-    <section class="sanctuary-card" aria-label="Interactive guardian feeding sanctuary">
-      <div class="stage" id="stage" aria-label="Drop a fruit here to feed the four guardians">
-        <div class="stage-hud">
-          <span class="hud-pill" id="statusPill" aria-live="polite">Pick or drag a fruit to drop it.</span>
-          <span class="hud-pill" id="countPill">0 treats shared</span>
+    <section class="sanctuary" aria-label="Interactive cherry orchard feeding sanctuary">
+      <div class="stage-bar">
+        <span class="status-line" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="statusPill">Tap or drag any fruit onto the guardians.</span>
+        </span>
+        <div class="hud-right">
+          <button class="hud-btn" type="button" id="soundBtn" aria-pressed="true" aria-label="Toggle chime sound">
+            <svg viewBox="0 0 16 16" id="soundIcon" aria-hidden="true">
+              <path d="M3 6h2.5L9 3v10L5.5 10H3V6Z" fill="currentColor"/>
+              <path d="M11.2 5.4a3.5 3.5 0 0 1 0 5.2M12.9 3.7a6 6 0 0 1 0 8.6" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            </svg>
+            <span id="soundLabel">Sound</span>
+          </button>
+          <span class="hud-pill" id="countPill">0 shared</span>
         </div>
-        <div class="hill" aria-hidden="true"></div>
-        <div class="meadow" aria-hidden="true"></div>
+      </div>
 
-        <button class="guardian" type="button" data-beast="phoenix" style="left: 16%;" aria-label="Choose Phoenix">
+      <div class="stage" id="stage" aria-label="Orchard stage — tap or drop a fruit here">
+        <div class="stars" aria-hidden="true">
+          <span class="star" style="top:16%;left:18%;animation-delay:-0.5s"></span>
+          <span class="star" style="top:24%;left:42%;animation-delay:-1.7s"></span>
+          <span class="star" style="top:12%;left:63%;animation-delay:-2.3s"></span>
+          <span class="star" style="top:34%;left:30%;animation-delay:-0.9s"></span>
+          <span class="star" style="top:28%;left:76%;animation-delay:-3.1s"></span>
+          <span class="star" style="top:18%;left:88%;animation-delay:-1.2s"></span>
+          <span class="star" style="top:42%;left:52%;animation-delay:-2.8s"></span>
+        </div>
+        <div class="celestial" aria-hidden="true"></div>
+        <div class="cloud c1" aria-hidden="true"></div>
+        <div class="cloud c2" aria-hidden="true"></div>
+
+        <!-- Delicate botanical cherry branches framing upper corners -->
+        <svg class="branch left" viewBox="0 0 220 110" aria-hidden="true">
+          <path d="M-8 14 C 34 26, 78 24, 134 44 C 156 52, 178 50, 200 42" stroke="var(--bark)" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M58 26 C 72 42, 86 58, 108 70" stroke="var(--bark)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M118 39 C 128 24, 142 18, 156 14" stroke="var(--bark)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <!-- Leaves -->
+          <path d="M40 24 C 48 12, 62 12, 66 22 C 56 28, 46 28, 40 24Z" fill="var(--peach-leaf)"/>
+          <path d="M96 34 C 104 20, 118 22, 120 34 C 110 38, 102 38, 96 34Z" fill="var(--peach-leaf)"/>
+          <path d="M150 48 C 160 36, 176 38, 178 48 C 168 54, 158 54, 150 48Z" fill="var(--peach-leaf)"/>
+          <!-- Blossoms -->
+          <g fill="var(--blossom)">
+            <circle cx="84" cy="27" r="6"/><circle cx="78" cy="31" r="5"/><circle cx="90" cy="31" r="5"/>
+            <circle cx="138" cy="22" r="5.5"/><circle cx="133" cy="26" r="4.5"/><circle cx="143" cy="26" r="4.5"/>
+            <circle cx="188" cy="44" r="5.5"/><circle cx="182" cy="48" r="4.5"/><circle cx="194" cy="48" r="4.5"/>
+          </g>
+          <g fill="var(--blossom-deep)">
+            <circle cx="84" cy="29" r="2.2"/><circle cx="138" cy="24" r="2"/><circle cx="188" cy="46" r="2"/>
+          </g>
+          <!-- Hanging cherries -->
+          <path d="M108 69 C 106 80, 102 88, 100 92" stroke="var(--stem)" stroke-width="1.6" fill="none"/>
+          <path d="M108 69 C 112 80, 114 88, 116 93" stroke="var(--stem)" stroke-width="1.6" fill="none"/>
+          <circle cx="99" cy="95" r="7" fill="var(--cherry)"/>
+          <circle cx="116" cy="96" r="7" fill="var(--cherry)"/>
+          <circle cx="96.8" cy="92.5" r="1.8" fill="var(--cherry-ink)" opacity="0.55"/>
+          <circle cx="113.8" cy="93.5" r="1.8" fill="var(--cherry-ink)" opacity="0.55"/>
+        </svg>
+        <svg class="branch right" viewBox="0 0 220 110" aria-hidden="true">
+          <path d="M-8 16 C 34 28, 76 26, 130 42 C 154 49, 174 44, 192 36" stroke="var(--bark)" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M74 28 C 86 46, 98 56, 116 64" stroke="var(--bark)" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+          <path d="M46 25 C 54 13, 68 14, 72 24 C 62 29, 52 29, 46 25Z" fill="var(--peach-leaf)"/>
+          <path d="M138 43 C 148 31, 162 33, 164 43 C 154 48, 145 48, 138 43Z" fill="var(--peach-leaf)"/>
+          <g fill="var(--blossom)">
+            <circle cx="110" cy="34" r="6"/><circle cx="104" cy="38" r="4.8"/><circle cx="116" cy="38" r="4.8"/>
+            <circle cx="182" cy="36" r="5.5"/><circle cx="176" cy="40" r="4.5"/><circle cx="188" cy="40" r="4.5"/>
+          </g>
+          <g fill="var(--blossom-deep)">
+            <circle cx="110" cy="36" r="2.1"/><circle cx="182" cy="38" r="2"/>
+          </g>
+          <path d="M116 64 C 114 74, 112 80, 110 85" stroke="var(--stem)" stroke-width="1.6" fill="none"/>
+          <circle cx="110" cy="88" r="6.8" fill="var(--cherry)"/>
+          <circle cx="108" cy="85.8" r="1.7" fill="var(--cherry-ink)" opacity="0.55"/>
+        </svg>
+
+        <div class="hill-far" aria-hidden="true"></div>
+        <div class="hill-near" aria-hidden="true"></div>
+        <div class="meadow" aria-hidden="true"></div>
+        <div class="meadow-tufts" aria-hidden="true">
+          <svg class="tuft" style="left:8%;bottom:44px" viewBox="0 0 20 14"><path d="M3 13l3-10 3 10M9 13l3-8 3 8" stroke="var(--meadow-tuft)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="tuft" style="left:28%;bottom:32px" viewBox="0 0 20 14"><path d="M4 13l3-9 3 9" stroke="var(--meadow-tuft)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="tuft" style="left:52%;bottom:40px" viewBox="0 0 20 14"><path d="M3 13l3-10 3 10M10 13l3-8 3 8" stroke="var(--meadow-tuft)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="tuft" style="left:75%;bottom:34px" viewBox="0 0 20 14"><path d="M4 13l3-9 3 9" stroke="var(--meadow-tuft)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="tuft" style="left:90%;bottom:42px" viewBox="0 0 20 14"><path d="M4 13l3-9 3 9" stroke="var(--meadow-tuft)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="flower-dot" style="left:15%;bottom:26px;background:var(--blossom)"></span>
+          <span class="flower-dot" style="left:36%;bottom:18px;background:var(--cherry-ink);opacity:0.75"></span>
+          <span class="flower-dot" style="left:65%;bottom:24px;background:var(--blossom)"></span>
+          <span class="flower-dot" style="left:84%;bottom:16px;background:var(--cherry-ink);opacity:0.7"></span>
+        </div>
+
+        <div class="drop-guide" id="dropGuide" aria-hidden="true"></div>
+        <div class="drop-ring" id="dropRing" aria-hidden="true"></div>
+
+        <button class="guardian" type="button" data-beast="phoenix" style="left: 16%;" aria-label="Phoenix guardian">
           <img src="images/phoenix.svg" alt="Phoenix pixel guardian">
           <span class="g-label">Phoenix</span>
         </button>
-        <button class="guardian" type="button" data-beast="dragon" style="left: 39%;" aria-label="Choose Dragon">
+        <button class="guardian" type="button" data-beast="dragon" style="left: 39%;" aria-label="Dragon guardian">
           <img src="images/dragon.svg" alt="Dragon pixel guardian">
           <span class="g-label">Dragon</span>
         </button>
-        <button class="guardian" type="button" data-beast="qilin" style="left: 62%;" aria-label="Choose Qilin">
+        <button class="guardian" type="button" data-beast="qilin" style="left: 62%;" aria-label="Qilin guardian">
           <img src="images/qilin.svg" alt="Qilin pixel guardian">
           <span class="g-label">Qilin</span>
         </button>
-        <button class="guardian" type="button" data-beast="turtle" style="left: 84%;" aria-label="Choose Turtle">
+        <button class="guardian" type="button" data-beast="turtle" style="left: 84%;" aria-label="Turtle guardian">
           <img src="images/turtle.svg" alt="Turtle pixel guardian">
           <span class="g-label">Turtle</span>
         </button>
       </div>
 
-      <div class="tray-bar">
-        <p class="tray-prompt">Tap a fruit to drop it (or drag it straight onto a guardian):</p>
-        <div class="fruit-tray" role="group" aria-label="Fruit basket">
-          <button class="fruit-btn" type="button" draggable="true" data-fruit="cherry">
-            <svg viewBox="0 0 40 40" aria-hidden="true">
-              <path d="M21 7C20 12 16 18 13 23" stroke="var(--stem)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-              <path d="M21 7C24 12 27 18 28 24" stroke="var(--stem)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-              <path d="M21 7C25 5 29 7 31 11C27 12 23 11 21 7Z" fill="var(--peach-leaf)"/>
-              <circle cx="13" cy="27" r="7.5" fill="var(--cherry)"/>
-              <circle cx="27" cy="28" r="7.5" fill="var(--cherry)"/>
-              <circle cx="10.8" cy="24.5" r="2" fill="var(--cherry-ink)" opacity="0.55"/>
-              <circle cx="24.8" cy="25.5" r="2" fill="var(--cherry-ink)" opacity="0.55"/>
-            </svg>
-            <span><strong>Red cherry</strong><span>Sweet boost</span></span>
-          </button>
-
-          <button class="fruit-btn" type="button" draggable="true" data-fruit="peach">
-            <svg viewBox="0 0 40 40" aria-hidden="true">
-              <path d="M20 9C23 4 29 5 31 9C27 12 23 11 20 9Z" fill="var(--peach-leaf)"/>
-              <path d="M20 11C13 10 8 15 9 23C10 30 16 34 20 35C24 34 30 30 31 23C32 15 27 10 20 11Z" fill="var(--peach)"/>
-              <path d="M20 12C18 19 18 26 20 34" stroke="var(--stem)" stroke-opacity="0.28" stroke-width="1.8" fill="none"/>
-              <circle cx="15" cy="18" r="2.2" fill="var(--cherry-ink)" opacity="0.45"/>
-            </svg>
-            <span><strong>Golden peach</strong><span>Recovery charm</span></span>
-          </button>
-
-          <button class="fruit-btn" type="button" draggable="true" data-fruit="apple">
-            <svg viewBox="0 0 40 40" aria-hidden="true">
-              <path d="M20 10C20 6 22 4 24 4" stroke="var(--stem)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-              <path d="M21 9C24 6 28 7 29 11C26 12 23 11 21 9Z" fill="var(--peach-leaf)"/>
-              <path d="M20 12C15 10 9 14 9 22C9 29 14 35 19 34C20 33.8 20.4 33.8 21 34C26 35 31 29 31 22C31 14 25 10 20 12Z" fill="var(--apple)"/>
-              <circle cx="14.5" cy="18.5" r="2.2" fill="var(--cherry-ink)" opacity="0.45"/>
-            </svg>
-            <span><strong>Crisp apple</strong><span>Steady energy</span></span>
-          </button>
-
-          <button class="fruit-btn" type="button" draggable="true" data-fruit="lychee">
-            <svg viewBox="0 0 40 40" aria-hidden="true">
-              <path d="M20 9C19 6 21 4 22 4" stroke="var(--stem)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-              <path d="M21 8C24 5 28 6 29 10C26 11 23 10 21 8Z" fill="var(--peach-leaf)"/>
-              <ellipse cx="20" cy="22" rx="10.5" ry="12" fill="var(--lychee)"/>
-              <circle cx="16" cy="18" r="1.4" fill="var(--lychee-inner)" opacity="0.5"/>
-              <circle cx="24" cy="19" r="1.4" fill="var(--lychee-inner)" opacity="0.5"/>
-              <circle cx="20" cy="24" r="1.4" fill="var(--lychee-inner)" opacity="0.5"/>
-              <circle cx="16" cy="27" r="1.3" fill="var(--lychee-inner)" opacity="0.45"/>
-              <circle cx="24" cy="28" r="1.3" fill="var(--lychee-inner)" opacity="0.45"/>
-            </svg>
-            <span><strong>Sweet lychee</strong><span>Local favorite</span></span>
-          </button>
+      <div class="tray-head">
+        <p class="tray-prompt" id="trayPrompt">Drag a fruit into the orchard, or tap one then tap the sky:</p>
+        <div class="tray-actions">
+          <button class="chip-btn" type="button" id="feedAllBtn">Feed all four</button>
         </div>
+      </div>
+
+      <div class="fruit-tray" role="group" aria-label="Fruit basket">
+        <button class="fruit-btn active" type="button" data-fruit="cherry">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M21 7C20 12 16 18 13 23" stroke="var(--stem)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M21 7C24 12 27 18 28 24" stroke="var(--stem)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M21 7C25 5 29 7 31 11C27 12 23 11 21 7Z" fill="var(--peach-leaf)"/>
+            <circle cx="13" cy="27" r="7.5" fill="var(--cherry)"/>
+            <circle cx="27" cy="28" r="7.5" fill="var(--cherry)"/>
+            <circle cx="10.8" cy="24.5" r="2" fill="var(--cherry-ink)" opacity="0.55"/>
+            <circle cx="24.8" cy="25.5" r="2" fill="var(--cherry-ink)" opacity="0.55"/>
+          </svg>
+          <span class="fruit-meta"><strong data-i18n="fruitCherry">Red cherry</strong><span data-i18n="favCherry">Phoenix favorite</span></span>
+          <span class="fruit-count" data-count="cherry">0</span>
+        </button>
+
+        <button class="fruit-btn" type="button" data-fruit="peach">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M20 9C23 4 29 5 31 9C27 12 23 11 20 9Z" fill="var(--peach-leaf)"/>
+            <path d="M20 11C13 10 8 15 9 23C10 30 16 34 20 35C24 34 30 30 31 23C32 15 27 10 20 11Z" fill="var(--peach)"/>
+            <path d="M20 12C18 19 18 26 20 34" stroke="var(--stem)" stroke-opacity="0.28" stroke-width="1.8" fill="none"/>
+            <circle cx="15" cy="18" r="2.2" fill="var(--cherry-ink)" opacity="0.45"/>
+          </svg>
+          <span class="fruit-meta"><strong data-i18n="fruitPeach">Golden peach</strong><span data-i18n="favPeach">Dragon favorite</span></span>
+          <span class="fruit-count" data-count="peach">0</span>
+        </button>
+
+        <button class="fruit-btn" type="button" data-fruit="apple">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M20 10C20 6 22 4 24 4" stroke="var(--stem)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M21 9C24 6 28 7 29 11C26 12 23 11 21 9Z" fill="var(--peach-leaf)"/>
+            <path d="M20 12C15 10 9 14 9 22C9 29 14 35 19 34C20 33.8 20.4 33.8 21 34C26 35 31 29 31 22C31 14 25 10 20 12Z" fill="var(--apple)"/>
+            <circle cx="14.5" cy="18.5" r="2.2" fill="var(--cherry-ink)" opacity="0.45"/>
+          </svg>
+          <span class="fruit-meta"><strong data-i18n="fruitApple">Crisp apple</strong><span data-i18n="favApple">Qilin favorite</span></span>
+          <span class="fruit-count" data-count="apple">0</span>
+        </button>
+
+        <button class="fruit-btn" type="button" data-fruit="lychee">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M20 9C19 6 21 4 22 4" stroke="var(--stem)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <path d="M21 8C24 5 28 6 29 10C26 11 23 10 21 8Z" fill="var(--peach-leaf)"/>
+            <ellipse cx="20" cy="22" rx="10.5" ry="12" fill="var(--lychee)"/>
+            <circle cx="16" cy="18" r="1.4" fill="var(--lychee-inner)" opacity="0.5"/>
+            <circle cx="24" cy="19" r="1.4" fill="var(--lychee-inner)" opacity="0.5"/>
+            <circle cx="20" cy="24" r="1.4" fill="var(--lychee-inner)" opacity="0.5"/>
+            <circle cx="16" cy="27" r="1.3" fill="var(--lychee-inner)" opacity="0.45"/>
+            <circle cx="24" cy="28" r="1.3" fill="var(--lychee-inner)" opacity="0.45"/>
+          </svg>
+          <span class="fruit-meta"><strong data-i18n="fruitLychee">Sweet lychee</strong><span data-i18n="favLychee">Turtle favorite</span></span>
+          <span class="fruit-count" data-count="lychee">0</span>
+        </button>
       </div>
     </section>
 
     <section class="lower-grid">
       <div class="panel">
-        <h2>Apple Developer goal</h2>
-        <div class="goal-numbers">
+        <h2 data-i18n="goalTitle">Apple Developer goal</h2>
+        <div class="goal-head">
           <strong id="raisedLabel">$3 / $99</strong>
-          <span id="remainingLabel">$96 left to unlock TestFlight</span>
+          <span id="pctLabel">3% funded</span>
         </div>
-        <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="99" aria-valuenow="3" id="goalBar">
-          <div class="meter-fill" id="goalFill"></div>
+        <div class="meter-wrap">
+          <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="99" aria-valuenow="3" id="goalBar">
+            <div class="meter-fill" id="goalFill"></div>
+          </div>
+          <div class="milestones">
+            <span data-i18n="m1">First coffee ($3)</span>
+            <span data-i18n="m2">Halfway ($50)</span>
+            <span data-i18n="m3">TestFlight ($99)</span>
+          </div>
         </div>
-        <div class="milestones">
-          <span>First coffee ($3)</span>
-          <span>Halfway ($50)</span>
-          <span>App Store ($99)</span>
+        <div class="goal-steps">
+          <div class="goal-step done">
+            <strong data-i18n="gs1Label">First coffee · $3</strong>
+            <span data-i18n="gs1Status">Unlocked</span>
+          </div>
+          <div class="goal-step">
+            <strong data-i18n="gs2Label">Halfway · $50</strong>
+            <span data-i18n="gs2Status">Next milestone</span>
+          </div>
+          <div class="goal-step">
+            <strong data-i18n="gs3Label">TestFlight & App Store · $99</strong>
+            <span data-i18n="gs3Status">Final goal</span>
+          </div>
         </div>
-        <p class="muted">As soon as the goal is reached, supporters get priority invites to the first Helio Hub TestFlight beta — no more 7-day Xcode rebuilds.</p>
+        <p class="panel-note" id="goalNote">
+          $96 left to unlock the Apple Developer Program. Supporters get early TestFlight invites so nobody has to rebuild from Xcode every 7 days.
+        </p>
       </div>
 
       <div class="panel">
-        <h2>Where to go next</h2>
-        <div class="action-list">
-          <a class="btn primary" href="https://github.com/BuccKyy/HelioHub/releases" target="_blank" rel="noopener">Watch releases</a>
-          <a class="btn" href="./#tools">Open free web tools</a>
-          <a class="btn cherry" href="https://ko-fi.com/bucckyy" target="_blank" rel="noopener">Back on Ko-fi</a>
-        </div>
-        <div class="share-row">
-          <button class="btn" type="button" id="copyLinkBtn">Copy thank-you link</button>
-          <span class="share-status" id="shareStatus" aria-live="polite"></span>
+        <h2 data-i18n="nextTitle">Where to go next</h2>
+        <div class="next-list">
+          <a class="next-row primary" href="https://ko-fi.com/bucckyy" target="_blank" rel="noopener">
+            <span class="next-main">
+              <svg class="next-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17s-6.5-4-6.5-8.6A3.7 3.7 0 0 1 10 6a3.7 3.7 0 0 1 6.5 2.4C16.5 13 10 17 10 17Z" fill="currentColor"/></svg>
+              <span><strong class="next-title" data-i18n="kofiTitle">Visit Ko-fi page</strong><span class="next-sub" data-i18n="kofiSub">See supporters and project updates</span></span>
+            </span>
+            <span class="next-badge">Ko-fi</span>
+          </a>
+
+          <a class="next-row" href="./#tools">
+            <span class="next-main">
+              <svg class="next-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6" fill="none"/><rect x="11" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6" fill="none"/><rect x="3" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6" fill="none"/><rect x="11" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+              <span><strong class="next-title" data-i18n="toolsTitle">Open free web tools</strong><span class="next-sub" data-i18n="toolsSub">HR zones, sleep planner, Health XML export</span></span>
+            </span>
+            <span class="next-badge" data-i18n="openLabel">Open</span>
+          </a>
+
+          <a class="next-row" href="https://github.com/BuccKyy/HelioHub/releases" target="_blank" rel="noopener">
+            <span class="next-main">
+              <svg class="next-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 8.2l5-.7L10 3Z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>
+              <span><strong class="next-title" data-i18n="relTitle">Watch releases</strong><span class="next-sub" data-i18n="relSub">Get notified when new builds ship</span></span>
+            </span>
+            <span class="next-badge">GitHub</span>
+          </a>
+
+          <button class="next-row" type="button" id="copyLinkBtn">
+            <span class="next-main">
+              <svg class="next-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 12l4-4M9 6.5l1.5-1.5a3 3 0 0 1 4.2 4.2L13.2 10.7M11 13.5l-1.5 1.5a3 3 0 0 1-4.2-4.2l1.5-1.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+              <span><strong class="next-title" id="copyTitle">Copy thank-you link</strong><span class="next-sub" id="copySub">Share this orchard keepsake</span></span>
+            </span>
+            <span class="next-badge" id="copyBadge">Copy</span>
+          </button>
         </div>
       </div>
     </section>
 
     <footer>
-      <span>Helio Hub, MIT License. Thank you for keeping independent software alive.</span>
-      <a href="https://github.com/BuccKyy/HelioHub" target="_blank" rel="noopener">GitHub source</a>
+      <span data-i18n="footerCopy">Helio Hub, MIT License. Thank you for keeping independent software alive.</span>
+      <a href="https://github.com/BuccKyy/HelioHub" target="_blank" rel="noopener" data-i18n="footerSrc">GitHub source</a>
     </footer>
   </div>
 
   <script>
-    // Update this single number whenever a new donation arrives.
     const RAISED_USD = 3;
     const GOAL_USD = 99;
 
-    const root = document.documentElement;
-    const themeBtn = document.getElementById('themeBtn');
-    const savedTheme = localStorage.getItem('helio-pages-theme');
-    if (savedTheme === 'dark') { root.dataset.theme = 'dark'; themeBtn.textContent = 'Paper'; }
-    themeBtn.addEventListener('click', () => {
-      const dark = root.dataset.theme === 'dark';
-      root.dataset.theme = dark ? 'light' : 'dark';
-      localStorage.setItem('helio-pages-theme', dark ? 'light' : 'dark');
-      themeBtn.textContent = dark ? 'Espresso' : 'Paper';
-    });
+    const I18N = {
+      en: {
+        navTools: 'Free tools',
+        navPrivacy: 'Privacy',
+        defaultGreeting: 'Thank you for feeding the guardians.',
+        namedGreeting: (n) => `Thank you, ${n}!`,
+        heroCopy: 'Every coffee brings Helio Hub closer to the $99/year Apple Developer Program, TestFlight, and the App Store. Pick a fruit and drop it into the cherry orchard below.',
+        amountText: (a) => `Your $${a} gift keeps Helio Hub free, local-first, and subscription-free.`,
+        statusIdle: 'Tap or drag any fruit onto the guardians.',
+        statusWaiting: (b, fav) => `${b} is ready — loves ${fav.toLowerCase()}.`,
+        statusAte: (b, f, fav) => fav ? `${b} loved that ${f.toLowerCase()}! Favorite treat!` : `${b} ate your ${f.toLowerCase()}.`,
+        statusAll: 'Feast time — every guardian got a treat!',
+        shared: (n) => `${n} shared`,
+        trayPrompt: 'Drag a fruit into the orchard, or tap one then tap the sky:',
+        feedAll: 'Feed all four',
+        soundOn: 'Sound',
+        soundOff: 'Muted',
+        fruitCherry: 'Red cherry',
+        fruitPeach: 'Golden peach',
+        fruitApple: 'Crisp apple',
+        fruitLychee: 'Sweet lychee',
+        favCherry: 'Phoenix favorite',
+        favPeach: 'Dragon favorite',
+        favApple: 'Qilin favorite',
+        favLychee: 'Turtle favorite',
+        goalTitle: 'Apple Developer goal',
+        pctLabel: (p) => `${p}% funded`,
+        m1: 'First coffee ($3)',
+        m2: 'Halfway ($50)',
+        m3: 'TestFlight ($99)',
+        goalNote: (left) => `$${left} left to unlock the Apple Developer Program and early TestFlight invites (no 7-day rebuilds).`,
+        gs1Label: 'First coffee ($3)',
+        gs1Status: 'Unlocked',
+        gs2Label: 'Halfway ($50)',
+        gs2Status: 'Next milestone',
+        gs3Label: 'TestFlight & App Store ($99)',
+        gs3Status: 'Final goal',
+        nextTitle: 'Where to go next',
+        kofiTitle: 'Visit Ko-fi page',
+        kofiSub: 'See supporters and project updates',
+        toolsTitle: 'Open free web tools',
+        toolsSub: 'HR zones, sleep planner, Health XML export',
+        openLabel: 'Open',
+        relTitle: 'Watch releases',
+        relSub: 'Get notified when new builds ship',
+        copyTitle: 'Copy thank-you link',
+        copySub: 'Share this orchard keepsake',
+        copyBadge: 'Copy',
+        copiedTitle: 'Link copied',
+        copiedSub: 'Ready to paste anywhere',
+        copiedBadge: 'Done',
+        footerCopy: 'Helio Hub, MIT License. Thank you for keeping independent software alive.',
+        footerSrc: 'GitHub source',
+        themeDark: 'Espresso',
+        themeLight: 'Paper',
+        popFav: (f) => `Favorite! ${f}`,
+        popNormal: ['Yum!', 'Sweet!', 'Thank you!', 'Crunch!']
+      },
+      vi: {
+        navTools: 'Công cụ miễn phí',
+        navPrivacy: 'Riêng tư',
+        defaultGreeting: 'Cảm ơn bạn đã tiếp sức cho Tứ linh.',
+        namedGreeting: (n) => `Cảm ơn ${n}!`,
+        heroCopy: 'Mỗi ly cà phê đưa Helio Hub tiến gần hơn tới mốc $99/năm Apple Developer Program, TestFlight và App Store. Chọn một loại quả và thả xuống vườn anh đào cho các linh thú nhé.',
+        amountText: (a) => `Món quà $${a} của bạn giúp Helio Hub luôn miễn phí, local-first và không thu phí định kỳ.`,
+        statusIdle: 'Chạm hoặc kéo thả hoa quả cho 4 linh thú.',
+        statusWaiting: (b, fav) => `${b} đang chờ — rất thích ${fav.toLowerCase()}.`,
+        statusAte: (b, f, fav) => fav ? `${b} mê tít ${f.toLowerCase()}! Đúng món tủ!` : `${b} đã ăn ${f.toLowerCase()} của bạn.`,
+        statusAll: 'Mở tiệc thôi — linh thú nào cũng có phần!',
+        shared: (n) => `Đã cho ăn ${n}`,
+        trayPrompt: 'Kéo quả vào vườn, hoặc chạm chọn rồi chạm lên bầu trời:',
+        feedAll: 'Cho cả 4 ăn',
+        soundOn: 'Âm thanh',
+        soundOff: 'Tắt tiếng',
+        fruitCherry: 'Cherry đỏ',
+        fruitPeach: 'Đào vàng',
+        fruitApple: 'Táo giòn',
+        fruitLychee: 'Vải ngọt',
+        favCherry: 'Món tủ của Phượng',
+        favPeach: 'Món tủ của Rồng',
+        favApple: 'Món tủ của Kỳ lân',
+        favLychee: 'Món tủ của Rùa',
+        goalTitle: 'Mục tiêu Apple Developer',
+        pctLabel: (p) => `Đạt ${p}%`,
+        m1: 'Ly đầu tiên ($3)',
+        m2: 'Nửa chặng ($50)',
+        m3: 'TestFlight ($99)',
+        goalNote: (left) => `Còn $${left} nữa để mở khóa Apple Developer Program và TestFlight sớm (khỏi build lại mỗi 7 ngày).`,
+        gs1Label: 'Ly đầu tiên ($3)',
+        gs1Status: 'Đã đạt',
+        gs2Label: 'Nửa chặng ($50)',
+        gs2Status: 'Mốc tiếp theo',
+        gs3Label: 'TestFlight & App Store ($99)',
+        gs3Status: 'Mục tiêu cuối',
+        nextTitle: 'Khám phá tiếp',
+        kofiTitle: 'Ghé trang Ko-fi',
+        kofiSub: 'Xem cập nhật và danh sách ủng hộ',
+        toolsTitle: 'Mở công cụ web miễn phí',
+        toolsSub: 'Vùng nhịp tim, ngủ, xuất PDF Health',
+        openLabel: 'Mở',
+        relTitle: 'Theo dõi bản phát hành',
+        relSub: 'Nhận thông báo khi có bản mới',
+        copyTitle: 'Sao chép link cảm ơn',
+        copySub: 'Gửi tặng hoặc lưu lại kỷ niệm này',
+        copyBadge: 'Chép',
+        copiedTitle: 'Đã sao chép link',
+        copiedSub: 'Sẵn sàng dán ở bất kỳ đâu',
+        copiedBadge: 'Xong',
+        footerCopy: 'Helio Hub, giấy phép MIT. Cảm ơn bạn đã ủng hộ phần mềm độc lập.',
+        footerSrc: 'Mã nguồn GitHub',
+        themeDark: 'Espresso',
+        themeLight: 'Paper',
+        popFav: (f) => `Món tủ! ${f}`,
+        popNormal: ['Ngon quá!', 'Ngọt lịm!', 'Cảm ơn nhé!', 'Giòn rụm!']
+      }
+    };
 
-    // Personalize greeting from ?name=...&amount=...
+    const FRUIT_SVG = {
+      cherry: `<svg viewBox="0 0 40 40" width="100%" height="100%"><path d="M21 7C20 12 16 18 13 23" stroke="var(--stem)" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M21 7C24 12 27 18 28 24" stroke="var(--stem)" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M21 7C25 5 29 7 31 11C27 12 23 11 21 7Z" fill="var(--peach-leaf)"/><circle cx="13" cy="27" r="7.5" fill="var(--cherry)"/><circle cx="27" cy="28" r="7.5" fill="var(--cherry)"/><circle cx="10.8" cy="24.5" r="2" fill="var(--cherry-ink)" opacity="0.55"/><circle cx="24.8" cy="25.5" r="2" fill="var(--cherry-ink)" opacity="0.55"/></svg>`,
+      peach: `<svg viewBox="0 0 40 40" width="100%" height="100%"><path d="M20 9C23 4 29 5 31 9C27 12 23 11 20 9Z" fill="var(--peach-leaf)"/><path d="M20 11C13 10 8 15 9 23C10 30 16 34 20 35C24 34 30 30 31 23C32 15 27 10 20 11Z" fill="var(--peach)"/><path d="M20 12C18 19 18 26 20 34" stroke="var(--stem)" stroke-opacity="0.28" stroke-width="1.8" fill="none"/><circle cx="15" cy="18" r="2.2" fill="var(--cherry-ink)" opacity="0.45"/></svg>`,
+      apple: `<svg viewBox="0 0 40 40" width="100%" height="100%"><path d="M20 10C20 6 22 4 24 4" stroke="var(--stem)" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M21 9C24 6 28 7 29 11C26 12 23 11 21 9Z" fill="var(--peach-leaf)"/><path d="M20 12C15 10 9 14 9 22C9 29 14 35 19 34C20 33.8 20.4 33.8 21 34C26 35 31 29 31 22C31 14 25 10 20 12Z" fill="var(--apple)"/><circle cx="14.5" cy="18.5" r="2.2" fill="var(--cherry-ink)" opacity="0.45"/></svg>`,
+      lychee: `<svg viewBox="0 0 40 40" width="100%" height="100%"><path d="M20 9C19 6 21 4 22 4" stroke="var(--stem)" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M21 8C24 5 28 6 29 10C26 11 23 10 21 8Z" fill="var(--peach-leaf)"/><ellipse cx="20" cy="22" rx="10.5" ry="12" fill="var(--lychee)"/><circle cx="16" cy="18" r="1.4" fill="var(--lychee-inner)" opacity="0.5"/><circle cx="24" cy="19" r="1.4" fill="var(--lychee-inner)" opacity="0.5"/><circle cx="20" cy="24" r="1.4" fill="var(--lychee-inner)" opacity="0.5"/><circle cx="16" cy="27" r="1.3" fill="var(--lychee-inner)" opacity="0.45"/><circle cx="24" cy="28" r="1.3" fill="var(--lychee-inner)" opacity="0.45"/></svg>`
+    };
+
+    const BEAST_INFO = {
+      phoenix: { name: { en: 'Phoenix', vi: 'Phượng' }, fav: 'cherry' },
+      dragon:  { name: { en: 'Dragon', vi: 'Rồng' }, fav: 'peach' },
+      qilin:   { name: { en: 'Qilin', vi: 'Kỳ lân' }, fav: 'apple' },
+      turtle:  { name: { en: 'Turtle', vi: 'Rùa' }, fav: 'lychee' }
+    };
+    const FRUIT_KEY_MAP = { cherry: 'fruitCherry', peach: 'fruitPeach', apple: 'fruitApple', lychee: 'fruitLychee' };
+
     const params = new URLSearchParams(location.search);
     const rawName = (params.get('name') || '').trim().slice(0, 48);
     const rawAmount = parseFloat(params.get('amount') || '');
-    const greeting = document.getElementById('greeting');
-    const amountNote = document.getElementById('amountNote');
-    if (rawName) {
-      greeting.textContent = `Thank you, ${rawName}!`;
-    }
-    if (!Number.isNaN(rawAmount) && rawAmount > 0 && rawAmount <= 10000) {
-      amountNote.textContent = `Your $${rawAmount % 1 === 0 ? rawAmount : rawAmount.toFixed(2)} gift keeps Helio Hub free, local-first, and subscription-free.`;
-      amountNote.hidden = false;
+    const formattedAmount = (!Number.isNaN(rawAmount) && rawAmount > 0 && rawAmount <= 10000)
+      ? (rawAmount % 1 === 0 ? String(rawAmount) : rawAmount.toFixed(2))
+      : null;
+
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const langBtn = document.getElementById('langBtn');
+    const soundBtn = document.getElementById('soundBtn');
+    const soundLabel = document.getElementById('soundLabel');
+    const stage = document.getElementById('stage');
+    const dropGuide = document.getElementById('dropGuide');
+    const dropRing = document.getElementById('dropRing');
+    const statusPill = document.getElementById('statusPill');
+    const countPill = document.getElementById('countPill');
+    const guardians = [...stage.querySelectorAll('.guardian')];
+    const fruitButtons = [...document.querySelectorAll('.fruit-btn')];
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let lang = params.get('lang') === 'vi'
+      ? 'vi'
+      : (localStorage.getItem('helio-thanks-lang') || 'en');
+    let soundOn = localStorage.getItem('helio-thanks-sound') !== '0';
+    let activeFruit = 'cherry';
+    let selectedBeast = null;
+    let audioCtx = null;
+
+    const storedBasket = (() => {
+      try { return JSON.parse(localStorage.getItem('helio-basket-counts') || '{}') || {}; }
+      catch { return {}; }
+    })();
+    const basket = {
+      cherry: Number(storedBasket.cherry) || 0,
+      peach: Number(storedBasket.peach) || 0,
+      apple: Number(storedBasket.apple) || 0,
+      lychee: Number(storedBasket.lychee) || 0
+    };
+    const totalFed = () => basket.cherry + basket.peach + basket.apple + basket.lychee;
+
+    function playChime(isFavorite) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const notes = isFavorite ? [523.25, 659.25, 783.99] : [493.88, 659.25];
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.065);
+          gain.gain.setValueAtTime(0.001, now + i * 0.065);
+          gain.gain.exponentialRampToValueAtTime(0.075, now + i * 0.065 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.24);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.065);
+          osc.stop(now + i * 0.065 + 0.26);
+        });
+      } catch {}
     }
 
-    // Animate goal progress bar using transform (GPU-composited)
+    function applyTheme(dark) {
+      root.dataset.theme = dark ? 'dark' : 'light';
+      const t = I18N[lang];
+      themeBtn.textContent = dark ? t.themeLight : t.themeDark;
+    }
+
+    function renderCounts() {
+      const t = I18N[lang];
+      countPill.textContent = t.shared(totalFed());
+      Object.keys(basket).forEach((k) => {
+        const el = document.querySelector(`[data-count="${k}"]`);
+        if (el) {
+          el.textContent = String(basket[k]);
+          el.classList.toggle('nonzero', basket[k] > 0);
+        }
+      });
+    }
+
+    function applyLang(nextLang) {
+      lang = nextLang === 'vi' ? 'vi' : 'en';
+      root.lang = lang;
+      localStorage.setItem('helio-thanks-lang', lang);
+      const t = I18N[lang];
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (typeof t[key] === 'string') el.textContent = t[key];
+      });
+
+      document.getElementById('greeting').textContent = rawName ? t.namedGreeting(rawName) : t.defaultGreeting;
+      document.getElementById('heroCopy').textContent = t.heroCopy;
+      const amountNote = document.getElementById('amountNote');
+      if (formattedAmount) {
+        document.getElementById('amountText').textContent = t.amountText(formattedAmount);
+        amountNote.hidden = false;
+      }
+
+      const pctInt = Math.round((RAISED_USD / GOAL_USD) * 100);
+      document.getElementById('raisedLabel').textContent = `$${RAISED_USD} / $${GOAL_USD}`;
+      document.getElementById('pctLabel').textContent = t.pctLabel(pctInt);
+      document.getElementById('goalNote').textContent = t.goalNote(Math.max(0, GOAL_USD - RAISED_USD));
+      document.getElementById('trayPrompt').textContent = t.trayPrompt;
+      document.getElementById('feedAllBtn').textContent = t.feedAll;
+      soundLabel.textContent = soundOn ? t.soundOn : t.soundOff;
+      soundBtn.setAttribute('aria-pressed', String(soundOn));
+      langBtn.textContent = lang === 'en' ? 'VI' : 'EN';
+      themeBtn.textContent = root.dataset.theme === 'dark' ? t.themeLight : t.themeDark;
+      statusPill.textContent = t.statusIdle;
+
+      guardians.forEach((g) => {
+        const key = g.dataset.beast;
+        g.querySelector('.g-label').textContent = BEAST_INFO[key].name[lang];
+      });
+
+      document.getElementById('copyTitle').textContent = t.copyTitle;
+      document.getElementById('copySub').textContent = t.copySub;
+      document.getElementById('copyBadge').textContent = t.copyBadge;
+      renderCounts();
+    }
+
+    // Init theme, lang, goal bar
+    const savedTheme = localStorage.getItem('helio-pages-theme');
+    applyTheme(savedTheme === 'dark');
+    applyLang(lang);
+
+    themeBtn.addEventListener('click', () => {
+      const dark = root.dataset.theme !== 'dark';
+      localStorage.setItem('helio-pages-theme', dark ? 'dark' : 'light');
+      applyTheme(dark);
+    });
+    langBtn.addEventListener('click', () => applyLang(lang === 'en' ? 'vi' : 'en'));
+    soundBtn.addEventListener('click', () => {
+      soundOn = !soundOn;
+      localStorage.setItem('helio-thanks-sound', soundOn ? '1' : '0');
+      soundLabel.textContent = I18N[lang][soundOn ? 'soundOn' : 'soundOff'];
+      soundBtn.setAttribute('aria-pressed', String(soundOn));
+      if (soundOn) playChime(false);
+    });
+
     const pct = Math.max(0.03, Math.min(1, RAISED_USD / GOAL_USD));
     const goalFill = document.getElementById('goalFill');
     const goalBar = document.getElementById('goalBar');
-    document.getElementById('raisedLabel').textContent = `$${RAISED_USD} / $${GOAL_USD}`;
-    document.getElementById('remainingLabel').textContent = `$${Math.max(0, GOAL_USD - RAISED_USD)} left to unlock TestFlight`;
     goalBar.setAttribute('aria-valuenow', String(RAISED_USD));
-    goalFill.style.width = '100%';
-    goalFill.style.transform = 'scaleX(0)';
     requestAnimationFrame(() => {
       requestAnimationFrame(() => { goalFill.style.transform = `scaleX(${pct})`; });
     });
 
-    // Fruit SVG templates (using theme tokens, zero external assets)
-    const FRUIT_META = {
-      cherry: {
-        label: 'Red cherry',
-        svg: `<svg viewBox="0 0 40 40" width="44" height="44"><path d="M21 7C20 12 16 18 13 23" stroke="var(--stem)" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M21 7C24 12 27 18 28 24" stroke="var(--stem)" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M21 7C25 5 29 7 31 11C27 12 23 11 21 7Z" fill="var(--peach-leaf)"/><circle cx="13" cy="27" r="7.5" fill="var(--cherry)"/><circle cx="27" cy="28" r="7.5" fill="var(--cherry)"/><circle cx="10.8" cy="24.5" r="2" fill="var(--cherry-ink)" opacity="0.55"/><circle cx="24.8" cy="25.5" r="2" fill="var(--cherry-ink)" opacity="0.55"/></svg>`,
-        lines: ['sweet crunch!', 'a tiny cherry cheer!', 'favorite treat unlocked!']
-      },
-      peach: {
-        label: 'Golden peach',
-        svg: `<svg viewBox="0 0 40 40" width="44" height="44"><path d="M20 9C23 4 29 5 31 9C27 12 23 11 20 9Z" fill="var(--peach-leaf)"/><path d="M20 11C13 10 8 15 9 23C10 30 16 34 20 35C24 34 30 30 31 23C32 15 27 10 20 11Z" fill="var(--peach)"/><circle cx="15" cy="18" r="2.2" fill="var(--cherry-ink)" opacity="0.45"/></svg>`,
-        lines: ['+10 mythical glow!', 'warm recovery energy!', 'pure sanctuary bliss!']
-      },
-      apple: {
-        label: 'Crisp apple',
-        svg: `<svg viewBox="0 0 40 40" width="44" height="44"><path d="M20 10C20 6 22 4 24 4" stroke="var(--stem)" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M21 9C24 6 28 7 29 11C26 12 23 11 21 9Z" fill="var(--peach-leaf)"/><path d="M20 12C15 10 9 14 9 22C9 29 14 35 19 34C20 33.8 20.4 33.8 21 34C26 35 31 29 31 22C31 14 25 10 20 12Z" fill="var(--apple)"/><circle cx="14.5" cy="18.5" r="2.2" fill="var(--cherry-ink)" opacity="0.45"/></svg>`,
-        lines: ['crisp and happy!', 'ready for the next workout!', 'steady fuel received!']
-      },
-      lychee: {
-        label: 'Sweet lychee',
-        svg: `<svg viewBox="0 0 40 40" width="44" height="44"><path d="M20 9C19 6 21 4 22 4" stroke="var(--stem)" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M21 8C24 5 28 6 29 10C26 11 23 10 21 8Z" fill="var(--peach-leaf)"/><ellipse cx="20" cy="22" rx="10.5" ry="12" fill="var(--lychee)"/><circle cx="16" cy="18" r="1.4" fill="var(--lychee-inner)" opacity="0.5"/><circle cx="24" cy="19" r="1.4" fill="var(--lychee-inner)" opacity="0.5"/><circle cx="20" cy="24" r="1.4" fill="var(--lychee-inner)" opacity="0.5"/></svg>`,
-        lines: ['taste of summer!', 'hometown favorite!', 'sharing smiles!']
-      }
-    };
-
-    const BEAST_NAMES = { phoenix: 'Phoenix', dragon: 'Dragon', qilin: 'Qilin', turtle: 'Turtle' };
-    const stage = document.getElementById('stage');
-    const statusPill = document.getElementById('statusPill');
-    const countPill = document.getElementById('countPill');
-    const guardians = [...stage.querySelectorAll('.guardian')];
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    let selectedBeast = null;
-    let fedCount = parseInt(localStorage.getItem('helio-treats-fed') || '0', 10) || 0;
-    const renderCount = () => { countPill.textContent = `${fedCount} ${fedCount === 1 ? 'treat' : 'treats'} shared`; };
-    renderCount();
-
-    guardians.forEach((g) => {
-      g.addEventListener('click', (e) => {
-        e.stopPropagation();
-        selectedBeast = g.dataset.beast;
-        guardians.forEach((x) => x.classList.toggle('selected', x === g));
-        statusPill.textContent = `${BEAST_NAMES[selectedBeast]} is waiting for a fruit!`;
-      });
-    });
-
-    function spawnBurst(x, y) {
-      if (reducedMotion) return;
-      const heartSvg = `<svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 14s-5.5-3.4-5.5-7.4A3.1 3.1 0 0 1 8 4.6a3.1 3.1 0 0 1 5.5 2C13.5 10.6 8 14 8 14Z" fill="var(--cherry)"/></svg>`;
-      const petalSvg = `<svg viewBox="0 0 14 14" width="12" height="12"><ellipse cx="7" cy="7" rx="5.5" ry="3.2" fill="var(--lychee)"/></svg>`;
-      for (let i = 0; i < 8; i++) {
-        const el = document.createElement('div');
-        el.className = 'burst';
-        el.innerHTML = i % 2 === 0 ? heartSvg : petalSvg;
-        el.style.left = `${x}px`;
-        el.style.top = `${y}px`;
-        stage.appendChild(el);
-        const angle = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.4;
-        const dist = 28 + Math.random() * 44;
-        const dx = Math.cos(angle) * dist;
-        const dy = Math.sin(angle) * dist - 24;
-        const anim = el.animate([
-          { transform: 'translate(-50%, -50%) scale(0.5)', opacity: 1 },
-          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.1) rotate(${(Math.random() - 0.5) * 90}deg)`, opacity: 0 }
-        ], { duration: 760 + Math.random() * 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
-        anim.onfinish = () => el.remove();
-      }
+    function setActiveFruit(key) {
+      activeFruit = key;
+      fruitButtons.forEach((btn) => btn.classList.toggle('active', btn.dataset.fruit === key));
     }
 
-    function pickGuardian(dropX) {
-      if (selectedBeast) {
-        return guardians.find((g) => g.dataset.beast === selectedBeast) || guardians[0];
-      }
+    function pickGuardianAtX(dropX) {
       const rect = stage.getBoundingClientRect();
       let best = guardians[0];
       let minDist = Infinity;
@@ -606,21 +1510,90 @@
       return best;
     }
 
-    function dropFruit(fruitKey, targetX) {
-      const meta = FRUIT_META[fruitKey];
-      if (!meta) return;
+    function updateAim(clientX) {
+      const rect = stage.getBoundingClientRect();
+      const x = Math.max(36, Math.min(rect.width - 36, clientX - rect.left));
+      stage.classList.add('aiming');
+      dropGuide.style.left = `${x}px`;
+      dropRing.style.left = `${x}px`;
+      const target = pickGuardianAtX(x);
+      guardians.forEach((g) => g.classList.toggle('target', g === target));
+    }
+
+    function clearAim() {
+      stage.classList.remove('aiming');
+      guardians.forEach((g) => g.classList.remove('target'));
+    }
+
+    function spawnBurst(x, y, isFavorite) {
+      if (reducedMotion) return;
+      const heartSvg = `<svg viewBox="0 0 16 16" width="15" height="15"><path d="M8 14s-5.5-3.4-5.5-7.4A3.1 3.1 0 0 1 8 4.6a3.1 3.1 0 0 1 5.5 2C13.5 10.6 8 14 8 14Z" fill="${isFavorite ? 'var(--gold)' : 'var(--cherry)'}"/></svg>`;
+      const petalSvg = `<svg viewBox="0 0 14 14" width="13" height="13"><ellipse cx="7" cy="7" rx="5.5" ry="3.2" fill="var(--blossom-deep)"/></svg>`;
+      const count = isFavorite ? 12 : 8;
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'burst';
+        el.innerHTML = i % 2 === 0 ? heartSvg : petalSvg;
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        stage.appendChild(el);
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+        const dist = (isFavorite ? 42 : 30) + Math.random() * 44;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 28;
+        const anim = el.animate([
+          { transform: 'translate(-50%, -50%) scale(0.45)', opacity: 1 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.12) rotate(${(Math.random() - 0.5) * 110}deg)`, opacity: 0 }
+        ], { duration: 780 + Math.random() * 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+        anim.onfinish = () => el.remove();
+      }
+    }
+
+    function showSpeech(guardian, text, isFav) {
+      guardian.querySelector('.speech-pop')?.remove();
+      const pop = document.createElement('span');
+      pop.className = isFav ? 'speech-pop fav' : 'speech-pop';
+      pop.textContent = text;
+      const idx = guardians.indexOf(guardian);
+      if (window.innerWidth < 620 && idx % 2 === 1) {
+        pop.style.bottom = 'calc(100% + 22px)';
+      }
+      guardian.appendChild(pop);
+      if (reducedMotion) {
+        setTimeout(() => pop.remove(), 1400);
+        return;
+      }
+      const isNarrow = window.innerWidth < 620;
+      const key = guardian.dataset.beast;
+      const tx = (isNarrow && (key === 'phoenix' || key === 'turtle')) ? '0px' : '-50%';
+      const anim = pop.animate([
+        { opacity: 0, transform: `translate(${tx}, 6px) scale(0.88)` },
+        { opacity: 1, transform: `translate(${tx}, 0) scale(1)`, offset: 0.18 },
+        { opacity: 1, transform: `translate(${tx}, -6px) scale(1)`, offset: 0.78 },
+        { opacity: 0, transform: `translate(${tx}, -18px) scale(0.94)` }
+      ], { duration: 1550, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+      anim.onfinish = () => pop.remove();
+    }
+
+    function dropFruit(fruitKey, targetX, forcedGuardian = null) {
+      if (!FRUIT_SVG[fruitKey]) return;
       const w = stage.clientWidth;
       const h = stage.clientHeight;
-      const x = Math.max(46, Math.min(w - 46, targetX != null ? targetX : (w * (0.18 + Math.random() * 0.64))));
-      const groundY = h - 62;
-      const guardian = pickGuardian(x);
+      const guardian = forcedGuardian || (selectedBeast
+        ? guardians.find((g) => g.dataset.beast === selectedBeast)
+        : pickGuardianAtX(targetX != null ? targetX : w * (0.16 + Math.random() * 0.68)));
+      const gRect = guardian.getBoundingClientRect();
+      const sRect = stage.getBoundingClientRect();
+      const gx = gRect.left - sRect.left + gRect.width / 2;
+      const x = Math.max(46, Math.min(w - 46, targetX != null ? targetX : gx));
+      const groundY = h - 76;
       const pctLeft = Math.max(10, Math.min(90, (x / w) * 100));
 
       const fruitEl = document.createElement('div');
       fruitEl.className = 'dropping-fruit';
-      fruitEl.innerHTML = meta.svg;
+      fruitEl.innerHTML = FRUIT_SVG[fruitKey];
       fruitEl.style.left = `${x}px`;
-      fruitEl.style.top = '18px';
+      fruitEl.style.top = '22px';
       stage.appendChild(fruitEl);
 
       const shadowEl = document.createElement('div');
@@ -628,22 +1601,30 @@
       shadowEl.style.left = `${x}px`;
       stage.appendChild(shadowEl);
 
+      guardian.style.left = `${pctLeft}%`;
+
       const finishFeed = () => {
         fruitEl.remove();
         shadowEl.remove();
-        guardian.classList.remove('happy');
-        void guardian.offsetWidth;
-        guardian.classList.add('happy');
-        spawnBurst(x, groundY - 24);
-        fedCount += 1;
-        localStorage.setItem('helio-treats-fed', String(fedCount));
-        renderCount();
-        const line = meta.lines[Math.floor(Math.random() * meta.lines.length)];
-        statusPill.textContent = `${BEAST_NAMES[guardian.dataset.beast]} ate your ${meta.label.toLowerCase()} — ${line}`;
-      };
+        const t = I18N[lang];
+        const info = BEAST_INFO[guardian.dataset.beast];
+        const isFav = info.fav === fruitKey;
+        const fruitLabel = t[FRUIT_KEY_MAP[fruitKey]];
 
-      // Move guardian over to catch it
-      guardian.style.left = `${pctLeft}%`;
+        guardian.classList.remove('happy', 'ecstatic');
+        void guardian.offsetWidth;
+        guardian.classList.add(isFav ? 'ecstatic' : 'happy');
+
+        spawnBurst(x, groundY - 22, isFav);
+        playChime(isFav);
+        const popMsg = isFav ? t.popFav(fruitLabel) : t.popNormal[Math.floor(Math.random() * t.popNormal.length)];
+        showSpeech(guardian, popMsg, isFav);
+
+        basket[fruitKey] += 1;
+        try { localStorage.setItem('helio-basket-counts', JSON.stringify(basket)); } catch {}
+        renderCounts();
+        statusPill.textContent = t.statusAte(info.name[lang], fruitLabel, isFav);
+      };
 
       if (reducedMotion) {
         finishFeed();
@@ -651,73 +1632,180 @@
       }
 
       const start = performance.now();
-      const duration = 680;
-      const gravity = 2.0 * (groundY - 18);
+      const duration = 640;
+      const dropDist = Math.max(60, groundY - 22);
       function tick(now) {
-        const t = Math.min(1, (now - start) / duration);
+        const p = Math.min(1, (now - start) / duration);
         let y;
-        if (t < 0.72) {
-          const u = t / 0.72;
-          y = 18 + 0.5 * gravity * u * u;
-          shadowEl.style.transform = `translateX(-50%) scale(${0.3 + 0.7 * u})`;
+        let squash = 'scale(1, 1)';
+        if (p < 0.72) {
+          const u = p / 0.72;
+          y = 22 + dropDist * u * u;
+          shadowEl.style.transform = `translateX(-50%) scale(${0.3 + 0.75 * u})`;
+          if (u > 0.85) squash = 'scale(0.92, 1.1)';
         } else {
-          const b = (t - 0.72) / 0.28;
-          y = groundY - Math.sin(b * Math.PI) * 28;
-          shadowEl.style.transform = `translateX(-50%) scale(${1 - Math.sin(b * Math.PI) * 0.25})`;
+          const b = (p - 0.72) / 0.28;
+          const arc = Math.sin(b * Math.PI);
+          y = groundY - arc * 26;
+          squash = b < 0.2 ? 'scale(1.18, 0.82)' : 'scale(1, 1)';
+          shadowEl.style.transform = `translateX(-50%) scale(${1.05 - arc * 0.28})`;
         }
         fruitEl.style.top = `${y}px`;
-        if (t < 1) {
-          requestAnimationFrame(tick);
-        } else {
-          finishFeed();
-        }
+        fruitEl.style.transform = `translate(-50%, -50%) ${squash}`;
+        if (p < 1) requestAnimationFrame(tick);
+        else finishFeed();
       }
       requestAnimationFrame(tick);
     }
 
-    // Button click drops onto chosen guardian or random spot
-    document.querySelectorAll('.fruit-btn').forEach((btn) => {
-      const fruitKey = btn.dataset.fruit;
-      btn.addEventListener('click', () => {
+    // Selecting a guardian
+    guardians.forEach((g) => {
+      g.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const key = g.dataset.beast;
+        selectedBeast = selectedBeast === key ? null : key;
+        guardians.forEach((x) => x.classList.toggle('selected', x.dataset.beast === selectedBeast));
+        const t = I18N[lang];
         if (selectedBeast) {
-          const g = guardians.find((x) => x.dataset.beast === selectedBeast);
-          const rect = stage.getBoundingClientRect();
-          const gr = g.getBoundingClientRect();
-          dropFruit(fruitKey, gr.left - rect.left + gr.width / 2);
+          const info = BEAST_INFO[selectedBeast];
+          const favLabel = t[FRUIT_KEY_MAP[info.fav]];
+          statusPill.textContent = t.statusWaiting(info.name[lang], favLabel);
+          g.classList.remove('happy');
+          void g.offsetWidth;
+          g.classList.add('happy');
         } else {
-          dropFruit(fruitKey, null);
+          statusPill.textContent = t.statusIdle;
         }
       });
-      btn.addEventListener('dragstart', (e) => {
-        e.dataTransfer.setData('text/plain', fruitKey);
-        e.dataTransfer.effectAllowed = 'copy';
+    });
+
+    // Click anywhere on the orchard sky to drop the currently active fruit there
+    stage.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'mouse' && !dragState) updateAim(e.clientX);
+    });
+    stage.addEventListener('pointerleave', () => {
+      if (!dragState) clearAim();
+    });
+    stage.addEventListener('click', (e) => {
+      if (e.target.closest('.guardian') || e.target.closest('.hud-right')) return;
+      const rect = stage.getBoundingClientRect();
+      dropFruit(activeFruit, e.clientX - rect.left, null);
+    });
+
+    // Pointer Events drag-and-drop (works on BOTH desktop mouse AND mobile touch!)
+    let dragState = null;
+    fruitButtons.forEach((btn) => {
+      const fruitKey = btn.dataset.fruit;
+
+      btn.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        setActiveFruit(fruitKey);
+        dragState = {
+          key: fruitKey,
+          startX: e.clientX,
+          startY: e.clientY,
+          dragging: false,
+          ghost: null
+        };
+      });
+
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          setActiveFruit(fruitKey);
+          const target = selectedBeast
+            ? guardians.find((g) => g.dataset.beast === selectedBeast)
+            : guardians.find((g) => BEAST_INFO[g.dataset.beast].fav === fruitKey);
+          dropFruit(fruitKey, null, target);
+        }
       });
     });
 
-    // Drag-and-drop onto the sanctuary stage
-    stage.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      e.dataTransfer.dropEffect = 'copy';
-      stage.classList.add('drag-over');
-    });
-    stage.addEventListener('dragleave', () => stage.classList.remove('drag-over'));
-    stage.addEventListener('drop', (e) => {
-      e.preventDefault();
-      stage.classList.remove('drag-over');
-      const fruitKey = e.dataTransfer.getData('text/plain') || 'cherry';
-      const rect = stage.getBoundingClientRect();
-      dropFruit(fruitKey, e.clientX - rect.left);
+    window.addEventListener('pointermove', (e) => {
+      if (!dragState) return;
+      const dx = e.clientX - dragState.startX;
+      const dy = e.clientY - dragState.startY;
+      if (!dragState.dragging && Math.hypot(dx, dy) > 8) {
+        dragState.dragging = true;
+        const ghost = document.createElement('div');
+        ghost.className = 'drag-ghost';
+        ghost.innerHTML = FRUIT_SVG[dragState.key];
+        document.body.appendChild(ghost);
+        dragState.ghost = ghost;
+      }
+      if (dragState.dragging && dragState.ghost) {
+        dragState.ghost.style.left = `${e.clientX}px`;
+        dragState.ghost.style.top = `${e.clientY}px`;
+        const sr = stage.getBoundingClientRect();
+        if (e.clientY >= sr.top - 24 && e.clientY <= sr.bottom + 12 && e.clientX >= sr.left && e.clientX <= sr.right) {
+          updateAim(e.clientX);
+        } else {
+          clearAim();
+        }
+      }
     });
 
-    // Copy link helper
+    window.addEventListener('pointerup', (e) => {
+      if (!dragState) return;
+      const state = dragState;
+      dragState = null;
+      if (state.ghost) state.ghost.remove();
+      clearAim();
+
+      if (state.dragging) {
+        const sr = stage.getBoundingClientRect();
+        if (e.clientY >= sr.top - 32 && e.clientY <= sr.bottom + 24 && e.clientX >= sr.left && e.clientX <= sr.right) {
+          dropFruit(state.key, e.clientX - sr.left, null);
+        }
+      } else {
+        // Simple tap: drop immediately onto chosen guardian or its favorite!
+        const target = selectedBeast
+          ? guardians.find((g) => g.dataset.beast === selectedBeast)
+          : guardians.find((g) => BEAST_INFO[g.dataset.beast].fav === state.key);
+        dropFruit(state.key, null, target);
+      }
+    });
+
+    window.addEventListener('pointercancel', () => {
+      if (dragState?.ghost) dragState.ghost.remove();
+      dragState = null;
+      clearAim();
+    });
+
+    // Feed all four at once
+    document.getElementById('feedAllBtn').addEventListener('click', () => {
+      const pairs = [
+        ['phoenix', 'cherry'],
+        ['dragon', 'peach'],
+        ['qilin', 'apple'],
+        ['turtle', 'lychee']
+      ];
+      pairs.forEach(([b, f], idx) => {
+        const g = guardians.find((x) => x.dataset.beast === b);
+        setTimeout(() => dropFruit(f, null, g), idx * 140);
+      });
+      setTimeout(() => { statusPill.textContent = I18N[lang].statusAll; }, 600);
+    });
+
+    // Copy thank-you link with consistent vocabulary feedback
     const copyLinkBtn = document.getElementById('copyLinkBtn');
-    const shareStatus = document.getElementById('shareStatus');
+    let copyTimer = null;
     copyLinkBtn.addEventListener('click', async () => {
+      const t = I18N[lang];
       try {
         await navigator.clipboard.writeText(location.href);
-        shareStatus.textContent = 'Link copied.';
+        document.getElementById('copyTitle').textContent = t.copiedTitle;
+        document.getElementById('copySub').textContent = t.copiedSub;
+        document.getElementById('copyBadge').textContent = t.copiedBadge;
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          const cur = I18N[lang];
+          document.getElementById('copyTitle').textContent = cur.copyTitle;
+          document.getElementById('copySub').textContent = cur.copySub;
+          document.getElementById('copyBadge').textContent = cur.copyBadge;
+        }, 2200);
       } catch {
-        shareStatus.textContent = location.href;
+        statusPill.textContent = location.href;
       }
     });
   </script>
