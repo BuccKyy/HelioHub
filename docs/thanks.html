@@ -519,11 +519,105 @@
       color: var(--paper);
       border-color: var(--ink);
     }
+    .guardian .g-sprite {
+      display: inline-block;
+      transition: transform 220ms ease;
+    }
+    .guardian.face-left .g-sprite {
+      transform: scaleX(-1);
+    }
+    .guardian.walking img {
+      animation: stroll 420ms ease-in-out infinite;
+    }
     .guardian.happy img {
       animation: chomp 540ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     .guardian.ecstatic img {
       animation: celebrate 760ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes stroll {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+
+    /* Sunbeams, drifting petals & supporter dedication crest inside the sky */
+    .sunbeam-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .sunbeam {
+      position: absolute;
+      top: -40px;
+      right: 18%;
+      width: 140px;
+      height: 140%;
+      background: linear-gradient(180deg, rgba(255, 246, 200, 0.22), rgba(255, 246, 200, 0));
+      transform: rotate(24deg);
+      transform-origin: top center;
+    }
+    :root[data-theme="dark"] .sunbeam {
+      background: linear-gradient(180deg, rgba(246, 233, 200, 0.08), rgba(246, 233, 200, 0));
+    }
+    .dedication {
+      position: absolute;
+      top: clamp(32px, 8vw, 56px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      pointer-events: none;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      max-width: 72%;
+      padding: 8px 18px 9px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--surface-raised) 82%, transparent);
+      border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      box-shadow: 0 8px 24px var(--shadow-soft);
+    }
+    .dedication-title {
+      font-family: var(--font-serif);
+      font-size: clamp(16px, 2.6vw, 22px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .dedication-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--cherry);
+      font-variant-numeric: tabular-nums;
+    }
+    .cherry-bowl {
+      position: absolute;
+      left: 50%;
+      bottom: 34px;
+      transform: translateX(-50%);
+      width: 58px;
+      height: 36px;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .drift-petal {
+      position: absolute;
+      width: 9px;
+      height: 5.5px;
+      border-radius: 50%;
+      background: var(--blossom);
+      opacity: 0.78;
+      pointer-events: none;
+      z-index: 3;
     }
     .g-label {
       font-size: 12px;
@@ -982,8 +1076,14 @@
           <span class="star" style="top:42%;left:52%;animation-delay:-2.8s"></span>
         </div>
         <div class="celestial" aria-hidden="true"></div>
+        <div class="sunbeam-wrap" aria-hidden="true"><div class="sunbeam"></div></div>
         <div class="cloud c1" aria-hidden="true"></div>
         <div class="cloud c2" aria-hidden="true"></div>
+
+        <div class="dedication" id="orchardDedication" aria-hidden="true">
+          <span class="dedication-title" id="dedicationTitle">Helio Hub Orchard</span>
+          <span class="dedication-sub" id="dedicationSub" hidden></span>
+        </div>
 
         <!-- Delicate botanical cherry branches framing upper corners -->
         <svg class="branch left" viewBox="0 0 220 110" aria-hidden="true">
@@ -1046,20 +1146,32 @@
         <div class="drop-guide" id="dropGuide" aria-hidden="true"></div>
         <div class="drop-ring" id="dropRing" aria-hidden="true"></div>
 
+        <!-- Miniature porcelain bowl of glossy cherries on the meadow -->
+        <svg class="cherry-bowl" viewBox="0 0 60 36" aria-hidden="true">
+          <ellipse cx="30" cy="31" rx="22" ry="4" fill="var(--shadow)" opacity="0.55"/>
+          <circle cx="22" cy="14" r="6" fill="var(--cherry)"/>
+          <circle cx="31" cy="11" r="6.5" fill="var(--cherry)"/>
+          <circle cx="38" cy="15" r="5.5" fill="var(--cherry)"/>
+          <circle cx="20" cy="12" r="1.6" fill="var(--cherry-ink)" opacity="0.6"/>
+          <circle cx="29" cy="9" r="1.7" fill="var(--cherry-ink)" opacity="0.6"/>
+          <path d="M10 17 Q14 31 30 31 Q46 31 50 17 Z" fill="var(--surface-raised)" stroke="var(--line)" stroke-width="1"/>
+          <path d="M13 21 Q30 24 47 21" stroke="var(--cherry)" stroke-width="1.6" fill="none"/>
+        </svg>
+
         <button class="guardian" type="button" data-beast="phoenix" style="left: 16%;" aria-label="Phoenix guardian">
-          <img src="images/phoenix.svg" alt="Phoenix pixel guardian">
+          <span class="g-sprite"><img src="images/phoenix.svg" alt="Phoenix pixel guardian"></span>
           <span class="g-label">Phoenix</span>
         </button>
         <button class="guardian" type="button" data-beast="dragon" style="left: 39%;" aria-label="Dragon guardian">
-          <img src="images/dragon.svg" alt="Dragon pixel guardian">
+          <span class="g-sprite"><img src="images/dragon.svg" alt="Dragon pixel guardian"></span>
           <span class="g-label">Dragon</span>
         </button>
         <button class="guardian" type="button" data-beast="qilin" style="left: 62%;" aria-label="Qilin guardian">
-          <img src="images/qilin.svg" alt="Qilin pixel guardian">
+          <span class="g-sprite"><img src="images/qilin.svg" alt="Qilin pixel guardian"></span>
           <span class="g-label">Qilin</span>
         </button>
         <button class="guardian" type="button" data-beast="turtle" style="left: 84%;" aria-label="Turtle guardian">
-          <img src="images/turtle.svg" alt="Turtle pixel guardian">
+          <span class="g-sprite"><img src="images/turtle.svg" alt="Turtle pixel guardian"></span>
           <span class="g-label">Turtle</span>
         </button>
       </div>
@@ -1436,6 +1548,20 @@
 
       document.getElementById('greeting').textContent = rawName ? t.namedGreeting(rawName) : t.defaultGreeting;
       document.getElementById('heroCopy').textContent = t.heroCopy;
+      const dedTitle = document.getElementById('dedicationTitle');
+      const dedSub = document.getElementById('dedicationSub');
+      if (rawName) {
+        dedTitle.textContent = lang === 'vi' ? `Dành tặng ${rawName}` : `With thanks to ${rawName}`;
+        if (formattedAmount) {
+          dedSub.textContent = lang === 'vi' ? `Ủng hộ $${formattedAmount}` : `$${formattedAmount} supporter gift`;
+          dedSub.hidden = false;
+        } else {
+          dedSub.hidden = true;
+        }
+      } else {
+        dedTitle.textContent = lang === 'vi' ? 'Vườn anh đào Helio Hub' : 'Helio Hub Orchard';
+        dedSub.hidden = true;
+      }
       const amountNote = document.getElementById('amountNote');
       if (formattedAmount) {
         document.getElementById('amountText').textContent = t.amountText(formattedAmount);
@@ -1575,13 +1701,40 @@
       anim.onfinish = () => pop.remove();
     }
 
-    function dropFruit(fruitKey, targetX, forcedGuardian = null) {
+    // Track per-guardian wandering state so they stroll organically and chase falling cherries
+    const beastState = new Map();
+    guardians.forEach((g) => {
+      const startLeft = parseFloat(g.style.left) || 50;
+      beastState.set(g.dataset.beast, { left: startLeft, busyUntil: 0, walkTimer: null });
+    });
+
+    function moveGuardianTo(guardian, targetPct, durationMs = 1400) {
+      const st = beastState.get(guardian.dataset.beast);
+      if (!st) return;
+      const clamped = Math.max(10, Math.min(90, targetPct));
+      const goingLeft = clamped < st.left - 0.6;
+      const goingRight = clamped > st.left + 0.6;
+      if (goingLeft) guardian.classList.add('face-left');
+      else if (goingRight) guardian.classList.remove('face-left');
+
+      guardian.style.transition = `left ${durationMs}ms cubic-bezier(0.32, 0.72, 0.32, 1)`;
+      guardian.style.left = `${clamped}%`;
+      st.left = clamped;
+
+      if (!reducedMotion && (goingLeft || goingRight)) {
+        guardian.classList.add('walking');
+        clearTimeout(st.walkTimer);
+        st.walkTimer = setTimeout(() => guardian.classList.remove('walking'), durationMs);
+      }
+    }
+
+    function dropFruit(fruitKey, targetX, forcedGuardian = null, isWild = false) {
       if (!FRUIT_SVG[fruitKey]) return;
       const w = stage.clientWidth;
       const h = stage.clientHeight;
-      const guardian = forcedGuardian || (selectedBeast
+      const guardian = forcedGuardian || (selectedBeast && !isWild
         ? guardians.find((g) => g.dataset.beast === selectedBeast)
-        : pickGuardianAtX(targetX != null ? targetX : w * (0.16 + Math.random() * 0.68)));
+        : pickGuardianAtX(targetX != null ? targetX : w * (0.12 + Math.random() * 0.76)));
       const gRect = guardian.getBoundingClientRect();
       const sRect = stage.getBoundingClientRect();
       const gx = gRect.left - sRect.left + gRect.width / 2;
@@ -1593,7 +1746,7 @@
       fruitEl.className = 'dropping-fruit';
       fruitEl.innerHTML = FRUIT_SVG[fruitKey];
       fruitEl.style.left = `${x}px`;
-      fruitEl.style.top = '22px';
+      fruitEl.style.top = isWild ? '66px' : '22px';
       stage.appendChild(fruitEl);
 
       const shadowEl = document.createElement('div');
@@ -1601,7 +1754,9 @@
       shadowEl.style.left = `${x}px`;
       stage.appendChild(shadowEl);
 
-      guardian.style.left = `${pctLeft}%`;
+      const bState = beastState.get(guardian.dataset.beast);
+      if (bState) bState.busyUntil = performance.now() + (isWild ? 2200 : 2800);
+      moveGuardianTo(guardian, pctLeft, isWild ? 720 : 480);
 
       const finishFeed = () => {
         fruitEl.remove();
@@ -1611,19 +1766,31 @@
         const isFav = info.fav === fruitKey;
         const fruitLabel = t[FRUIT_KEY_MAP[fruitKey]];
 
-        guardian.classList.remove('happy', 'ecstatic');
+        guardian.classList.remove('walking', 'happy', 'ecstatic');
         void guardian.offsetWidth;
         guardian.classList.add(isFav ? 'ecstatic' : 'happy');
 
         spawnBurst(x, groundY - 22, isFav);
-        playChime(isFav);
-        const popMsg = isFav ? t.popFav(fruitLabel) : t.popNormal[Math.floor(Math.random() * t.popNormal.length)];
+        if (!isWild) playChime(isFav);
+
+        let popMsg;
+        if (rawName && (isWild || Math.random() < 0.45)) {
+          popMsg = lang === 'vi' ? `Cảm ơn ${rawName}!` : `For ${rawName}!`;
+        } else {
+          popMsg = isFav ? t.popFav(fruitLabel) : t.popNormal[Math.floor(Math.random() * t.popNormal.length)];
+        }
         showSpeech(guardian, popMsg, isFav);
 
-        basket[fruitKey] += 1;
-        try { localStorage.setItem('helio-basket-counts', JSON.stringify(basket)); } catch {}
-        renderCounts();
-        statusPill.textContent = t.statusAte(info.name[lang], fruitLabel, isFav);
+        if (!isWild) {
+          basket[fruitKey] += 1;
+          try { localStorage.setItem('helio-basket-counts', JSON.stringify(basket)); } catch {}
+          renderCounts();
+          statusPill.textContent = t.statusAte(info.name[lang], fruitLabel, isFav);
+        } else {
+          statusPill.textContent = rawName
+            ? (lang === 'vi' ? `${info.name[lang]} vừa nhặt ${fruitLabel.toLowerCase()} gửi tặng ${rawName}.` : `${info.name[lang]} caught a falling ${fruitLabel.toLowerCase()} for ${rawName}.`)
+            : (lang === 'vi' ? `${info.name[lang]} vừa nhặt một quả ${fruitLabel.toLowerCase()} trong vườn.` : `${info.name[lang]} caught a wild ${fruitLabel.toLowerCase()} in the orchard.`);
+        }
       };
 
       if (reducedMotion) {
@@ -1632,15 +1799,16 @@
       }
 
       const start = performance.now();
-      const duration = 640;
-      const dropDist = Math.max(60, groundY - 22);
+      const startY = isWild ? 66 : 22;
+      const duration = isWild ? 860 : 640;
+      const dropDist = Math.max(60, groundY - startY);
       function tick(now) {
         const p = Math.min(1, (now - start) / duration);
         let y;
         let squash = 'scale(1, 1)';
         if (p < 0.72) {
           const u = p / 0.72;
-          y = 22 + dropDist * u * u;
+          y = startY + dropDist * u * u;
           shadowEl.style.transform = `translateX(-50%) scale(${0.3 + 0.75 * u})`;
           if (u > 0.85) squash = 'scale(0.92, 1.1)';
         } else {
@@ -1656,6 +1824,82 @@
         else finishFeed();
       }
       requestAnimationFrame(tick);
+    }
+
+    // Autonomous random orchard wandering + wild falling cherries
+    if (!reducedMotion) {
+      // Gentle drifting cherry petals across the orchard
+      for (let i = 0; i < 10; i++) {
+        const petal = document.createElement('span');
+        petal.className = 'drift-petal';
+        const leftPct = Math.random() * 100;
+        petal.style.left = `${leftPct}%`;
+        petal.style.top = '-12px';
+        stage.appendChild(petal);
+        const dur = 5800 + Math.random() * 4400;
+        const drift = (Math.random() - 0.5) * 90;
+        petal.animate([
+          { transform: `translate(0, 0) rotate(0deg)`, opacity: 0 },
+          { opacity: 0.78, offset: 0.14 },
+          { opacity: 0.72, offset: 0.82 },
+          { transform: `translate(${drift}px, ${stage.clientHeight + 24}px) rotate(${180 + Math.random() * 180}deg)`, opacity: 0 }
+        ], { duration: dur, delay: -Math.random() * dur, iterations: Infinity, easing: 'linear' });
+      }
+
+      // Independent random strolling for each guardian (with soft spacing so labels stay readable)
+      const pickClearSpot = (selfKey) => {
+        const minGap = window.innerWidth < 620 ? 18 : 13;
+        for (let attempt = 0; attempt < 14; attempt++) {
+          const candidate = 10 + Math.random() * 80;
+          let clear = true;
+          for (const [k, st] of beastState.entries()) {
+            if (k !== selfKey && Math.abs(st.left - candidate) < minGap) {
+              clear = false;
+              break;
+            }
+          }
+          if (clear) return candidate;
+        }
+        return 10 + Math.random() * 80;
+      };
+
+      guardians.forEach((g, idx) => {
+        const scheduleRoam = (initial = false) => {
+          const delay = initial ? (450 + idx * 320) : (1800 + Math.random() * 2200);
+          setTimeout(() => {
+            const st = beastState.get(g.dataset.beast);
+            if (st && performance.now() > st.busyUntil && selectedBeast !== g.dataset.beast) {
+              const target = pickClearSpot(g.dataset.beast);
+              moveGuardianTo(g, target, 1250 + Math.random() * 950);
+            }
+            scheduleRoam(false);
+          }, delay);
+        };
+        scheduleRoam(true);
+      });
+
+      // Occasional wild cherry falling from the branches for a random idle guardian to chase
+      const WILD_POOL = ['cherry', 'cherry', 'cherry', 'peach', 'apple', 'lychee'];
+      const scheduleWildDrop = (initial = false) => {
+        const delay = initial ? 950 : (2800 + Math.random() * 2200);
+        setTimeout(() => {
+          if (!document.hidden && !dragState) {
+            const pick = WILD_POOL[Math.floor(Math.random() * WILD_POOL.length)];
+            const w = stage.clientWidth || 700;
+            const dropX = w * (0.14 + Math.random() * 0.72);
+            const idle = guardians.filter((g) => {
+              const st = beastState.get(g.dataset.beast);
+              return st && performance.now() > st.busyUntil;
+            });
+            const chaser = idle.length
+              ? idle[Math.floor(Math.random() * idle.length)]
+              : guardians[Math.floor(Math.random() * guardians.length)];
+            dropFruit(pick, dropX, chaser, true);
+          }
+          scheduleWildDrop(false);
+        }, delay);
+      };
+      scheduleWildDrop(true);
     }
 
     // Selecting a guardian
