@@ -8,7 +8,6 @@ struct PlayerHeader: View {
     let maxHR: Int
     @Environment(LiveHeartMonitor.self) private var live
     @AppStorage("playerName") private var playerName = ""
-    @AppStorage("playerBuild") private var playerBuild = "Basketball Build"
     @AppStorage("avatarRevision") private var avatarRevision = 0
 
     static var avatarURL: URL { URL.applicationSupportDirectory.appending(path: "avatar.jpg") }
@@ -23,132 +22,34 @@ struct PlayerHeader: View {
     }
 
     var body: some View {
-        VStack(spacing: 14) {
-            HStack(spacing: 14) {
-                Avatar(level: level, bpm: pulse, maxHR: maxHR, revision: avatarRevision)
-                VStack(alignment: .leading, spacing: 3) {
-                    HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        Text(playerName.isEmpty ? "HELIO" : playerName).font(.heading(.title3, weight: .bold))
-                        Text("LV \(level)").monospacedDigit()
-                    }
-                    Text(playerBuild.isEmpty ? "Basketball Build" : playerBuild).foregroundStyle(Theme.muted)
-                }
-                Spacer(minLength: 4)
-                VStack(alignment: .trailing, spacing: 4) {
-                    Label {
-                        Text(PlayerStats.status(recovery: recovery)).fontWeight(.semibold)
-                    } icon: {
-                        Rectangle().fill(statusColor).frame(width: 8, height: 8)
-                    }
-                    if isMock {
-                        Text("MẪU")
-                            .font(.system(size: 11, weight: .bold).monospacedDigit())
-                            .foregroundStyle(Color(hex: 0x181613))
-                            .padding(.horizontal, 6).padding(.vertical, 2)
-                            .background(Color(hex: 0xFCEB78))
-                            .overlay { Rectangle().strokeBorder(Color(hex: 0x181613).opacity(0.8), lineWidth: 0.8) }
-                            .rotationEffect(.degrees(-1.5))
-                    }
-                }
-                NavigationLink { SettingsView() } label: {
-                    Image(systemName: "gearshape").font(.body).foregroundStyle(Theme.ink).frame(width: 44, height: 44).contentShape(.rect)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Cài đặt")
-                .padding(.trailing, -10)
+        HStack(spacing: 14) {
+            Avatar(level: level, bpm: pulse, maxHR: maxHR, revision: avatarRevision)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(playerName.isEmpty ? "HELIO" : playerName).font(.heading(.title3, weight: .bold))
+                Text(isToday ? String(localized: "Hôm nay") : String(localized: "Tổng quan ngày"))
+                    .foregroundStyle(Theme.muted)
             }
-            .font(.footnote)
-            .lineLimit(1)
-            ExpBar(report: report)
+            Spacer(minLength: 4)
+            VStack(alignment: .trailing, spacing: 4) {
+                Label {
+                    Text(PlayerStats.status(recovery: recovery)).fontWeight(.semibold)
+                } icon: {
+                    Rectangle().fill(statusColor).frame(width: 8, height: 8)
+                }
+                if isMock {
+                    Text("MẪU")
+                        .font(.caption2.weight(.bold).monospacedDigit())
+                        .foregroundStyle(Color(hex: 0x181613))
+                        .padding(.horizontal, 6).padding(.vertical, 2)
+                        .background(Color(hex: 0xFCEB78))
+                        .overlay { Rectangle().strokeBorder(Color(hex: 0x181613).opacity(0.8), lineWidth: 0.8) }
+                        .rotationEffect(.degrees(-1.5))
+                }
+            }
         }
+        .font(.footnote)
+        .lineLimit(1)
         .padding(.top, 8)
-    }
-}
-
-/// Bốn nguồn EXP cộng lần lượt; dòng chữ bên dưới gọi tên nguồn đang cộng.
-private struct ExpBar: View {
-    let report: DayReport?
-    @State private var parts: [Int] = [0, 0, 0, 0]
-    @State private var adding: Int?
-    @State private var showsBreakdown = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    private static let sources: [(source: PlayerStats.Source, label: String, color: Color)] = [
-        (.recovery, Beast.phoenix.stat, Theme.recovery), (.sleep, Beast.turtle.stat, Theme.sleep),
-        (.strain, "Vận động", Theme.strain), (.workout, String(localized: "Buổi tập"), Theme.amber),
-    ]
-    private var target: [Int] { Self.sources.map { s in report.map { PlayerStats.exp(from: s.source, in: $0) } ?? 0 } }
-    private var total: Int { parts.reduce(0, +) }
-
-    var body: some View {
-        VStack(spacing: 5) {
-            GeometryReader { geo in
-                Rectangle().fill(Theme.track)
-                HStack(spacing: 1) {
-                    ForEach(Self.sources.indices, id: \.self) { i in
-                        if parts[i] > 0 {
-                            Rectangle().fill(Self.sources[i].color)
-                                .frame(width: max(2, geo.size.width * Double(parts[i]) / Double(PlayerStats.dailyGoal) - 1))
-                                .brightness(adding == i ? 0.2 : 0)
-                        }
-                    }
-                }
-            }
-            .frame(height: 8)
-            HStack {
-                if let adding {
-                    Text("+\(target[adding]) \(Self.sources[adding].label)")
-                        .fontWeight(.bold).foregroundStyle(Self.sources[adding].color)
-                        .id(adding)
-                        .transition(.push(from: .bottom).combined(with: .opacity))
-                } else {
-                    Text("EXP trong ngày").foregroundStyle(Theme.muted).transition(.opacity)
-                }
-                Spacer()
-                HStack(spacing: 0) {
-                    RollingNumber(value: Double(total))
-                    Text(" / \(PlayerStats.dailyGoal)")
-                }
-                .monospacedDigit()
-            }
-            .font(.caption)
-            .clipped()
-            if showsBreakdown {
-                HStack(spacing: 10) {
-                    ForEach(Self.sources.indices, id: \.self) { i in
-                        HStack(spacing: 4) {
-                            Rectangle().fill(Self.sources[i].color).frame(width: 6, height: 6)
-                            Text("\(Self.sources[i].label) +\(target[i])")
-                        }
-                    }
-                }
-                .font(.caption2.monospacedDigit()).foregroundStyle(Theme.muted)
-                .lineLimit(1).minimumScaleFactor(0.75)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .transition(.opacity)
-            }
-        }
-        .contentShape(.rect)
-        .onTapGesture { withAnimation(.easeOut(duration: 0.2)) { showsBreakdown.toggle() } }
-        .task(id: StageKey(visible: true, day: report?.day ?? .distantPast, values: target.map(Double.init))) { await play() }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("EXP trong ngày \(target.reduce(0, +)) trên \(PlayerStats.dailyGoal)")
-        .accessibilityHint("Chạm để xem chi tiết từng nguồn EXP")
-        .accessibilityAddTraits(.isButton)
-    }
-
-    private func play() async {
-        let target = target
-        guard !reduceMotion else { parts = target; return }
-        withAnimation(.easeIn(duration: 0.2)) { (parts, adding) = ([0, 0, 0, 0], nil) }
-        do {
-            try await Task.sleep(for: .seconds(0.3))
-            for i in target.indices where target[i] > 0 {
-                withAnimation(.spring(duration: 0.55, bounce: 0.2)) { (parts[i], adding) = (target[i], i) }
-                try await Task.sleep(for: .seconds(0.65))
-            }
-            withAnimation(Motion.settle) { adding = nil }
-        } catch {}  // đổi ngày giữa chừng: lần chạy mới sẽ đặt lại từ đầu
     }
 }
 
@@ -177,8 +78,7 @@ private struct Avatar: View {
         .clipped()
         .doubleFrame()
         .background { aura }
-        .accessibilityElement()
-        .accessibilityLabel("Cấp độ \(level)")
+        .accessibilityHidden(true)
     }
 
     /// Khung lan ra theo BPM gần nhất.

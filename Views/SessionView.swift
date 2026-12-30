@@ -284,7 +284,7 @@ private struct Readout: View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
-                    Text("\(Int(bpm.rounded()))").font(.system(size: 44, weight: .bold)).foregroundStyle(Motion.zoneColor(bpm, maxHR: maxHR))
+                    Text("\(Int(bpm.rounded()))").font(.largeTitle.weight(.bold)).foregroundStyle(Motion.zoneColor(bpm, maxHR: maxHR))
                     Text("bpm").font(.subheadline)
                 }
                 Text(zone == 0 ? "Dưới vùng 1" : "Vùng \(zone)").font(.subheadline.weight(.semibold))

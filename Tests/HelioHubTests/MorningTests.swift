@@ -2,6 +2,13 @@ import XCTest
 @testable import HelioHub
 
 final class MorningTests: XCTestCase {
+    /// Ảnh mặc định không được lộ số đo.
+    func testMoodHasNoNumbers() {
+        for reason in [MorningNote.Reason.tired, .shortSleep, .fastHeart, .ready, .steady] {
+            XCTAssertNil(reason.mood.rangeOfCharacter(from: .decimalDigits), reason.rawValue)
+        }
+    }
+
     private func reason(_ recovery: Double?, asleep: Double? = nil, usual: Double? = nil, resting: Double? = nil, base: Double? = nil) -> MorningNote.Reason? {
         MorningNote(recovery: recovery, asleep: asleep, usualSleep: usual, resting: resting, restingBase: base)?.reason
     }

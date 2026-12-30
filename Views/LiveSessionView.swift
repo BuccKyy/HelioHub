@@ -79,7 +79,7 @@ struct LiveSessionView: View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
                 GlyphScrambleText(bpm != nil ? "LIVE HUD // BLE 1HZ" : "LIVE HUD // WAITING")
-                    .font(.system(size: 11, weight: .bold).monospacedDigit())
+                    .font(.caption2.weight(.bold).monospacedDigit())
                     .foregroundStyle(bpm != nil ? Theme.recovery : Theme.amber)
                 Text("Tập trực tiếp · Bicep Telemetry").font(.heading(.title3, weight: .bold))
             }
@@ -142,9 +142,9 @@ struct LiveSessionView: View {
         let recent = live.samples.filter { $0.date >= cutoff }
         return VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("SÓNG 60 GIÂY GẦN NHẤT").font(.system(size: 11, weight: .bold).monospacedDigit()).foregroundStyle(Theme.muted)
+                Text("SÓNG 60 GIÂY GẦN NHẤT").font(.caption2.weight(.bold).monospacedDigit()).foregroundStyle(Theme.muted)
                 Spacer()
-                Text("\(recent.count) mẫu").font(.system(size: 11).monospacedDigit()).foregroundStyle(Theme.muted)
+                Text("\(recent.count) mẫu").font(.caption2.monospacedDigit()).foregroundStyle(Theme.muted)
             }
             if recent.count >= 2 {
                 let bpms = recent.map(\.bpm)
@@ -184,7 +184,7 @@ struct LiveSessionView: View {
     private func hrrCard(bpm: Double?, elapsed: Double, remain: Double) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text("ĐO HẠ NHỊP 1 PHÚT (HRR-1M)").font(.system(size: 11, weight: .bold).monospacedDigit()).foregroundStyle(Theme.amber)
+                Text("ĐO HẠ NHỊP 1 PHÚT (HRR-1M)").font(.caption2.weight(.bold).monospacedDigit()).foregroundStyle(Theme.amber)
                 Spacer()
                 if hrrStartAt != nil {
                     Text("\(Int(ceil(remain)))s").font(.system(.subheadline, weight: .bold).monospacedDigit()).foregroundStyle(Theme.amber)
@@ -238,7 +238,7 @@ struct LiveSessionView: View {
     private var zonesCard: some View {
         let peak = max(10.0, zoneSeconds.max() ?? 10.0)
         return VStack(alignment: .leading, spacing: 10) {
-            Text("TÍCH LŨY 5 VÙNG TRONG PHIÊN").font(.system(size: 11, weight: .bold).monospacedDigit()).foregroundStyle(Theme.muted)
+            Text("TÍCH LŨY 5 VÙNG TRONG PHIÊN").font(.caption2.weight(.bold).monospacedDigit()).foregroundStyle(Theme.muted)
             ForEach(Scoring.zones.indices, id: \.self) { i in
                 let sec = zoneSeconds[i]
                 let color = Motion.zoneColor(Scoring.zones[i].pct * Double(maxHR), maxHR: maxHR)

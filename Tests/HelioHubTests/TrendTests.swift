@@ -97,6 +97,13 @@ final class TrendTests: XCTestCase {
         XCTAssertEqual(ids([.journal]).count, 6)
         let noon = Reminders.items([.journal], bed: nil, hasLoggedToday: true, expiry: nil, now: today.addingTimeInterval(12 * 3600), calendar: calendar)
         XCTAssertEqual(noon.count, 6, "Hôm nay ghi rồi thì không nhắc nữa")
+        func mornings(_ hour: Double, cared: Bool = false) -> [Date] {
+            Reminders.items([.morning], bed: nil, hasLoggedToday: false, expiry: nil, morning: 6 * 60 + 30, hasCared: cared, now: today.addingTimeInterval(hour * 3600), calendar: calendar).map(\.date)
+        }
+        XCTAssertEqual(mornings(5).first, today.addingTimeInterval(6.5 * 3600))
+        XCTAssertEqual(mornings(5).count, 7)
+        XCTAssertEqual(mornings(7).count, 6, "giờ nhắc hôm nay đã qua")
+        XCTAssertEqual(mornings(5, cared: true).count, 6, "việc hôm nay làm rồi thì thôi nhắc")
         XCTAssertEqual(ids([.expiry], expiry: now.addingTimeInterval(10 * 3600)).map(\.id), ["expiry3"])
     }
 

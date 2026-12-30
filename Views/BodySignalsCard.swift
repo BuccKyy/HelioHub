@@ -20,10 +20,6 @@ struct BodySignalsCard: View {
             }
             VStack(spacing: 10) { ForEach(signals.signals, id: \.kind) { row($0) } }
             if signals.state != .alert, let note { EmptyHint(text: note) }
-            HStack {
-                Spacer()
-                LabButton(signal: .night)
-            }
         }
         .accessibilityElement(children: .contain)
     }

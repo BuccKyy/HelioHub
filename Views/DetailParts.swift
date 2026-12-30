@@ -6,8 +6,6 @@ import SwiftUI
 struct Block<Content: View>: View {
     let title: String
     var note: String?
-    /// Có thì hiện nút mở tín hiệu này ra cả màn hình.
-    var lab: LabSignal?
     @ViewBuilder let content: Content
 
     var body: some View {
@@ -17,7 +15,6 @@ struct Block<Content: View>: View {
                 HStack {
                     Text(title).font(.heading(.title3, weight: .bold)).accessibilityAddTraits(.isHeader)
                     Spacer(minLength: 8)
-                    if let lab { LabButton(signal: lab) }
                 }
                 if let note {
                     Text(note).font(.footnote).monospacedDigit().foregroundStyle(Theme.muted)

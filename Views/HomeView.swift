@@ -8,12 +8,14 @@ struct HomeView: View {
     @AppStorage("wearableDevice") private var wearableDevice = WearableDevice.helioStrap
     @AppStorage(Onboarding.key) private var needsOnboarding = false
     @State private var isSharing = false
-    @State private var isBreathing = false
+    @State private var showsTraining = false
     @State private var court: WorkoutEntry?
 
     var body: some View {
         NavigationStack {
-            content.toolbar(.hidden, for: .navigationBar)
+            content
+                .toolbar(.hidden, for: .navigationBar)
+                .navigationDestination(isPresented: $showsTraining) { TrainingView(embedded: true) }
         }
     }
 
@@ -67,7 +69,7 @@ struct HomeView: View {
         .scrollIndicators(.hidden)
         .coversStatusBar()
         .refreshable { await model.refresh() }
-        .overlay(alignment: .bottom) { ZStack(alignment: .bottom) { NewWorkoutToast(onOpen: { onOpen(.training) }); RecordToast() }.padding(.bottom, 14) }
+        .overlay(alignment: .bottom) { ZStack(alignment: .bottom) { NewWorkoutToast(onOpen: { showsTraining = true }); RecordToast() }.padding(.bottom, 14) }
         .background { Theme.background }
     }
 
@@ -75,15 +77,13 @@ struct HomeView: View {
         HStack(spacing: 8) {
             Button { isSharing = true } label: { action(String(localized: "Chia sẻ"), "square.and.arrow.up") }
             NavigationLink { RecordsView() } label: { action(String(localized: "Kỷ lục"), "trophy") }
-            Button { isBreathing = true } label: { action(String(localized: "Thở"), "square") }
             // Buổi mới nhất có đủ nhịp tim để chiếu.
             if showsBeasts, let last = report.workouts.last(where: { CourtView(workout: $0, report: report, maxHR: model.maxHR) != nil }) {
                 Button { court = last } label: { action("3D", "play.fill") }
             }
         }
         .buttonStyle(.plain)
-        .sheet(isPresented: $isSharing) { ShareSheet(report: report) }
-        .fullScreenCover(isPresented: $isBreathing) { BoxBreathingView() }
+        .sheet(isPresented: $isSharing) { ShareSheet(report: report, note: model.isToday ? model.morningNote : nil) }
         .fullScreenCover(item: $court) { CourtView(workout: $0, report: report, maxHR: model.maxHR) }
     }
 
@@ -116,9 +116,12 @@ struct HomeView: View {
             HStack(alignment: .top, spacing: 10) {
                 TopicTile(title: String(localized: "Ngủ"), icon: "moon.stars.fill", color: Theme.sleep, value: report.sleep.map { Format.hoursMinutes($0.asleepMinutes) }, unit: String(localized: "giờ"), word: report.sleepVerdict ?? String(localized: "Chưa có đêm này")) { onOpen(.sleep) }
                 TopicTile(title: String(localized: "Tim"), icon: "heart.fill", color: Theme.heart, value: Format.number(report.daily.restingHR), unit: "bpm", word: report.restingVerdict) { onOpen(.heart) }
-                TopicTile(title: String(localized: "Tập"), icon: "figure.run", color: Theme.strain, value: Format.number(report.scores.strain), unit: "/100", word: report.workouts.isEmpty ? String(localized: "Chưa có buổi tập") : String(localized: "\(report.workouts.count) buổi tập")) { onOpen(.training) }
+                TopicTile(title: String(localized: "Tập"), icon: "figure.run", color: Theme.strain, value: Format.number(report.scores.strain), unit: "/100", word: report.workouts.isEmpty ? String(localized: "Chưa có buổi tập") : String(localized: "\(report.workouts.count) buổi tập")) { showsTraining = true }
             }
             .fixedSize(horizontal: false, vertical: true)
+            if showsBeasts {
+                EvolutionCard()
+            }
             if model.isToday {
                 if let plan = model.plan { TodayPlanRow(plan: plan, strain: report.scores.strain) }
                 QuickLog(onOpenJournal: { onOpen(.journal) })
@@ -129,11 +132,6 @@ struct HomeView: View {
             actions(report)
             if let warmup = warmupProgress {
                 warmupBanner(warmup)
-            }
-            if showsBeasts {
-                NavigationLink { EvolutionView() } label: { EvolutionCard() }
-                    .buttonStyle(.plain)
-                    .accessibilityHint("Mở trang tiến hóa")
             }
         }
         .animation(Motion.buff, value: report.id)
@@ -165,7 +163,7 @@ struct HomeView: View {
                     HStack(spacing: 8) {
                         Text("Hồi phục \(min(w.nights, w.recoveryNeed))/\(w.recoveryNeed)")
                         Text("·").opacity(0.55)
-                        Text("SRI \(min(w.nights, w.sriNeed))/\(w.sriNeed)")
+                        Text("Đều giấc \(min(w.nights, w.sriNeed))/\(w.sriNeed)")
                         Text("·").opacity(0.55)
                         Text("Nền \(w.nights)/\(w.bodyNeed)")
                     }
@@ -176,7 +174,7 @@ struct HomeView: View {
     }
 }
 
-/// +EXP khi lần đồng bộ này có buổi tập mới.
+/// Thông báo ngắn khi lần đồng bộ này có buổi tập mới.
 private struct NewWorkoutToast: View {
     let onOpen: () -> Void
     @Environment(DashboardViewModel.self) private var model
@@ -193,8 +191,8 @@ private struct NewWorkoutToast: View {
                     Image(systemName: workout.kind.icon).font(.heading(.title3)).foregroundStyle(Theme.amber)
                         .symbolEffect(.bounce, value: workout.id)
                     Text(workout.kind.label).fontWeight(.semibold)
-                    Text("+\(workout.exp) EXP")
-                        .font(.heading(.title3, weight: .heavy).monospacedDigit())
+                    Text("Buổi mới")
+                        .font(.heading(.footnote, weight: .bold))
                         .foregroundStyle(Theme.amber)
                     Text("Xem lại").font(.footnote).underline()
                 }

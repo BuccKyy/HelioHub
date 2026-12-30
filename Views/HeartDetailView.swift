@@ -60,7 +60,7 @@ struct HeartDetailView: View {
     private func dayChart(_ report: DayReport, _ heart: HeartSummary) -> some View {
         let mark = picked.flatMap { x in report.pulse.min { abs($0.hour - x) < abs($1.hour - x) } }
         let note = mark.map { String(localized: "\(Format.clock(hour: $0.hour)), \(Int($0.bpm.rounded())) bpm, \(share($0.bpm)) nhịp tối đa") }
-        return Block(title: String(localized: "Diễn biến trong ngày"), note: note ?? String(localized: "Dải cam là buổi tập. Chạm giữ để đọc từng thời điểm."), lab: .heart) {
+        return Block(title: String(localized: "Diễn biến trong ngày"), note: note ?? String(localized: "Dải cam là buổi tập. Chạm giữ để đọc từng thời điểm.")) {
             Chart {
                 ForEach(report.workouts) { w in
                     RectangleMark(xStart: .value("Bắt đầu", hour(w.start, report)), xEnd: .value("Kết thúc", hour(w.end, report)))
@@ -181,7 +181,6 @@ struct HeartDetailView: View {
                 if !peerWorkouts(for: w).isEmpty {
                     Button { comparing = w } label: { Label("So sánh", systemImage: "arrow.left.arrow.right").boxed() }.buttonStyle(.plain)
                 }
-                LabButton(signal: .heart, initialWindow: max(0, start - 0.05)...min(24, end + 0.05))
             }
             if let low = bpms.min(), let high = bpms.max(), marks.count >= 2 {
                 Chart(marks) { m in
@@ -212,7 +211,7 @@ struct HeartDetailView: View {
         if let sleep = report.sleep, let mean = sleep.meanBPM {
             let stages = report.stageHeart
             let drop = heart.awakeMean.map { (1 - mean / $0) * 100 }
-            Block(title: String(localized: "Khi ngủ và khi thức"), note: String(localized: "Lúc thức tính từ khi dậy tới 21:00, không gồm buổi tập."), lab: .night) {
+            Block(title: String(localized: "Khi ngủ và khi thức"), note: String(localized: "Lúc thức tính từ khi dậy tới 21:00, không gồm buổi tập.")) {
                 HStack(alignment: .top, spacing: 12) {
                     Figure(label: String(localized: "Khi ngủ"), value: Format.number(mean), unit: "bpm")
                     Figure(label: String(localized: "Khi thức"), value: Format.number(heart.awakeMean), unit: "bpm")

@@ -211,6 +211,22 @@
         }
       }
     },
+    "%@ ngày" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ days"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ngày"
+          }
+        }
+      }
+    },
     "%@ ngày %@" : {
       "localizations" : {
         "en" : {
@@ -271,6 +287,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ rủ bạn"
+          }
+        }
+      }
+    },
+    "%@ rủ mình" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ invited me to"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ rủ mình"
           }
         }
       }
@@ -1493,6 +1525,22 @@
         }
       }
     },
+    "4 linh thú giữ 4 chỉ số chính — đạt ngày tốt sẽ tiến hóa, không mất dạng đã đạt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 guardians track 4 core metrics — good days evolve them, and unlocked forms stay forever."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 linh thú giữ 4 chỉ số chính — đạt ngày tốt sẽ tiến hóa, không mất dạng đã đạt."
+          }
+        }
+      }
+    },
     "4–4–4–4" : {
       "shouldTranslate" : false
     },
@@ -1818,6 +1866,22 @@
         }
       }
     },
+    "Buổi mới" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New workout"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buổi mới"
+          }
+        }
+      }
+    },
     "Buổi nhẹ. Tim chủ yếu ở vùng %lld và chưa vượt 80%% nhịp tối đa." : {
       "localizations" : {
         "en" : {
@@ -1862,6 +1926,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buổi rất nhẹ. Tim chủ yếu dưới vùng 1."
+          }
+        }
+      }
+    },
+    "Buổi sáng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Morning"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buổi sáng"
           }
         }
       }
@@ -2814,6 +2894,22 @@
         }
       }
     },
+    "Chào buổi sáng!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Good morning!"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chào buổi sáng!"
+          }
+        }
+      }
+    },
     "Chào buổi sáng, %@." : {
       "localizations" : {
         "en" : {
@@ -3759,6 +3855,22 @@
         }
       }
     },
+    "Chạm từng linh thú để xem ý nghĩa và cách tiến hóa." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a guardian to see its metric and evolution rule."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chạm từng linh thú để xem ý nghĩa và cách tiến hóa."
+          }
+        }
+      }
+    },
     "Chạm vào tuyết để thả cherry cho tứ linh." : {
       "localizations" : {
         "en" : {
@@ -4091,6 +4203,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chỉ số giấc ngủ"
+          }
+        }
+      }
+    },
+    "Chỉ số hôm nay" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today's score"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ số hôm nay"
           }
         }
       }
@@ -5640,6 +5768,22 @@
         }
       }
     },
+    "ENG" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ENG"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NL"
+          }
+        }
+      }
+    },
     "EXP trong ngày" : {
       "localizations" : {
         "en" : {
@@ -6049,6 +6193,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Giờ ngủ và giờ dậy"
+          }
+        }
+      }
+    },
+    "Giờ nhắc buổi sáng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Morning message time"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giờ nhắc buổi sáng"
           }
         }
       }
@@ -6533,6 +6693,22 @@
         }
       }
     },
+    "Hiện số đo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show numbers"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiện số đo"
+          }
+        }
+      }
+    },
     "Hiện tại" : {
       "localizations" : {
         "en" : {
@@ -6737,6 +6913,86 @@
         }
       }
     },
+    "Hôm nay mình cứ từ từ." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Easy does it today."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôm nay mình cứ từ từ."
+          }
+        }
+      }
+    },
+    "Hôm nay mình sẵn sàng." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ready for today."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôm nay mình sẵn sàng."
+          }
+        }
+      }
+    },
+    "Hôm nay mình sống chậm." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taking it slow today."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôm nay mình sống chậm."
+          }
+        }
+      }
+    },
+    "Hôm nay mình thở thật sâu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breathing deep today."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôm nay mình thở thật sâu."
+          }
+        }
+      }
+    },
+    "Hôm nay mình đi đều bước." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keeping a steady pace today."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôm nay mình đi đều bước."
+          }
+        }
+      }
+    },
     "Hôm nay nên vận động tới mức %lld–%lld." : {
       "localizations" : {
         "en" : {
@@ -6829,6 +7085,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hạ nhịp 1 phút nhanh nhất"
+          }
+        }
+      }
+    },
+    "HỒI PHỤC TB" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AVG RECOVERY"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HỒI PHỤC TB"
+          }
+        }
+      }
+    },
+    "Hồ sơ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profile"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hồ sơ"
           }
         }
       }
@@ -7827,6 +8115,22 @@
         }
       }
     },
+    "Linh thú có lời nhắn và một việc nhỏ cho bạn hôm nay." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your beast has a message and one small thing for you today."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linh thú có lời nhắn và một việc nhỏ cho bạn hôm nay."
+          }
+        }
+      }
+    },
     "Loại %u: %lld byte, %lld giây" : {
       "localizations" : {
         "en" : {
@@ -8239,6 +8543,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lệch nhiệt độ da"
+          }
+        }
+      }
+    },
+    "Lời nhắn buổi sáng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Morning message"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lời nhắn buổi sáng"
+          }
+        }
+      }
+    },
+    "Max" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max"
           }
         }
       }
@@ -8928,6 +9264,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mở trang tiến hóa"
+          }
+        }
+      }
+    },
+    "Mở ý nghĩa và đường tiến hóa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open meaning and evolution path"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở ý nghĩa và đường tiến hóa"
           }
         }
       }
@@ -9686,18 +10038,18 @@
         }
       }
     },
-    "Nhắc lên giường trước 30 phút, nhắc ghi nhật ký lúc %lld:00 nếu chưa ghi, nhắc trước khi app hết hạn 24 giờ và 3 giờ, và nhắc sao lưu lúc %lld:00 Chủ nhật nếu gần đây chưa sao lưu. Mở app ít nhất mỗi tuần một lần để lời nhắc được hẹn tiếp." : {
+    "Nhắc buổi sáng vào giờ bạn chọn, nhắc lên giường trước 30 phút, nhắc ghi nhật ký lúc %lld:00 nếu chưa ghi, nhắc trước khi app hết hạn 24 giờ và 3 giờ, và nhắc sao lưu lúc %lld:00 Chủ nhật nếu gần đây chưa sao lưu. Mở app ít nhất mỗi tuần một lần để lời nhắc được hẹn tiếp." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reminds you 30 minutes before bedtime, to fill in your journal at %lld:00 if it is empty, 24 hours and 3 hours before the app expires, and to back up at %lld:00 on Sunday if you haven’t recently. Open the app at least once a week to keep the reminders scheduled."
+            "value" : "A morning message at the time you choose. Reminds you 30 minutes before bedtime, to fill in your journal at %lld:00 if it is empty, 24 hours and 3 hours before the app expires, and to back up at %lld:00 on Sunday if you haven’t recently. Open the app at least once a week to keep the reminders scheduled."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nhắc lên giường trước 30 phút, nhắc ghi nhật ký lúc %lld:00 nếu chưa ghi, nhắc trước khi app hết hạn 24 giờ và 3 giờ, và nhắc sao lưu lúc %lld:00 Chủ nhật nếu gần đây chưa sao lưu. Mở app ít nhất mỗi tuần một lần để lời nhắc được hẹn tiếp."
+            "value" : "Nhắc buổi sáng vào giờ bạn chọn, nhắc lên giường trước 30 phút, nhắc ghi nhật ký lúc %lld:00 nếu chưa ghi, nhắc trước khi app hết hạn 24 giờ và 3 giờ, và nhắc sao lưu lúc %lld:00 Chủ nhật nếu gần đây chưa sao lưu. Mở app ít nhất mỗi tuần một lần để lời nhắc được hẹn tiếp."
           }
         }
       }
@@ -10332,6 +10684,22 @@
         }
       }
     },
+    "Nâng cao & Dữ liệu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Advanced & Data"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nâng cao & Dữ liệu"
+          }
+        }
+      }
+    },
     "Nên nghỉ" : {
       "localizations" : {
         "en" : {
@@ -10909,6 +11277,22 @@
         }
       }
     },
+    "REC" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REC"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HP"
+          }
+        }
+      }
+    },
     "RMSSD (loại 73 từ vòng): thước đo HRV ngắn hạn ổn định hơn SDNN (Munoz 2015). Hồi phục tự chuyển sang RMSSD khi có ít nhất 7 đêm nền cùng loại." : {
       "localizations" : {
         "en" : {
@@ -11097,6 +11481,22 @@
         }
       }
     },
+    "SLP" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SLP"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NG"
+          }
+        }
+      }
+    },
     "SRI %lld/%lld" : {
       "localizations" : {
         "en" : {
@@ -11141,6 +11541,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "SRI là khả năng bạn cùng ngủ hoặc cùng thức ở cùng một phút của hai ngày liền nhau (Phillips 2017). 100 là giờ giấc y hệt mỗi ngày. Trung vị của khoảng 60.000 người trong UK Biobank là 81 (Windred 2024), nhưng nhóm đó trung bình 63 tuổi nên chỉ để tham khảo. App chỉ xét giấc đêm, không tính ngủ trưa."
+          }
+        }
+      }
+    },
+    "STR" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "STR"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VĐ"
           }
         }
       }
@@ -12361,6 +12777,22 @@
         }
       }
     },
+    "Thời lượng và chất lượng giấc ngủ đêm qua." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last night's sleep duration and quality."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thời lượng và chất lượng giấc ngủ đêm qua."
+          }
+        }
+      }
+    },
     "Thở" : {
       "localizations" : {
         "en" : {
@@ -13387,6 +13819,22 @@
         }
       }
     },
+    "Tóm tắt Tứ linh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Four Guardians summary"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tóm tắt Tứ linh"
+          }
+        }
+      }
+    },
     "Tôi đã sẵn sàng đọc nhịp tim nghỉ và mức nền sáng nay cùng bạn." : {
       "localizations" : {
         "en" : {
@@ -13447,6 +13895,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tải tim"
+          }
+        }
+      }
+    },
+    "Tải tim theo 5 vùng nhịp trong ngày." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cardio load across 5 heart-rate zones today."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tải tim theo 5 vùng nhịp trong ngày."
           }
         }
       }
@@ -13751,6 +14215,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tổng ngày tốt"
+          }
+        }
+      }
+    },
+    "Tổng quan ngày" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Day overview"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tổng quan ngày"
           }
         }
       }
@@ -17315,6 +17795,22 @@
         }
       }
     },
+    "Đã đạt thần thú" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max form reached"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã đạt thần thú"
+          }
+        }
+      }
+    },
     "Đã đặt lại mốc đọc loại %u" : {
       "localizations" : {
         "en" : {
@@ -17843,6 +18339,22 @@
         }
       }
     },
+    "Đều giấc %lld/%lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regularity %lld/%lld"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đều giấc %lld/%lld"
+          }
+        }
+      }
+    },
     "ĐỈNH TIM" : {
       "localizations" : {
         "en" : {
@@ -18179,6 +18691,22 @@
         }
       }
     },
+    "Độ sẵn sàng từ HRV, nhịp nghỉ và giấc ngủ." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Readiness from HRV, resting HR, and sleep."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Độ sẵn sàng từ HRV, nhịp nghỉ và giấc ngủ."
+          }
+        }
+      }
+    },
     "Độ đều 7 đêm %@, trọn điểm từ 87. Hai phần tính ngang nhau." : {
       "localizations" : {
         "en" : {
@@ -18367,6 +18895,22 @@
         }
       }
     },
+    "Ảnh này không ghi số đo nào. App chỉ tạo ảnh trên máy, bạn chọn gửi cho ai." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This image shows no health numbers. It is made on your iPhone, and you choose who gets it."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ảnh này không ghi số đo nào. App chỉ tạo ảnh trên máy, bạn chọn gửi cho ai."
+          }
+        }
+      }
+    },
     "Ảnh xem trước" : {
       "localizations" : {
         "en" : {
@@ -18475,6 +19019,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ẩn ngày trước"
+          }
+        }
+      }
+    },
+    "Ẩn số đo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide numbers"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ẩn số đo"
           }
         }
       }

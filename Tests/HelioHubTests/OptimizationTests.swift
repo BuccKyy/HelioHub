@@ -206,15 +206,6 @@ final class OptimizationTests: XCTestCase {
         XCTAssertEqual(try XCTUnwrap(out.dailies.last?.skinTempDelta), 0.0, accuracy: 0.01)
     }
 
-    func testLabStatsPercentilesAndCV() throws {
-        let pts = [10.0, 20, 30, 40, 50].enumerated().map { LabPoint(x: Double($0), y: $1) }
-        let s = try XCTUnwrap(LabStats(pts, timeWeighted: false))
-        XCTAssertEqual(s.median, 30, accuracy: 0.01)
-        XCTAssertEqual(s.p10, 14, accuracy: 0.01)
-        XCTAssertEqual(s.p90, 46, accuracy: 0.01)
-        XCTAssertGreaterThan(s.cv, 40)
-    }
-
     func testScienceStampsUnlockOnRealMilestones() {
         let d = day(25)
         let sleep = [SleepSegment(start: d.addingTimeInterval(-1 * 3600), end: d.addingTimeInterval(7 * 3600), stage: .core)]

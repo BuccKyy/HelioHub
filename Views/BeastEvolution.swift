@@ -61,36 +61,45 @@ struct EvolutionCard: View {
     var body: some View {
         let signals = model.bodySignals.state
         let isGuarding = signals == .alert || signals == .watch
-        let challenge = model.weeklyChallenge
         EditorialSection(title: String(localized: "Tứ linh"), icon: "sparkles", color: Theme.amber) {
-            HStack(alignment: .bottom, spacing: 10) {
+            Text("4 linh thú giữ 4 chỉ số chính — đạt ngày tốt sẽ tiến hóa, không mất dạng đã đạt.")
+                .font(.caption)
+                .foregroundStyle(Theme.muted)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(alignment: .bottom, spacing: 8) {
                 ForEach(Beast.allCases) { beast in
                     let look = looks[beast] ?? Look(), next = model.growth.next(beast)
-                    VStack(spacing: 4) {
-                        BeastPortrait(beast: beast, look: look, pixel: 4, isGuarding: isGuarding)
-                        Text(beast.name).font(.subheadline.bold())
-                        Text(mood(for: beast)).font(.caption2).foregroundStyle(Theme.muted)
-                        DayPips(have: next?.have ?? 1, need: next?.need ?? 1, color: beast.body)
+                    let scoreText = beast.score(in: model.report).map { "\(Int($0.rounded()))" } ?? "–"
+                    let progressText = next.map { "\($0.have)/\($0.need)" } ?? String(localized: "Max")
+                    NavigationLink { EvolutionView(initial: beast) } label: {
+                        VStack(spacing: 4) {
+                            BeastPortrait(beast: beast, look: look, pixel: 4, isGuarding: isGuarding)
+                            Text(beast.name).font(.subheadline.bold()).foregroundStyle(Theme.ink)
+                            Text("\(beast.stat) · \(scoreText)")
+                                .font(.caption2.monospacedDigit())
+                                .foregroundStyle(Theme.ink.opacity(0.85))
+                            Text(next == nil ? String(localized: "Thần thú") : String(localized: "\(progressText) ngày"))
+                                .font(.caption2.monospacedDigit())
+                                .foregroundStyle(Theme.muted)
+                            DayPips(have: next?.have ?? 1, need: next?.need ?? 1, color: beast.body)
+                        }
+                        .lineLimit(1).minimumScaleFactor(0.75)
+                        .frame(maxWidth: .infinity)
+                        .contentShape(.rect)
                     }
-                    .lineLimit(1).minimumScaleFactor(0.8)
-                    .frame(maxWidth: .infinity)
+                    .buttonStyle(.plain)
                     .accessibilityElement(children: .combine)
-                    .accessibilityValue(next.map { "\($0.have) trên \($0.need) ngày" } ?? "")
+                    .accessibilityLabel("\(beast.name), \(beast.stat) \(scoreText)")
+                    .accessibilityValue(next.map { "\($0.have) trên \($0.need) ngày" } ?? String(localized: "Đã đạt thần thú"))
+                    .accessibilityHint("Mở ý nghĩa và đường tiến hóa")
                 }
             }
             if isGuarding {
                 EmptyHint(text: String(localized: "Tín hiệu đêm đang lệch khỏi mức quen — Tứ linh đang giữ thế nghỉ."))
             }
-            Divider().overlay(Theme.line)
-            HStack(spacing: 12) {
-                Text("Tuần này").font(.caption).foregroundStyle(Theme.muted)
-                Spacer(minLength: 4)
-                Text("\(min(challenge.sleepNights, 4))/4 đêm ≥ 7,5h")
-                Text("·").foregroundStyle(Theme.muted)
-                Text("\(min(challenge.hardWorkouts, 2))/2 buổi V4–5")
-            }
-            .font(.caption.monospacedDigit())
-            DetailLink(text: String(localized: "Xem tiến hóa"))
+            Text("Chạm từng linh thú để xem ý nghĩa và cách tiến hóa.")
+                .font(.caption2)
+                .foregroundStyle(Theme.muted)
         }
     }
 
@@ -117,19 +126,31 @@ struct EvolutionCard: View {
 struct EvolutionView: View {
     @Environment(DashboardViewModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var beast = Beast.phoenix
+    @State private var beast: Beast
     @State private var visible = false
+
+    init(initial: Beast = .phoenix) {
+        _beast = State(initialValue: initial)
+    }
 
     var body: some View {
         let growth = model.growth, look = model.looks[beast] ?? Look()
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
-                Statement(head: "\(beast.name): \(Look.names[look.form].lowercased()).", rest: goal(growth))
+                Statement(head: "\(beast.name) · \(beast.stat): \(Look.names[look.form].lowercased()).", rest: goal(growth))
                 HStack(spacing: -1) {
                     ForEach(Beast.allCases) { b in
-                        Button { beast = b } label: { Text(b.name).frame(maxWidth: .infinity).boxed(b == beast) }
-                            .buttonStyle(.plain)
-                            .accessibilityAddTraits(b == beast ? .isSelected : [])
+                        Button { beast = b } label: {
+                            VStack(spacing: 1) {
+                                Text(b.name).fontWeight(.semibold)
+                                Text(b.stat).font(.caption2).opacity(0.8)
+                            }
+                            .lineLimit(1).minimumScaleFactor(0.75)
+                            .frame(maxWidth: .infinity)
+                            .boxed(b == beast)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(b == beast ? .isSelected : [])
                     }
                 }
                 VStack(spacing: 0) {
@@ -144,8 +165,10 @@ struct EvolutionView: View {
                 .background(Theme.slab)
                 .doubleFrame()
                 .environment(\.colorScheme, .dark)
+                meaningCard
                 path(growth)
                 food(growth)
+                overviewCard
             }
             .padding(.horizontal, 20).padding(.top, 8).padding(.bottom, 32)
         }
@@ -155,6 +178,45 @@ struct EvolutionView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.hidden, for: .navigationBar)
         .sensoryFeedback(.selection, trigger: beast)
+    }
+
+    private func meaning(for beast: Beast) -> String {
+        switch beast {
+        case .phoenix: String(localized: "Độ sẵn sàng từ HRV, nhịp nghỉ và giấc ngủ.")
+        case .dragon: String(localized: "Tải tim theo 5 vùng nhịp trong ngày.")
+        case .qilin: String(localized: "Ước tính sức còn lại trong ngày.")
+        case .turtle: String(localized: "Thời lượng và chất lượng giấc ngủ đêm qua.")
+        }
+    }
+
+    private var meaningCard: some View {
+        let score = beast.score(in: model.report).map { "\(Int($0.rounded())) / 100" } ?? String(localized: "Chưa có")
+        return Block(title: "\(beast.name) tượng trưng cho \(beast.stat)") {
+            MetricRow(label: String(localized: "Chỉ số hôm nay"), value: score)
+            EmptyHint(text: meaning(for: beast))
+            EmptyHint(text: Growth.rule(beast))
+        }
+    }
+
+    private var overviewCard: some View {
+        Block(title: String(localized: "Tóm tắt Tứ linh")) {
+            VStack(spacing: 0) {
+                ForEach(Beast.allCases) { b in
+                    HStack(alignment: .firstTextBaseline, spacing: 10) {
+                        Rectangle().fill(b.body).frame(width: 8, height: 8)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("\(b.name) · \(b.stat)").font(.subheadline.weight(.semibold))
+                            Text(meaning(for: b)).font(.caption).foregroundStyle(Theme.muted)
+                        }
+                        Spacer(minLength: 4)
+                        Text(b.score(in: model.report).map { "\(Int($0.rounded()))" } ?? "–")
+                            .font(.subheadline.weight(.semibold).monospacedDigit())
+                    }
+                    .padding(.vertical, 8)
+                    .overlay(alignment: .bottom) { Rectangle().fill(Theme.line).frame(height: 1) }
+                }
+            }
+        }
     }
 
     private func goal(_ growth: Growth) -> String {

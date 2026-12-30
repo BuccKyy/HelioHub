@@ -11,148 +11,149 @@ struct SettingsView: View {
     @AppStorage(Onboarding.key) private var needsOnboarding = false
     @AppStorage("wearableDevice") private var wearableDevice = WearableDevice.helioStrap
     @AppStorage("playerName") private var playerName = ""
-    @AppStorage("playerBuild") private var playerBuild = "Basketball Build"
     @AppStorage("avatarRevision") private var avatarRevision = 0
     @State private var avatarItem: PhotosPickerItem?
+    @State private var showAdvanced = false
 
     var body: some View {
         @Bindable var model = model
-        ScrollView {
-            VStack(spacing: 24) {
-                Text("Cài đặt").font(.heading(.title, weight: .bold))
-                    .frame(maxWidth: .infinity, alignment: .leading).accessibilityAddTraits(.isHeader)
-                EditorialSection(title: String(localized: "Ủng hộ dự án")) {
-                    HStack(alignment: .center, spacing: 14) {
-                        CherryArt(form: .golden, size: 40)
-                        EmptyHint(text: String(localized: "Helio Hub miễn phí và mã nguồn mở. Góp một ly cà phê trên Ko-fi để đạt mục tiêu $99/năm Apple Developer, đưa app lên TestFlight và App Store."))
-                    }
-                    if let url = URL(string: "https://ko-fi.com/bucckyy") {
-                        Link(destination: url) {
-                            Label(String(localized: "Mời ly cà phê trên Ko-fi"), systemImage: "cup.and.saucer.fill")
-                                .frame(maxWidth: .infinity)
-                                .boxed(true)
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-                StatCard(title: String(localized: "Nguồn dữ liệu")) {
-                    Choice(selection: $model.source, options: [(.mock, String(localized: "Dữ liệu mẫu")), (.live, "Apple Health")])
-                        .disabled(!HealthKitProvider.isAvailable)
-                    Text("Thiết bị đang đeo").font(.subheadline)
-                    ScrollView(.horizontal) {
-                        HStack(spacing: -1) {
-                            ForEach(WearableDevice.allCases) { d in
-                                Button { wearableDevice = d } label: { Text(d.label).boxed(wearableDevice == d) }
-                                    .buttonStyle(.plain)
-                                    .accessibilityAddTraits(wearableDevice == d ? .isSelected : [])
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 24) {
+                    Text("Cài đặt").font(.heading(.title, weight: .bold))
+                        .frame(maxWidth: .infinity, alignment: .leading).accessibilityAddTraits(.isHeader)
+                    StatCard(title: String(localized: "Nguồn dữ liệu")) {
+                        Choice(selection: $model.source, options: [(.mock, String(localized: "Dữ liệu mẫu")), (.live, "Apple Health")])
+                            .disabled(!HealthKitProvider.isAvailable)
+                        Text("Thiết bị đang đeo").font(.subheadline)
+                        ScrollView(.horizontal) {
+                            HStack(spacing: -1) {
+                                ForEach(WearableDevice.allCases) { d in
+                                    Button { wearableDevice = d } label: { Text(d.label).boxed(wearableDevice == d) }
+                                        .buttonStyle(.plain)
+                                        .accessibilityAddTraits(wearableDevice == d ? .isSelected : [])
+                                }
                             }
                         }
+                        .scrollIndicators(.hidden)
+                        EmptyHint(text: HealthKitProvider.isAvailable
+                            ? wearableDevice.syncHint
+                            : String(localized: "Thiết bị này không có Apple Health."))
+                        Button { needsOnboarding = true } label: { Text("Xem lại hướng dẫn").frame(maxWidth: .infinity).boxed() }
+                            .buttonStyle(.plain)
                     }
-                    .scrollIndicators(.hidden)
-                    EmptyHint(text: HealthKitProvider.isAvailable
-                        ? wearableDevice.syncHint
-                        : String(localized: "Thiết bị này không có Apple Health."))
-                    Button { needsOnboarding = true } label: { Text("Xem lại hướng dẫn").frame(maxWidth: .infinity).boxed() }
-                        .buttonStyle(.plain)
-                }
-                if model.source == .live, wearableDevice.supportsDirectStrap { StrapSection() }
-                EditorialSection(title: String(localized: "Giao diện")) {
-                    Choice(selection: $appearance, options: Appearance.allCases.map { ($0, $0.label) })
-                    HStack {
-                        Text("Ngôn ngữ").font(.subheadline)
-                        Spacer(minLength: 8)
-                        // iOS giữ ngôn ngữ của từng app, nên đổi ở đó thì widget và thông báo cũng đổi theo.
-                        Button { URL(string: UIApplication.openSettingsURLString).map { UIApplication.shared.open($0) } } label: {
-                            Label(String(Language.isVietnamese ? "Tiếng Việt" : "English"), systemImage: "globe").boxed()
+                    EditorialSection(title: String(localized: "Giao diện")) {
+                        Choice(selection: $appearance, options: Appearance.allCases.map { ($0, $0.label) })
+                        HStack {
+                            Text("Ngôn ngữ").font(.subheadline)
+                            Spacer(minLength: 8)
+                            // iOS giữ ngôn ngữ của từng app, nên đổi ở đó thì widget và thông báo cũng đổi theo.
+                            Button { URL(string: UIApplication.openSettingsURLString).map { UIApplication.shared.open($0) } } label: {
+                                Label(String(Language.isVietnamese ? "Tiếng Việt" : "English"), systemImage: "globe").boxed()
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityHint("Mở Cài đặt của iPhone để đổi ngôn ngữ")
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityHint("Mở Cài đặt của iPhone để đổi ngôn ngữ")
+                        Text("Áo lễ hội").font(.subheadline)
+                        Choice(selection: $festive, options: [(true, String(localized: "Mặc")), (false, String(localized: "Cất đi"))])
+                        EmptyHint(text: String(localized: "Giáng sinh: app và widget mặc suốt tháng 12. Tết: vườn cherry mặc từ một tuần trước mùng 1 tới hết mùng 7."))
+                        Text("Linh thú").font(.subheadline)
+                        Choice(selection: $showsBeasts, options: [(true, String(localized: "Hiện")), (false, String(localized: "Ẩn"))])
+                        EmptyHint(text: String(localized: "Ẩn linh thú và sân 3D để tiết kiệm pin. Nếu iPhone đang bật Giảm chuyển động thì chúng đứng yên."))
                     }
-                    Text("Áo lễ hội").font(.subheadline)
-                    Choice(selection: $festive, options: [(true, String(localized: "Mặc")), (false, String(localized: "Cất đi"))])
-                    EmptyHint(text: String(localized: "Giáng sinh: app và widget mặc suốt tháng 12. Tết: vườn cherry mặc từ một tuần trước mùng 1 tới hết mùng 7."))
-                    Text("Linh thú").font(.subheadline)
-                    Choice(selection: $showsBeasts, options: [(true, String(localized: "Hiện")), (false, String(localized: "Ẩn"))])
-                    EmptyHint(text: String(localized: "Ẩn linh thú và sân 3D để tiết kiệm pin. Nếu iPhone đang bật Giảm chuyển động thì chúng đứng yên."))
-                }
-                EditorialSection(title: String(localized: "Riêng tư")) {
-                    HStack {
-                        Text("Khóa bằng Face ID / mật mã").font(.subheadline)
-                        Spacer(minLength: 8)
-                        Choice(selection: $appLock, options: [(true, String(localized: "Bật")), (false, String(localized: "Tắt"))]).frame(width: 140)
-                    }
-                    HStack(alignment: .center, spacing: 14) {
-                        HandSketch(kind: .lockBook, size: 56)
-                        EmptyHint(text: String(localized: "Khi rời app, màn hình đa nhiệm luôn được che bằng giấy ngà trống. Bật khóa để đòi Face ID hoặc mật mã mỗi khi quay lại."))
-                    }
-                }
-                PDFExport()
-                BackupCard()
-                ReminderCard()
-                EditorialSection(title: String(localized: "Chỉ số của bạn")) {
-                    CountRow(label: String(localized: "Nhịp tim tối đa"), unit: "bpm", value: $model.maxHR, range: 150...220)
-                    if let higher = model.higherMaxHR {
-                        EmptyHint(text: String(localized: "Vòng đã ghi từ \(higher) bpm trở lên ở hai ngày khác nhau, cao hơn mức đang đặt."))
-                        Button { model.maxHR = higher } label: { Text("Đổi thành \(higher) bpm").frame(maxWidth: .infinity).boxed() }.buttonStyle(.plain)
-                    }
-                    EmptyHint(text: String(localized: "Dùng để chia 5 vùng nhịp tim khi tính Vận động. Mặc định \(DashboardViewModel.defaultMaxHR) là ước tính theo tuổi 23 (208 − 0,7 × tuổi); nếu bạn từng đo được số cao hơn thì đặt theo số đó."))
-                    Divider().overlay(Theme.line)
-                    CountRow(label: String(localized: "Cấp độ nhân vật"), value: $model.level, range: 1...99)
-                }
-                EditorialSection(title: String(localized: "Hồ sơ nhân vật")) {
-                    HStack(spacing: 12) {
-                        CherryArt(form: .cluster, size: 44)
-                        VStack(spacing: 8) {
-                            TextField("Tên hiển thị", text: $playerName)
-                                .font(.subheadline)
-                                .padding(.horizontal, 12).frame(minHeight: 40)
-                                .overlay { Rectangle().strokeBorder(Theme.line) }
-                            TextField("Môn chính / Build", text: $playerBuild)
-                                .font(.subheadline)
-                                .padding(.horizontal, 12).frame(minHeight: 40)
-                                .overlay { Rectangle().strokeBorder(Theme.line) }
+                    ReminderCard()
+                    EditorialSection(title: String(localized: "Riêng tư")) {
+                        HStack {
+                            Text("Khóa bằng Face ID / mật mã").font(.subheadline)
+                            Spacer(minLength: 8)
+                            Choice(selection: $appLock, options: [(true, String(localized: "Bật")), (false, String(localized: "Tắt"))]).frame(width: 140)
+                        }
+                        HStack(alignment: .center, spacing: 14) {
+                            HandSketch(kind: .lockBook, size: 56)
+                            EmptyHint(text: String(localized: "Khi rời app, màn hình đa nhiệm luôn được che bằng giấy ngà trống. Bật khóa để đòi Face ID hoặc mật mã mỗi khi quay lại."))
                         }
                     }
-                    HStack(spacing: 8) {
-                        PhotosPicker(selection: $avatarItem, matching: .images) {
-                            Label("Chọn ảnh đại diện", systemImage: "photo").frame(maxWidth: .infinity).boxed()
+                    EditorialSection(title: String(localized: "Chỉ số của bạn")) {
+                        CountRow(label: String(localized: "Nhịp tim tối đa"), unit: "bpm", value: $model.maxHR, range: 150...220)
+                        if let higher = model.higherMaxHR {
+                            EmptyHint(text: String(localized: "Vòng đã ghi từ \(higher) bpm trở lên ở hai ngày khác nhau, cao hơn mức đang đặt."))
+                            Button { model.maxHR = higher } label: { Text("Đổi thành \(higher) bpm").frame(maxWidth: .infinity).boxed() }.buttonStyle(.plain)
                         }
-                        if FileManager.default.fileExists(atPath: PlayerHeader.avatarURL.path) {
-                            Button {
-                                try? FileManager.default.removeItem(at: PlayerHeader.avatarURL)
-                                avatarRevision += 1
-                            } label: {
-                                Text("Xóa ảnh").foregroundStyle(Theme.strain).boxed()
+                        EmptyHint(text: String(localized: "Dùng để chia 5 vùng nhịp tim khi tính Vận động. Mặc định \(DashboardViewModel.defaultMaxHR) là ước tính theo tuổi 23 (208 − 0,7 × tuổi); nếu bạn từng đo được số cao hơn thì đặt theo số đó."))
+                    }
+                    EditorialSection(title: String(localized: "Hồ sơ")) {
+                        TextField("Tên hiển thị", text: $playerName)
+                            .font(.subheadline)
+                            .padding(.horizontal, 12).frame(minHeight: 40)
+                            .overlay { Rectangle().strokeBorder(Theme.line) }
+                        HStack(spacing: 8) {
+                            PhotosPicker(selection: $avatarItem, matching: .images) {
+                                Label("Chọn ảnh đại diện", systemImage: "photo").frame(maxWidth: .infinity).boxed()
+                            }
+                            if FileManager.default.fileExists(atPath: PlayerHeader.avatarURL.path) {
+                                Button {
+                                    try? FileManager.default.removeItem(at: PlayerHeader.avatarURL)
+                                    avatarRevision += 1
+                                } label: {
+                                    Text("Xóa ảnh").foregroundStyle(Theme.strain).boxed()
+                                }
                             }
                         }
+                        .buttonStyle(.plain)
+                        EmptyHint(text: String(localized: "Ảnh đại diện chỉ lưu cục bộ trên máy này và không sao lưu lên đám mây."))
                     }
-                    .buttonStyle(.plain)
-                    EmptyHint(text: String(localized: "Ảnh đại diện chỉ lưu cục bộ trên máy này và không sao lưu lên đám mây."))
+                    DisclosureGroup(isExpanded: $showAdvanced) {
+                        VStack(spacing: 16) {
+                            if model.source == .live, wearableDevice.supportsDirectStrap { StrapSection() }
+                            PDFExport()
+                            BackupCard()
+                        }
+                        .padding(.top, 12)
+                    } label: {
+                        Text("Nâng cao & Dữ liệu")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Theme.ink)
+                    }
+                    .padding(14)
+                    .overlay { Rectangle().strokeBorder(Theme.line) }
+                    EditorialSection(title: String(localized: "Ủng hộ dự án")) {
+                        HStack(alignment: .center, spacing: 14) {
+                            CherryArt(form: .golden, size: 40)
+                            EmptyHint(text: String(localized: "Helio Hub miễn phí và mã nguồn mở. Góp một ly cà phê trên Ko-fi để đạt mục tiêu $99/năm Apple Developer, đưa app lên TestFlight và App Store."))
+                        }
+                        if let url = URL(string: "https://ko-fi.com/bucckyy") {
+                            Link(destination: url) {
+                                Label(String(localized: "Mời ly cà phê trên Ko-fi"), systemImage: "cup.and.saucer.fill")
+                                    .frame(maxWidth: .infinity)
+                                    .boxed(true)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
                 }
+                .padding(.horizontal, 16).padding(.vertical, 16)
             }
-            .padding(.horizontal, 16).padding(.vertical, 16)
-        }
-        .scrollIndicators(.hidden)
-        .coversStatusBar()
-        .scrollDismissesKeyboard(.interactively)
-        .background { Theme.background }
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(.hidden, for: .navigationBar)
-        .onChange(of: model.maxHR) { Task { await model.rescore() } }
-        .onChange(of: avatarItem) { _, item in
-            guard let item else { return }
-            Task {
-                if let data = try? await item.loadTransferable(type: Data.self),
-                   let image = UIImage(data: data),
-                   let jpeg = image.jpegData(compressionQuality: 0.8) {
-                    let url = PlayerHeader.avatarURL
-                    try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-                    if (try? jpeg.write(to: url, options: [.atomic, .completeFileProtectionUnlessOpen])) != nil {
-                        Shared.excludeFromBackup(url)
-                        avatarRevision += 1
+            .scrollIndicators(.hidden)
+            .coversStatusBar()
+            .scrollDismissesKeyboard(.interactively)
+            .background { Theme.background }
+            .toolbar(.hidden, for: .navigationBar)
+            .onChange(of: model.maxHR) { Task { await model.rescore() } }
+            .onChange(of: avatarItem) { _, item in
+                guard let item else { return }
+                Task {
+                    if let data = try? await item.loadTransferable(type: Data.self),
+                       let image = UIImage(data: data),
+                       let jpeg = image.jpegData(compressionQuality: 0.8) {
+                        let url = PlayerHeader.avatarURL
+                        try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+                        if (try? jpeg.write(to: url, options: [.atomic, .completeFileProtectionUnlessOpen])) != nil {
+                            Shared.excludeFromBackup(url)
+                            avatarRevision += 1
+                        }
                     }
+                    avatarItem = nil
                 }
-                avatarItem = nil
             }
         }
     }
@@ -256,16 +257,32 @@ private struct BackupCard: View {
 
 private struct ReminderCard: View {
     @State private var isBlocked = false
+    @AppStorage(Reminders.Kind.morning.key) private var remindsMorning = false
+    @AppStorage(Reminders.morningKey) private var morningMinute = Reminders.morningDefault
+
+    private var morningTime: Binding<Date> {
+        Binding {
+            Calendar.current.date(bySettingHour: morningMinute / 60, minute: morningMinute % 60, second: 0, of: Date()) ?? Date()
+        } set: {
+            let at = Calendar.current.dateComponents([.hour, .minute], from: $0)
+            morningMinute = (at.hour ?? 7) * 60 + (at.minute ?? 0)
+        }
+    }
 
     var body: some View {
         EditorialSection(title: String(localized: "Nhắc nhở")) {
-            ForEach(Reminders.Kind.allCases) { ReminderRow(kind: $0, isBlocked: $isBlocked) }
+            ForEach(Reminders.Kind.allCases) { kind in
+                ReminderRow(kind: kind, isBlocked: $isBlocked)
+                if kind == .morning, remindsMorning {
+                    DatePicker("Giờ nhắc buổi sáng", selection: morningTime, displayedComponents: .hourAndMinute).font(.subheadline)
+                }
+            }
             if isBlocked {
                 EmptyHint(text: String(localized: "iPhone đang chặn thông báo của Helio Hub. Mở Cài đặt của iPhone → Thông báo → Helio Hub để cho phép, rồi bật lại ở đây."))
             }
             HStack(alignment: .center, spacing: 14) {
                 HandSketch(kind: .bellTag, size: 56)
-                EmptyHint(text: String(localized: "Nhắc lên giường trước 30 phút, nhắc ghi nhật ký lúc \(Reminders.journalHour):00 nếu chưa ghi, nhắc trước khi app hết hạn 24 giờ và 3 giờ, và nhắc sao lưu lúc \(Reminders.backupHour):00 Chủ nhật nếu gần đây chưa sao lưu. Mở app ít nhất mỗi tuần một lần để lời nhắc được hẹn tiếp."))
+                EmptyHint(text: String(localized: "Nhắc buổi sáng vào giờ bạn chọn, nhắc lên giường trước 30 phút, nhắc ghi nhật ký lúc \(Reminders.journalHour):00 nếu chưa ghi, nhắc trước khi app hết hạn 24 giờ và 3 giờ, và nhắc sao lưu lúc \(Reminders.backupHour):00 Chủ nhật nếu gần đây chưa sao lưu. Mở app ít nhất mỗi tuần một lần để lời nhắc được hẹn tiếp."))
             }
             if let expiry = Reminders.expiry {
                 MetricRow(label: String(localized: "Bản cài này dùng được đến"), value: String(localized: "\(Format.clock(expiry)) ngày \(expiry.formatted(.dateTime.day().month(.defaultDigits).locale(Language.locale)))"))

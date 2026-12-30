@@ -4,11 +4,12 @@ import UserNotifications
 /// Thông báo hẹn ngay trên iPhone, không qua máy chủ.
 enum Reminders {
     enum Kind: String, CaseIterable, Identifiable {
-        case bed, journal, expiry, backup
+        case morning, bed, journal, expiry, backup
         var id: String { rawValue }
         var key: String { "remind.\(rawValue)" }
         var label: String {
             switch self {
+            case .morning: String(localized: "Lời nhắn buổi sáng")
             case .bed: String(localized: "Giờ lên giường")
             case .journal: String(localized: "Ghi nhật ký")
             case .expiry: String(localized: "App sắp hết hạn")
@@ -26,14 +27,22 @@ enum Reminders {
     }
 
     static let journalHour = 21
+    /// Giờ nhắc buổi sáng, tính bằng phút từ 0:00. Người dùng tự chọn trong Cài đặt.
+    static let morningKey = "remind.morningMinute"
+    static let morningDefault = 7 * 60
     static let backupHour = 20
 
     /// Hẹn sẵn 7 ngày vì bản cài miễn phí cũng chỉ sống 7 ngày; mỗi lần mở app thì hẹn lại.
-    static func items(_ kinds: Set<Kind>, bed: Double?, hasLoggedToday: Bool, expiry: Date?, lastBackup: Date? = nil, now: Date, calendar: Calendar) -> [Item] {
+    static func items(_ kinds: Set<Kind>, bed: Double?, hasLoggedToday: Bool, expiry: Date?, lastBackup: Date? = nil, morning: Int = morningDefault, hasCared: Bool = false, now: Date, calendar: Calendar) -> [Item] {
         let today = calendar.startOfDay(for: now)
         var out: [Item] = []
         for ahead in 0..<7 {
             let day = calendar.date(byAdding: .day, value: ahead, to: today)!
+            // App không chạy nền nên lời nhắc không nói số đo, chỉ mời mở app.
+            if kinds.contains(.morning), ahead > 0 || !hasCared,
+               let at = calendar.date(bySettingHour: morning / 60, minute: morning % 60, second: 0, of: day) {
+                out.append(Item(id: "morning\(ahead)", date: at, title: String(localized: "Chào buổi sáng!"), body: String(localized: "Linh thú có lời nhắn và một việc nhỏ cho bạn hôm nay.")))
+            }
             if kinds.contains(.bed), let bed {
                 let midnight = calendar.date(byAdding: .day, value: 1, to: day)!
                 out.append(Item(id: "bed\(ahead)", date: midnight.addingTimeInterval((bed - 30) * 60), title: String(localized: "Còn 30 phút nữa là giờ lên giường"), body: String(localized: "Kế hoạch tối nay: lên giường lúc \(Format.clock(hour: (bed / 60 + 24).truncatingRemainder(dividingBy: 24))).")))
@@ -56,12 +65,13 @@ enum Reminders {
         return out.filter { $0.date > now }
     }
 
-    static func schedule(bed: Double?, hasLoggedToday: Bool) {
+    static func schedule(bed: Double?, hasLoggedToday: Bool, hasCared: Bool) {
         let center = UNUserNotificationCenter.current()
         center.removeAllPendingNotificationRequests()
         let calendar = Calendar.current
+        let morning = UserDefaults.standard.object(forKey: morningKey) as? Int ?? morningDefault
         let last = UserDefaults.standard.double(forKey: LocalBackup.lastKey)
-        for item in items(Set(Kind.allCases.filter(\.isOn)), bed: bed, hasLoggedToday: hasLoggedToday, expiry: expiry, lastBackup: last > 0 ? Date(timeIntervalSince1970: last) : nil, now: Date(), calendar: calendar) {
+        for item in items(Set(Kind.allCases.filter(\.isOn)), bed: bed, hasLoggedToday: hasLoggedToday, expiry: expiry, lastBackup: last > 0 ? Date(timeIntervalSince1970: last) : nil, morning: morning, hasCared: hasCared, now: Date(), calendar: calendar) {
             let content = UNMutableNotificationContent()
             (content.title, content.body, content.sound) = (item.title, item.body, .default)
             let at = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: item.date)

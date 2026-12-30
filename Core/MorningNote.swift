@@ -15,6 +15,16 @@ struct MorningNote: Equatable, Sendable {
         }
         /// Ngày cần nghỉ thì linh thú cũng nghỉ cùng.
         var isRest: Bool { self == .tired || self == .shortSleep || self == .fastHeart }
+        /// Câu để khoe với bạn bè: không số đo, không nói lý do sức khỏe.
+        var mood: String {
+            switch self {
+            case .tired: String(localized: "Hôm nay mình sống chậm.")
+            case .shortSleep: String(localized: "Hôm nay mình cứ từ từ.")
+            case .fastHeart: String(localized: "Hôm nay mình thở thật sâu.")
+            case .ready: String(localized: "Hôm nay mình sẵn sàng.")
+            case .steady: String(localized: "Hôm nay mình đi đều bước.")
+            }
+        }
         var task: String {
             switch self {
             case .tired: String(localized: "Giãn cơ nhẹ 5 phút")
@@ -27,6 +37,7 @@ struct MorningNote: Equatable, Sendable {
     }
 
     let reason: Reason
+    /// Lý do kèm số đo. Ảnh chia sẻ mặc định dùng `Reason.mood` để không lộ số.
     let why: String
 
     /// Hồi phục dùng đúng ba vùng 34 và 67 của app. Lệch 30 phút ngủ là lựa chọn của app, 3 nhịp là mốc sẵn có ở tab Tim.

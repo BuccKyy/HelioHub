@@ -46,8 +46,17 @@ struct OnboardingView: View {
     // MARK: Ba bước
 
     @ViewBuilder private var deviceStep: some View {
-        LazyVGrid(columns: [GridItem(), GridItem()], spacing: 6) {
-            ForEach(Beast.allCases, id: \.self) { BeastWalk(beast: $0, score: 70) }
+        LazyVGrid(columns: [GridItem(), GridItem()], spacing: 10) {
+            ForEach(Beast.allCases, id: \.self) { beast in
+                VStack(spacing: 4) {
+                    BeastWalk(beast: beast, score: 70)
+                    Text("\(beast.name) · \(beast.stat)")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Theme.ink)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
+            }
         }
         .padding(14)
         .doubleFrame()

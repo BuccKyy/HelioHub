@@ -32,9 +32,10 @@ struct RootView: View {
     @AppStorage(Season.key, store: Shared.defaults) private var festive = true
     @State private var isFestive = Season.isOn
     @AppStorage("showsBeasts") private var showsBeasts = true
-    @AppStorage("showsGreeting") private var showsGreeting = true
     @AppStorage("appLock") private var appLock = false
     @AppStorage(Onboarding.key) private var needsOnboarding = false
+    @AppStorage(Reminders.Kind.morning.key) private var remindsMorning = false
+    @AppStorage(Reminders.morningKey) private var morningMinute = Reminders.morningDefault
     @AppStorage(Reminders.Kind.bed.key) private var remindsBed = false
     @AppStorage(Reminders.Kind.journal.key) private var remindsJournal = false
     @AppStorage(Reminders.Kind.expiry.key) private var remindsExpiry = false
@@ -44,17 +45,14 @@ struct RootView: View {
     @State private var isUnlocked = false
     @State private var isWidgetStale = false
     @State private var lockError: String?
-    @State private var greetingBeast: Beast? = Beast.allCases.randomElement()
 
     var body: some View {
         content
             .id(isFestive)  // màu đổi cả bộ nên dựng lại mọi màn hình
             .ignoresSafeArea(.keyboard)  // bàn phím phủ lên thanh tab thay vì đẩy nó lên
             .background { Theme.paper.ignoresSafeArea() }  // mỗi tab đã có nền và tuyết riêng
-            .overlay { greetingOverlay }
             .overlay { evolutionOverlay }
             .overlay { privacyOverlay }
-            .animation(.easeOut(duration: 0.35), value: greetingBeast)
             .animation(.easeOut(duration: 0.3), value: model.evolutions.first)
             .environment(\.showsBeasts, showsBeasts)
             .environment(\.looks, model.looks)
@@ -74,9 +72,9 @@ struct RootView: View {
                 isWidgetStale = true
             }
             // Hẹn lại khi kế hoạch đổi, khi vừa ghi nhật ký, vừa sao lưu và khi bật tắt từng loại nhắc.
-            .task(id: ReminderKey(bed: model.plan?.bed, hasLogged: model.habits(on: model.today) != nil, on: [remindsBed, remindsJournal, remindsExpiry, remindsBackup], lastBackup: lastBackup, active: scenePhase == .active)) {
+            .task(id: ReminderKey(bed: model.plan?.bed, hasLogged: model.habits(on: model.today) != nil, hasCared: model.careDone != nil, morning: morningMinute, on: [remindsMorning, remindsBed, remindsJournal, remindsExpiry, remindsBackup], lastBackup: lastBackup, active: scenePhase == .active)) {
                 guard scenePhase == .active, !model.reports.isEmpty else { return }
-                Reminders.schedule(bed: model.plan?.bed, hasLoggedToday: model.habits(on: model.today) != nil)
+                Reminders.schedule(bed: model.plan?.bed, hasLoggedToday: model.habits(on: model.today) != nil, hasCared: model.careDone != nil)
             }
             // Tải khi mở app, khi quay lại từ nền và khi đổi nguồn dữ liệu.
             .task(id: Reload(source: model.source, active: scenePhase == .active, isReady: !needsOnboarding)) {
@@ -87,7 +85,6 @@ struct RootView: View {
     @ViewBuilder private var content: some View {
         if needsOnboarding {
             OnboardingView {
-                greetingBeast = nil  // vừa được chào xong
                 tab = .home
                 needsOnboarding = false
                 if model.source == .live { live.resume() }
@@ -103,19 +100,10 @@ struct RootView: View {
                 HomeView { tab = $0 }.tag(Tab.home).toolbar(.hidden, for: .tabBar)
                 SleepTab().tag(Tab.sleep).toolbar(.hidden, for: .tabBar)
                 HeartTab().tag(Tab.heart).toolbar(.hidden, for: .tabBar)
-                TrainingView().tag(Tab.training).toolbar(.hidden, for: .tabBar)
                 JournalView().tag(Tab.journal).toolbar(.hidden, for: .tabBar)
+                SettingsView().tag(Tab.settings).toolbar(.hidden, for: .tabBar)
             }
             TabBar(selection: $tab)
-        }
-    }
-
-    @ViewBuilder private var greetingOverlay: some View {
-        if !needsOnboarding, showsBeasts, showsGreeting, scenePhase == .active, (!appLock || isUnlocked), let beast = greetingBeast {
-            BeastGreetingView(beast: beast, look: model.looks[beast] ?? Look()) {
-                withAnimation(.easeOut(duration: 0.35)) { greetingBeast = nil }
-            }
-            .transition(.opacity)
         }
     }
 
@@ -216,6 +204,8 @@ struct RootView: View {
     private struct ReminderKey: Equatable {
         let bed: Double?
         let hasLogged: Bool
+        let hasCared: Bool
+        let morning: Int
         let on: [Bool]
         let lastBackup: Double
         let active: Bool
@@ -229,14 +219,14 @@ struct RootView: View {
 }
 
 enum Tab: CaseIterable {
-    case home, sleep, heart, training, journal
+    case home, sleep, heart, journal, settings
     var label: String {
         switch self {
         case .home: String(localized: "Hôm nay")
         case .sleep: String(localized: "Ngủ")
         case .heart: String(localized: "Tim")
-        case .training: String(localized: "Tập")
         case .journal: String(localized: "Nhật ký")
+        case .settings: String(localized: "Cài đặt")
         }
     }
     var icon: String {
@@ -244,8 +234,8 @@ enum Tab: CaseIterable {
         case .home: "house"
         case .sleep: "moon"
         case .heart: "heart"
-        case .training: "figure.run"
         case .journal: "square.and.pencil"
+        case .settings: "gearshape"
         }
     }
 }
@@ -284,4 +274,45 @@ private struct TabBar: View {
         .sensoryFeedback(.selection, trigger: selection)
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)  // như thanh tab của iOS, không phình theo cỡ chữ lớn
     }
+}
+
+/// Khóa app ở chiều dọc; chỉ xoay ngang khi mở màn biểu đồ hoặc sân 3D.
+final class Orientation: NSObject, UIApplicationDelegate {
+    private static var mask = UIInterfaceOrientationMask.portrait
+    private static var turning: Task<Void, Never>?
+
+    func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask { Self.mask }
+
+    @MainActor static func unlock() {
+        mask = .allButUpsideDown
+        turn(to: .landscapeRight)
+    }
+
+    @MainActor static func lock() {
+        mask = .portrait
+        turn(to: .portrait)
+    }
+
+    @MainActor static func turn(to wanted: UIInterfaceOrientationMask) {
+        for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+            var top = scene.keyWindow?.rootViewController
+            while let controller = top {
+                controller.setNeedsUpdateOfSupportedInterfaceOrientations()
+                top = controller.presentedViewController
+            }
+            // iOS chỉ nhận danh sách hướng mới sau khi màn hình mở xong, xin sớm hơn thì bị từ chối; thử lại tới khi được.
+            turning?.cancel()
+            turning = Task {
+                for _ in 0..<8 {
+                    try? await Task.sleep(for: .seconds(0.15))
+                    if Task.isCancelled || wanted.contains(scene.effectiveGeometry.interfaceOrientation) { return }
+                    scene.requestGeometryUpdate(.iOS(interfaceOrientations: wanted))
+                }
+            }
+        }
+    }
+}
+
+private extension UIInterfaceOrientationMask {
+    func contains(_ orientation: UIInterfaceOrientation) -> Bool { rawValue & (1 << orientation.rawValue) != 0 }
 }

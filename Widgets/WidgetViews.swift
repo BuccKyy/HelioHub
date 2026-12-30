@@ -90,10 +90,10 @@ struct TeamView: View {
 
     private func shortCode(_ beast: Beast) -> String {
         switch beast {
-        case .phoenix: "REC"
-        case .dragon: "STR"
-        case .qilin: "ENG"
-        case .turtle: "SLP"
+        case .phoenix: String(localized: "REC")
+        case .dragon: String(localized: "STR")
+        case .qilin: String(localized: "ENG")
+        case .turtle: String(localized: "SLP")
         }
     }
 

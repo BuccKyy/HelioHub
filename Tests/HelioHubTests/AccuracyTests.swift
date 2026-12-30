@@ -53,10 +53,10 @@ final class AccuracyTests: XCTestCase {
         return DayReport(day: day, snapshot: snapshot, now: now ?? day.addingTimeInterval(86400), maxHR: 197, calendar: calendar)
     }
 
-    /// Lúc 9:10 thì điểm cuối phải nằm ở 9:10, không phải 10:00.
+    /// Lúc 9:10 thì giá trị cuối phải nằm ở giờ 9, không phải giờ 10.
     func testEnergyIsNotDrawnInTheFuture() throws {
         let r = report(now: at(9 + 1.0 / 6), heart: (0..<540).map { HeartRatePoint(date: at(Double($0) / 60), bpm: 70) })
-        XCTAssertEqual(try XCTUnwrap(r.labPoints(.energy).last).x, 9 + 1.0 / 6, accuracy: 0.001)
+        XCTAssertEqual(try XCTUnwrap(r.energy.last { $0.value != nil }).hour, 9)
     }
 
     func testNightLowIgnoresASingleLowSample() throws {
@@ -67,7 +67,7 @@ final class AccuracyTests: XCTestCase {
         XCTAssertEqual(low.bpm, 50, accuracy: 0.001)
         XCTAssertEqual(low.start, at(4))
         XCTAssertEqual(try XCTUnwrap(r.stageHeart[.deep]), (120 * 60 + 60 * 50) / 180, accuracy: 0.1)
-        XCTAssertEqual(r.nightPoints(.heart).first?.x, -1, "Phải có cả nhịp tim trước nửa đêm")
+        XCTAssertLessThan(try XCTUnwrap(r.sleep?.pulse.first?.hour), 0, "Phải có cả nhịp tim trước nửa đêm")
     }
 
     func testHeartRateRecovery() throws {

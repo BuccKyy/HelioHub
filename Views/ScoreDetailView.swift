@@ -4,9 +4,7 @@ import SwiftUI
 struct ScoreDetailView: View {
     let beast: Beast
     @Environment(DashboardViewModel.self) private var model
-    @Environment(StrapSync.self) private var strap
     @State private var pickedDay: Date?
-    @State private var isMeasuring = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 28) {
@@ -16,8 +14,6 @@ struct ScoreDetailView: View {
                 switch beast {
                 case .phoenix:
                     recovery(report)
-                    if let score = report.daily.readiness { readiness(score) }
-                    pulse
                 case .dragon: strain(report)
                 default: energy(report)
                 }
@@ -25,29 +21,6 @@ struct ScoreDetailView: View {
             }
         }
         .detailPage(beast.stat, picked: $pickedDay)
-        .fullScreenCover(isPresented: $isMeasuring) { PulseCheckView(isSample: model.source == .mock) }
-    }
-
-    private func readiness(_ r: StrapReadiness) -> some View {
-        Block(title: String(localized: "Điểm do vòng tự tính"), note: String(localized: "Readiness của vòng, chỉ để so. App không dùng số này trong Hồi phục.")) {
-            table([
-                Row(name: "HRV", detail: String(localized: "Trong đêm"), result: f(r.hrv, 0)),
-                Row(name: String(localized: "Nhịp nghỉ"), detail: String(localized: "Trong đêm"), result: f(r.restingHR, 0)),
-                Row(name: String(localized: "Nhiệt độ da"), detail: String(localized: "So với mức thường"), result: f(r.temperature, 0)),
-                Row(name: String(localized: "Nhịp thở"), detail: String(localized: "Ít gián đoạn thì điểm cao"), result: f(r.breathing, 0)),
-            ], total: "Readiness", value: f(r.score, 0))
-            EmptyHint(text: String(localized: "Vòng không tính giấc ngủ, nên sau một đêm ngủ ít điểm này vẫn có thể cao hơn Hồi phục."))
-        }
-    }
-
-    private var pulse: some View {
-        Block(title: String(localized: "Đo HRV ngay bây giờ"), note: String(localized: "Xem sóng mạch trực tiếp trong 60 giây rồi tính RMSSD. Tính năng thử nghiệm.")) {
-            if strap.hasKey || model.source == .mock {
-                Button { isMeasuring = true } label: { Text("Đo 60 giây").frame(maxWidth: .infinity).boxed(true) }.buttonStyle(.plain)
-            } else {
-                EmptyHint(text: String(localized: "Cần khóa của vòng. Thêm khóa trong Cài đặt, mục Đọc thẳng từ vòng."))
-            }
-        }
     }
 
     private var meaning: String {
@@ -114,8 +87,7 @@ struct ScoreDetailView: View {
     private func recovery(_ report: DayReport) -> some View {
         let parts = report.recoveryParts, weight = parts.reduce(0) { $0 + $1.weight }
         return Block(
-            title: String(localized: "Cách tính"), note: parts.isEmpty ? nil : String(localized: "Mỗi dòng: điểm thành phần nhân trọng số. Thiếu thành phần nào thì chia lại trọng số cho phần còn lại."),
-            lab: .hrv
+            title: String(localized: "Cách tính"), note: parts.isEmpty ? nil : String(localized: "Mỗi dòng: điểm thành phần nhân trọng số. Thiếu thành phần nào thì chia lại trọng số cho phần còn lại.")
         ) {
             if parts.isEmpty {
                 EmptyHint(text: String(localized: "Cần ít nhất 3 ngày có HRV hoặc nhịp nghỉ trước ngày này để có mức nền. Đêm nay HRV là \(f(report.hrv.value, 0)), nhịp nghỉ \(f(report.daily.restingHR, 0))."))
@@ -147,7 +119,7 @@ struct ScoreDetailView: View {
     private func strain(_ report: DayReport) -> some View {
         let minutes = report.heart?.zoneMinutes ?? []
         let load = report.strainLoad
-        return Block(title: String(localized: "Cách tính"), note: String(localized: "Số phút trong từng vùng nhân hệ số, cộng lại thành tải."), lab: .heart) {
+        return Block(title: String(localized: "Cách tính"), note: String(localized: "Số phút trong từng vùng nhân hệ số, cộng lại thành tải.")) {
             if report.scores.strain == nil {
                 EmptyHint(text: String(localized: "Chưa có nhịp tim hoặc calo cho ngày này."))
             } else {
@@ -168,7 +140,7 @@ struct ScoreDetailView: View {
 
     private func energy(_ report: DayReport) -> some View {
         let drain = report.energyDrain
-        return Block(title: String(localized: "Cách tính"), note: String(localized: "Mức lúc dậy trừ dần theo thời gian, nhịp tim và buổi tập. Giữ trong khoảng 5–100."), lab: .energy) {
+        return Block(title: String(localized: "Cách tính"), note: String(localized: "Mức lúc dậy trừ dần theo thời gian, nhịp tim và buổi tập. Giữ trong khoảng 5–100.")) {
             if report.scores.energyCurrent == nil {
                 EmptyHint(text: String(localized: "Chưa có nhịp tim hoặc Hồi phục cho ngày này."))
             } else {

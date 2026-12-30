@@ -3,6 +3,7 @@ import SwiftUI
 
 /// Tab Tập: buổi gần nhất trên sa bàn, tuần này nặng nhẹ ra sao, và mọi buổi Zepp đã ghi trong 90 ngày.
 struct TrainingView: View {
+    var embedded = false
     @Environment(DashboardViewModel.self) private var model
     @Environment(\.looks) private var looks
     @Environment(\.showsBeasts) private var showsBeasts
@@ -14,48 +15,67 @@ struct TrainingView: View {
     @State private var player = SessionPlayer()
 
     var body: some View {
-        NavigationStack(path: $path) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 28) {
-                    TopicHeader(title: String(localized: "Tập"))
-                    if let report = model.report {
-                        Statement(
-                            head: report.workouts.isEmpty ? String(localized: "Chưa có buổi tập.") : String(localized: "\(report.workouts.count) buổi tập") + ".",
-                            rest: model.isToday ? model.plan?.strain.map { String(localized: "Hôm nay nên vận động tới mức \(Int($0.lowerBound))–\(Int($0.upperBound)).") } ?? "" : "")
-                        NavigationLink { ScoreDetailView(beast: .dragon) } label: { StrainCard(report: report) }
-                            .buttonStyle(.plain)
-                            .accessibilityHint("Mở cách tính Vận động")
-                        NavigationLink { ScoreDetailView(beast: .qilin) } label: { EnergyCard(report: report, isToday: model.isToday) }
-                            .buttonStyle(.plain)
-                            .accessibilityHint("Mở cách tính Năng lượng")
-                    }
-                    if let sessions = model.sessions {
-                        if let latest = sessions.first {
-                            hero(latest)
-                            WeekLoad(sessions: sessions, today: model.today, maxHR: model.maxHR)
-                        } else {
-                            empty
-                        }
-                    } else {
-                        ProgressView("Đang đọc các buổi tập").tint(Theme.ink).frame(maxWidth: .infinity).padding(.top, 120)
-                    }
-                    live
-                    TopicTrends(topic: .training)
-                    if let sessions = model.sessions, !sessions.isEmpty { list(sessions) }
+        Group {
+            if embedded {
+                scrollContent
+                    .navigationTitle("Tập")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar(.visible, for: .navigationBar)
+                    .toolbarBackground(.hidden, for: .navigationBar)
+                    .navigationDestination(for: String.self) { SessionView(id: $0) }
+            } else {
+                NavigationStack(path: $path) {
+                    scrollContent
+                        .coversStatusBar()
+                        .toolbar(.hidden, for: .navigationBar)
+                        .navigationDestination(for: String.self) { SessionView(id: $0) }
                 }
-                .padding(.horizontal, 16).padding(.vertical, 16)
             }
-            .scrollIndicators(.hidden)
-            .coversStatusBar()
-            .refreshable { await model.refresh() }
-            .background { Theme.background }
-            .toolbar(.hidden, for: .navigationBar)
-            .navigationDestination(for: String.self) { SessionView(id: $0) }
         }
         .task(id: model.refreshed) { await model.loadSessions() }
         .onChange(of: model.sessions?.first?.id, initial: true) { openRequested() }
         .onChange(of: model.openedSession) { openRequested() }
         .fullScreenCover(isPresented: $isLive) { LiveSessionView(maxHR: model.maxHR) }
+    }
+
+    private var scrollContent: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 28) {
+                if embedded {
+                    DayStrip()
+                } else {
+                    TopicHeader(title: String(localized: "Tập"))
+                }
+                if let report = model.report {
+                    Statement(
+                        head: report.workouts.isEmpty ? String(localized: "Chưa có buổi tập.") : String(localized: "\(report.workouts.count) buổi tập") + ".",
+                        rest: model.isToday ? model.plan?.strain.map { String(localized: "Hôm nay nên vận động tới mức \(Int($0.lowerBound))–\(Int($0.upperBound)).") } ?? "" : "")
+                    NavigationLink { ScoreDetailView(beast: .dragon) } label: { StrainCard(report: report) }
+                        .buttonStyle(.plain)
+                        .accessibilityHint("Mở cách tính Vận động")
+                    NavigationLink { ScoreDetailView(beast: .qilin) } label: { EnergyCard(report: report, isToday: model.isToday) }
+                        .buttonStyle(.plain)
+                        .accessibilityHint("Mở cách tính Năng lượng")
+                }
+                if let sessions = model.sessions {
+                    if let latest = sessions.first {
+                        hero(latest)
+                        WeekLoad(sessions: sessions, today: model.today, maxHR: model.maxHR)
+                    } else {
+                        empty
+                    }
+                } else {
+                    ProgressView("Đang đọc các buổi tập").tint(Theme.ink).frame(maxWidth: .infinity).padding(.top, 120)
+                }
+                live
+                TopicTrends(topic: .training)
+                if let sessions = model.sessions, !sessions.isEmpty { list(sessions) }
+            }
+            .padding(.horizontal, 16).padding(.vertical, 16)
+        }
+        .scrollIndicators(.hidden)
+        .refreshable { await model.refresh() }
+        .background { Theme.background }
     }
 
     /// Mở buổi vừa được báo trên Home, khi danh sách đã có nó.

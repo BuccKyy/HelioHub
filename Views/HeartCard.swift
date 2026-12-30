@@ -204,7 +204,6 @@ struct HeartCard: View {
                         .buttonStyle(.plain)
                         .accessibilityLabel("Mở sân 3D toàn màn hình")
                 }
-                LabButton(signal: .heart)
                 more(report)
             }
         }

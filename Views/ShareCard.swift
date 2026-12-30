@@ -113,6 +113,60 @@ struct ShareCard: View {
     }
 }
 
+/// Lời nhắn buổi sáng để đăng Story 1080 × 1920. Mặc định không ghi số đo nào.
+struct MorningShareCard: View {
+    let note: MorningNote
+    let day: Date
+    let look: Look
+    var showsNumbers = false
+    var isDark = false
+
+    var body: some View {
+        let beast = note.reason.beast
+        VStack(alignment: .leading, spacing: 18) {
+            HStack {
+                HStack(spacing: 6) {
+                    HandSketch(kind: .cherry, size: 20)
+                    Text("Helio Hub").fontWeight(.bold)
+                }
+                Spacer()
+                Text(day.formatted(.dateTime.day().month(.wide).locale(Language.locale))).foregroundStyle(Theme.muted)
+            }
+            .font(.system(size: 13))
+            ZStack {
+                SkyView(hour: 6.4)
+                Canvas { context, size in
+                    context.fill(Path(CGRect(x: 0, y: size.height - 34, width: size.width, height: 34)), with: .color(Theme.slab))
+                    beast.draw(in: context, look: look, feet: CGPoint(x: size.width / 2, y: size.height - 32), pixel: 16, stride: 0.1)
+                }
+            }
+            .environment(\.colorScheme, .dark)
+            .frame(maxHeight: .infinity)
+            .doubleFrame()
+            Text(showsNumbers ? note.why : note.reason.mood)
+                .font(.heading(size: showsNumbers ? 26 : 36, weight: .bold)).tracking(-0.4).lineLimit(4).minimumScaleFactor(0.7)
+                .fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: 3) {
+                Text("\(beast.name) rủ mình").font(.system(size: 14)).foregroundStyle(Theme.muted)
+                Text(note.reason.task).font(.system(size: 19, weight: .semibold)).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(28)
+        .foregroundStyle(Theme.ink)
+        .frame(width: ShareCard.size.width, height: ShareCard.size.height)
+        .background {
+            ZStack {
+                isDark ? Theme.slab : Theme.paper
+                PaperGrain()
+            }
+        }
+        .overlay { Rectangle().inset(by: 9).strokeBorder(Theme.ink) }
+        .overlay { Rectangle().inset(by: 12).strokeBorder(Theme.ink) }
+        .environment(\.colorScheme, isDark ? .dark : .light)
+        .dynamicTypeSize(.large)
+    }
+}
+
 /// Biên lai phòng đo 1080 × 1920: mã vạch 24h nhịp tim + dấu mộc linh thú + 4 điểm số.
 struct ReceiptCard: View {
     let report: DayReport
@@ -228,16 +282,16 @@ struct ReceiptCard: View {
     }
 }
 
-/// Phiếu tổng kết 7 ngày 1080 × 1920: cột ngủ 7 đêm + HRV/RHR/Strain trung bình + tổng buổi tập + số tem đạt.
+/// Phiếu tổng kết 7 ngày 1080 × 1920: cột ngủ 7 đêm + HRV/RHR/Strain trung bình + tổng buổi tập + hồi phục TB.
 struct WeeklyDigestCard: View {
     let reports: [DayReport]
     let hero: Beast
     let looks: [Beast: Look]
-    let stampCount: Int
     var isDark = false
 
     private var week: [DayReport] { Array(reports.suffix(7)) }
     private var avgSleep: Double? { Stats.mean(week.compactMap { $0.sleep?.asleepMinutes }) }
+    private var avgRecovery: Double? { Stats.mean(week.compactMap(\.scores.recovery)) }
     private var avgHRV: Double? { Stats.mean(week.compactMap(\.hrv.value)) }
     private var avgRHR: Double? { Stats.mean(week.compactMap(\.daily.restingHR)) }
     private var avgStrain: Double? { Stats.mean(week.compactMap(\.scores.strain)) }
@@ -270,7 +324,7 @@ struct WeeklyDigestCard: View {
             VStack(spacing: 6) {
                 row(String(localized: "BUỔI TẬP TRONG TUẦN"), workouts.isEmpty ? String(localized: "Chưa có") : String(localized: "\(workouts.count) buổi · \(Format.duration(workouts.reduce(0) { $0 + $1.minutes }))"))
                 row(String(localized: "NGỦ TRUNG BÌNH"), avgSleep.map(Format.duration) ?? String(localized: "Chưa có"))
-                row(String(localized: "SỔ TEM KHOA HỌC"), String(localized: "\(stampCount) / \(ScienceStamp.allCases.count) dấu mộc"))
+                row(String(localized: "HỒI PHỤC TB"), Format.number(avgRecovery).map { "\($0) / 100" } ?? String(localized: "Chưa có"))
             }
             Spacer(minLength: 0)
             HStack {
@@ -363,24 +417,29 @@ struct WeeklyDigestCard: View {
 }
 
 struct ShareSheet: View {
-    private enum Style: String, CaseIterable { case card, receipt, week }
+    private enum Style: String, CaseIterable { case morning, card, receipt, week }
 
     let report: DayReport
+    /// Chỉ có khi đang xem hôm nay.
+    var note: MorningNote?
     @Environment(DashboardViewModel.self) private var model
     @Environment(\.looks) private var looks
     @Environment(\.dismiss) private var dismiss
     @State private var hero: Beast?
-    @State private var style = Style.card
+    @State private var picked: Style?
+    @State private var showsNumbers = false
     @State private var isDark = false
 
     var body: some View {
         let hero = hero ?? Beast.allCases.max { ($0.score(in: report) ?? -1) < ($1.score(in: report) ?? -1) } ?? .phoenix
         let window = model.reports.filter { $0.day <= report.day }
-        let stamps = ScienceStamp.earned(reports: model.reports, history: model.history, today: model.today, maxHR: model.maxHR, calendar: .current).count
+        let style = picked ?? (note == nil ? .card : .morning)
+        let days: [(value: Style, label: String)] = [(.card, String(localized: "Thẻ ngày")), (.receipt, String(localized: "Biên lai")), (.week, String(localized: "7 ngày"))]
         let image: Image? = switch style {
+        case .morning: note.flatMap { ShareCard.render(MorningShareCard(note: $0, day: report.day, look: looks[$0.reason.beast] ?? Look(), showsNumbers: showsNumbers, isDark: isDark)) }
         case .card: ShareCard.render(ShareCard(report: report, hero: hero, looks: looks, isDark: isDark))
         case .receipt: ShareCard.render(ReceiptCard(report: report, hero: hero, looks: looks, isDark: isDark))
-        case .week: ShareCard.render(WeeklyDigestCard(reports: window.isEmpty ? [report] : window, hero: hero, looks: looks, stampCount: stamps, isDark: isDark))
+        case .week: ShareCard.render(WeeklyDigestCard(reports: window.isEmpty ? [report] : window, hero: hero, looks: looks, isDark: isDark))
         }
         VStack(spacing: 12) {
             HStack {
@@ -388,15 +447,19 @@ struct ShareSheet: View {
                 Spacer()
                 Button { dismiss() } label: { Image(systemName: "xmark").boxed() }.buttonStyle(.plain).accessibilityLabel("Đóng")
             }
-            Choice(selection: $style, options: [(.card, String(localized: "Thẻ ngày")), (.receipt, String(localized: "Biên lai")), (.week, String(localized: "7 ngày"))])
+            Choice(selection: Binding { style } set: { picked = $0 }, options: (note == nil ? [] : [(.morning, String(localized: "Buổi sáng"))]) + days)
             Choice(selection: $isDark, options: [(false, String(localized: "Giấy sáng")), (true, String(localized: "Espresso tối"))])
             if let image {
                 image.resizable().scaledToFit().frame(maxHeight: .infinity).accessibilityLabel("Ảnh xem trước")
             }
-            HStack(spacing: -1) {
-                ForEach(Beast.allCases) { b in
-                    Button { self.hero = b } label: { Text(b.name).frame(maxWidth: .infinity).boxed(b == hero) }
-                        .buttonStyle(.plain).accessibilityAddTraits(b == hero ? .isSelected : [])
+            if style == .morning {
+                Choice(selection: $showsNumbers, options: [(false, String(localized: "Ẩn số đo")), (true, String(localized: "Hiện số đo"))])
+            } else {
+                HStack(spacing: -1) {
+                    ForEach(Beast.allCases) { b in
+                        Button { self.hero = b } label: { Text(b.name).frame(maxWidth: .infinity).boxed(b == hero) }
+                            .buttonStyle(.plain).accessibilityAddTraits(b == hero ? .isSelected : [])
+                    }
                 }
             }
             if let image {
@@ -405,7 +468,8 @@ struct ShareSheet: View {
                 }
                 .buttonStyle(.plain)
             }
-            Text("Ảnh có số đo sức khỏe của bạn. App chỉ tạo ảnh trên máy, bạn chọn gửi cho ai.").font(.footnote).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
+            Text(style == .morning && !showsNumbers ? String(localized: "Ảnh này không ghi số đo nào. App chỉ tạo ảnh trên máy, bạn chọn gửi cho ai.")
+                : String(localized: "Ảnh có số đo sức khỏe của bạn. App chỉ tạo ảnh trên máy, bạn chọn gửi cho ai.")).font(.footnote).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
         }
         .padding(20)
         .foregroundStyle(Theme.ink)
